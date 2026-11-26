@@ -1,0 +1,57 @@
+{
+  "models": {
+    "tower.spike-wall": "models/towers/tower-spike-wall.glb",
+    "tower.scanner-lens": "models/towers/tower-scanner-lens.glb",
+    "tower.honeypot": "models/towers/tower-honeypot.glb",
+    "tower.traffic-valve": "models/towers/tower-traffic-valve.glb",
+    "enemy.wormy": "models/enemies/enemy-wormy.glb",
+    "enemy.trojy": "models/enemies/enemy-trojy.glb",
+    "enemy.phisher": "models/enemies/enemy-phisher.glb",
+    "enemy.buzz-cloud-member": "models/enemies/enemy-buzz-cloud-member.glb",
+    "tile.path": "models/tiles/tile-path.glb",
+    "tile.build": "models/tiles/tile-build.glb",
+    "tile.blocked": "models/tiles/tile-blocked.glb",
+    "tile.spawn": "models/tiles/tile-spawn.glb",
+    "tile.node": "models/tiles/tile-node.glb",
+    "node.central": "models/node/node-central.glb",
+    "agent.mascot": "models/agent/agent-mascot.glb"
+  },
+  "icons": {
+    "icon.tower.spike-wall": "ui/icons/tower-spike-wall.png",
+    "icon.tower.scanner-lens": "ui/icons/tower-scanner-lens.png",
+    "icon.tower.honeypot": "ui/icons/tower-honeypot.png",
+    "icon.tower.traffic-valve": "ui/icons/tower-traffic-valve.png",
+    "icon.enemy.wormy": "ui/icons/enemy-wormy.png",
+    "icon.enemy.trojy": "ui/icons/enemy-trojy.png",
+    "icon.enemy.phisher": "ui/icons/enemy-phisher.png",
+    "icon.enemy.buzz-cloud": "ui/icons/enemy-buzz-cloud.png",
+    "icon.upgrade.extended-range": "ui/icons/upgrade-extended-range.png",
+    "icon.upgrade.double-shot": "ui/icons/upgrade-double-shot.png",
+    "icon.hud.bits": "ui/icons/hud-bits.png",
+    "icon.hud.node-integrity": "ui/icons/hud-node-integrity.png",
+    "icon.hud.sell": "ui/icons/hud-sell.png",
+    "icon.hud.wave": "ui/icons/hud-wave.png"
+  },
+  "fonts": {
+    "font.title": "ui/fonts/title.ttf",
+    "font.body": "ui/fonts/body.ttf"
+  },
+  "sounds": {
+    "sfx.tower.place": "audio/sfx/tower-place.ogg",
+    "sfx.tower.fire": "audio/sfx/tower-fire.ogg",
+    "sfx.tower.upgrade": "audio/sfx/tower-upgrade.ogg",
+    "sfx.tower.sell": "audio/sfx/tower-sell.ogg",
+    "sfx.enemy.hit": "audio/sfx/enemy-hit.ogg",
+    "sfx.enemy.disinfected": "audio/sfx/enemy-disinfected.ogg",
+    "sfx.enemy.trojy-open": "audio/sfx/enemy-trojy-open.ogg",
+    "sfx.enemy.phisher-reveal": "audio/sfx/enemy-phisher-reveal.ogg",
+    "sfx.enemy.wormy-split": "audio/sfx/enemy-wormy-split.ogg",
+    "sfx.node.damaged": "audio/sfx/node-damaged.ogg",
+    "sfx.ui.click": "audio/sfx/ui-click.ogg",
+    "sfx.wave.start": "audio/sfx/wave-start.ogg",
+    "sfx.wave.cleared": "audio/sfx/wave-cleared.ogg",
+    "music.headquarters": "audio/music/headquarters.ogg",
+    "music.defense": "audio/music/defense.ogg",
+    "music.mission": "audio/music/mission.ogg"
+  }
+}
