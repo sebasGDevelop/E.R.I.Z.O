@@ -83,6 +83,11 @@ public final class Tower {
         return profile.shotsPerCooldown();
     }
 
+    /** The tower's effective firing range in tiles, after its upgrades. */
+    public double rangeTiles() {
+        return profile.rangeTiles();
+    }
+
     public int upgradeCount() {
         return upgradeCount;
     }
