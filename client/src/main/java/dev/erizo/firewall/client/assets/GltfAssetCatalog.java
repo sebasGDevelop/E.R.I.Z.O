@@ -6,6 +6,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.utils.Disposable;
 import java.util.HashMap;
@@ -20,6 +21,8 @@ import net.mgsx.gltf.scene3d.scene.SceneAsset;
  */
 public final class GltfAssetCatalog implements AssetCatalog, Disposable {
 
+    private static final int FONT_SIZE = 20;
+
     private final AssetManifest manifest;
     private final Function<String, FileHandle> files;
     private final PlaceholderFactory placeholders;
@@ -27,7 +30,10 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     private final GLBLoader glbLoader = new GLBLoader();
     private final Map<String, SceneAsset> loadedModels = new HashMap<>();
     private final Map<String, Model> placeholderModels = new HashMap<>();
+    private final Map<String, TextureRegion> loadedIcons = new HashMap<>();
+    private final Map<String, BitmapFont> loadedFonts = new HashMap<>();
     private final BitmapFont defaultFont = new BitmapFont();
+    private TextureRegion placeholderIcon;
 
     public GltfAssetCatalog(
             AssetManifest manifest,
@@ -52,8 +58,8 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     @Override
     public TextureRegion icon(String id) {
         return existing(AssetKind.ICON, id)
-                .map(file -> new TextureRegion(new Texture(file)))
-                .orElse(null);
+                .map(file -> loadedIcons.computeIfAbsent(id, key -> new TextureRegion(new Texture(file))))
+                .orElseGet(this::placeholderIcon);
     }
 
     @Override
@@ -65,7 +71,9 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
 
     @Override
     public BitmapFont font(String id) {
-        return defaultFont;
+        return existing(AssetKind.FONT, id)
+                .map(file -> loadedFonts.computeIfAbsent(id, key -> generateFont(file)))
+                .orElse(defaultFont);
     }
 
     private Optional<FileHandle> existing(AssetKind kind, String id) {
@@ -82,10 +90,32 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
         return Optional.of(file);
     }
 
+    private TextureRegion placeholderIcon() {
+        if (placeholderIcon == null) {
+            placeholderIcon = new TextureRegion(placeholders.iconTexture());
+        }
+        return placeholderIcon;
+    }
+
+    private BitmapFont generateFont(FileHandle file) {
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(file);
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter =
+                new FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = FONT_SIZE;
+        BitmapFont font = generator.generateFont(parameter);
+        generator.dispose();
+        return font;
+    }
+
     @Override
     public void dispose() {
         loadedModels.values().forEach(SceneAsset::dispose);
         placeholderModels.values().forEach(Model::dispose);
+        loadedIcons.values().forEach(region -> region.getTexture().dispose());
+        loadedFonts.values().forEach(BitmapFont::dispose);
+        if (placeholderIcon != null) {
+            placeholderIcon.getTexture().dispose();
+        }
         defaultFont.dispose();
     }
 }

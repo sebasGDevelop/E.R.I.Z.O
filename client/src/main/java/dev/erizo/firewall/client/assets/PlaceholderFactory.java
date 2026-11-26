@@ -1,6 +1,8 @@
 package dev.erizo.firewall.client.assets;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.Model;
@@ -8,14 +10,25 @@ import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 
 /**
- * Builds the colored primitive models used when a model id is missing.
+ * Builds the colored primitive models and plain icon used when an asset id is missing.
  */
 public final class PlaceholderFactory {
 
     private static final long ATTRIBUTES =
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal;
+    private static final int ICON_SIZE = 128;
 
     private final ModelBuilder modelBuilder = new ModelBuilder();
+
+    /** A plain square icon texture shown in place of any missing icon. */
+    public Texture iconTexture() {
+        Pixmap pixmap = new Pixmap(ICON_SIZE, ICON_SIZE, Pixmap.Format.RGBA8888);
+        pixmap.setColor(Color.MAGENTA);
+        pixmap.fill();
+        Texture texture = new Texture(pixmap);
+        pixmap.dispose();
+        return texture;
+    }
 
     /** A primitive model whose shape matches the model id's category. */
     public Model modelFor(String id) {
