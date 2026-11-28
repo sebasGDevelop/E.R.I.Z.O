@@ -48,6 +48,22 @@ final class WaveSchedule {
         return currentIndex >= waves.size();
     }
 
+    /** The number of the wave being fought or built for, or the last wave once all are cleared. */
+    int currentWaveNumber() {
+        if (hasCurrentWave()) {
+            return current().number();
+        }
+        return waves.isEmpty() ? 0 : waves.get(waves.size() - 1).number();
+    }
+
+    /** The build ticks left before the current wave starts, zero once it has started. */
+    int buildTicksRemaining(int tick) {
+        if (!hasCurrentWave()) {
+            return 0;
+        }
+        return Math.max(0, currentStartTick - tick);
+    }
+
     int wavesCleared() {
         return wavesCleared;
     }
