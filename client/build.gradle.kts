@@ -1,5 +1,6 @@
 plugins {
     id("firewall.java-conventions")
+    application
 }
 
 dependencies {
@@ -14,4 +15,15 @@ dependencies {
 
     runtimeOnly(variantOf(libs.gdx.platform) { classifier("natives-desktop") })
     runtimeOnly(variantOf(libs.gdx.freetype.platform) { classifier("natives-desktop") })
+}
+
+application {
+    mainClass.set("dev.erizo.firewall.client.DesktopLauncher")
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.file("assets")
+    if (System.getProperty("os.name").lowercase().contains("mac")) {
+        jvmArgs("-XstartOnFirstThread")
+    }
 }

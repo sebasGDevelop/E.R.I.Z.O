@@ -1,6 +1,7 @@
 package dev.erizo.firewall.client.render;
 
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
@@ -18,6 +19,7 @@ import net.mgsx.gltf.scene3d.attributes.PBRColorAttribute;
 public final class PlacementGhost {
 
     private static final float OPACITY = 0.6f;
+    private static final float TINT_STRENGTH = 0.6f;
 
     private final AssetCatalog catalog;
     private final BiPredicate<TowerKind, GridPosition> canPlace;
@@ -93,7 +95,7 @@ public final class PlacementGhost {
     private void applyTint() {
         for (Material material : instance.materials) {
             material.set(ColorAttribute.createDiffuse(tint.color()));
-            material.set(PBRColorAttribute.createBaseColorFactor(tint.color()));
+            material.set(PBRColorAttribute.createBaseColorFactor(new Color(tint.color()).mul(TINT_STRENGTH)));
             material.set(new BlendingAttribute(OPACITY));
         }
     }

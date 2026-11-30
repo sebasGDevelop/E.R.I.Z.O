@@ -79,6 +79,15 @@ public final class HudStage implements HudView, Disposable {
         return stage;
     }
 
+    /** Shows an extra panel along the right edge of the HUD. */
+    public void addSidePanel(Actor panel) {
+        Table side = new Table();
+        side.setFillParent(true);
+        side.right().padRight(PAD);
+        side.add(panel);
+        stage.addActor(side);
+    }
+
     private void layout() {
         Table root = new Table();
         root.setFillParent(true);

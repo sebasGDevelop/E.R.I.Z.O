@@ -1,0 +1,145 @@
+package dev.erizo.firewall.client.render;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g3d.Environment;
+import com.badlogic.gdx.graphics.g3d.ModelBatch;
+import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Disposable;
+import dev.erizo.firewall.client.assets.AssetCatalog;
+import dev.erizo.firewall.client.defense.EnemyTracks;
+import dev.erizo.firewall.defense.DefenseMatch;
+import dev.erizo.firewall.defense.Enemy;
+import dev.erizo.firewall.defense.MapLayout;
+import dev.erizo.firewall.defense.Tower;
+import dev.erizo.firewall.shared.EnemyId;
+import dev.erizo.firewall.shared.TowerId;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import net.mgsx.gltf.scene3d.lights.DirectionalLightEx;
+import net.mgsx.gltf.scene3d.shaders.PBRShaderConfig;
+import net.mgsx.gltf.scene3d.shaders.PBRShaderProvider;
+
+/** Draws the 3D match from the current domain state: map, towers, enemies and ground markers. */
+public final class DefenseScene implements Disposable {
+
+    private static final Color SKY = new Color(0.55f, 0.75f, 0.85f, 1f);
+    private static final Color SELECTED_RANGE = Color.CYAN;
+    private static final float AMBIENT = 0.6f;
+    private static final float SUN_INTENSITY = 1.6f;
+
+    private final AssetCatalog catalog;
+    private final ModelBatch batch;
+    private final Environment environment = new Environment();
+    private final IsoCamera camera;
+    private final MapView mapView;
+    private final BuzzCloudView buzzCloud;
+    private final RangeDecal decal = new RangeDecal();
+    private final WorldOverlay overlay;
+    private final Map<TowerId, TowerView> towers = new HashMap<>();
+    private final Map<EnemyId, EnemyView> enemies = new HashMap<>();
+
+    public DefenseScene(MapLayout map, AssetCatalog catalog) {
+        this.catalog = catalog;
+        this.batch = new ModelBatch(PBRShaderProvider.createDefault(shaderConfig()));
+        this.camera = new IsoCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapCenter(map));
+        this.mapView = new MapView(map, catalog);
+        this.buzzCloud = new BuzzCloudView(catalog);
+        this.overlay = new WorldOverlay(catalog.font("font.body"));
+        environment.set(new ColorAttribute(ColorAttribute.AmbientLight, AMBIENT, AMBIENT, AMBIENT, 1f));
+        environment.add(new DirectionalLightEx().set(Color.WHITE, new Vector3(-0.4f, -1f, -0.3f), SUN_INTENSITY));
+    }
+
+    /** Draws one frame: the world, the placement ghost, range circles, health bars and bounty numbers. */
+    public void render(DefenseMatch match, EnemyTracks tracks, double alpha, PlacementGhost ghost,
+                       Optional<TowerSelection> selected, List<FloatingNumber> numbers) {
+        syncTowers(match.towers());
+        Gdx.gl.glClearColor(SKY.r, SKY.g, SKY.b, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
+        batch.begin(camera.camera());
+        mapView.render(batch, environment);
+        towers.values().forEach(view -> view.render(batch, environment));
+        drawEnemies(tracks, alpha);
+        ghost.render(batch, environment);
+        batch.end();
+        ghost.renderRange(decal, camera.camera());
+        selected.ifPresent(selection -> decal.drawRange(
+                camera.camera(), WorldPoint.ofGrid(selection.position()), selection.rangeTiles(), SELECTED_RANGE));
+        overlay.drawHealthBars(camera.camera(), healthBars(tracks, alpha));
+        overlay.drawNumbers(camera.camera(), numbers);
+    }
+
+    public IsoCamera camera() {
+        return camera;
+    }
+
+    /** Keeps the camera's view matched to the window. */
+    public void resize(int width, int height) {
+        camera.resize(width, height);
+    }
+
+    private void drawEnemies(EnemyTracks tracks, double alpha) {
+        List<Enemy> walkers = tracks.active().stream().filter(enemy -> !enemy.isSwarmMember()).toList();
+        List<Enemy> swarm = tracks.active().stream().filter(Enemy::isSwarmMember).toList();
+        drawWalkers(walkers, tracks, alpha);
+        drawSwarm(swarm, tracks, alpha);
+    }
+
+    private void drawWalkers(List<Enemy> walkers, EnemyTracks tracks, double alpha) {
+        enemies.keySet().retainAll(walkers.stream().map(Enemy::id).collect(Collectors.toSet()));
+        for (Enemy enemy : walkers) {
+            EnemyView view = enemies.computeIfAbsent(enemy.id(), id -> new EnemyView(enemy.kind(), catalog));
+            view.place(tracks.pointAt(enemy.id(), alpha), tracks.yawDegrees(enemy.id()));
+            view.render(batch, environment);
+        }
+    }
+
+    private void drawSwarm(List<Enemy> swarm, EnemyTracks tracks, double alpha) {
+        buzzCloud.resize(swarm.size());
+        for (int index = 0; index < swarm.size(); index++) {
+            buzzCloud.placeMember(index, tracks.pointAt(swarm.get(index).id(), alpha));
+        }
+        buzzCloud.render(batch, environment);
+    }
+
+    private void syncTowers(List<Tower> placed) {
+        Set<TowerId> ids = placed.stream().map(Tower::id).collect(Collectors.toSet());
+        towers.keySet().retainAll(ids);
+        for (Tower tower : placed) {
+            towers.computeIfAbsent(tower.id(), id -> new TowerView(tower, catalog));
+        }
+    }
+
+    private static List<HealthBar> healthBars(EnemyTracks tracks, double alpha) {
+        return tracks.active().stream()
+                .map(enemy -> HealthBar.of(enemy, tracks.pointAt(enemy.id(), alpha)))
+                .toList();
+    }
+
+    private static WorldPoint mapCenter(MapLayout map) {
+        return new WorldPoint((map.width() - 1) / 2f, 0f, (map.height() - 1) / 2f);
+    }
+
+    private static PBRShaderConfig shaderConfig() {
+        PBRShaderConfig config = PBRShaderProvider.createDefaultConfig();
+        config.numDirectionalLights = 1;
+        config.numPointLights = 0;
+        config.numSpotLights = 0;
+        config.manualSRGB = PBRShaderConfig.SRGB.NONE;
+        config.manualGammaCorrection = false;
+        return config;
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        decal.dispose();
+        overlay.dispose();
+    }
+}

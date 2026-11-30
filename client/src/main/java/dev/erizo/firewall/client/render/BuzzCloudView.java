@@ -29,10 +29,9 @@ public final class BuzzCloudView {
         }
     }
 
-    /** Positions the member at the given index between its previous and current tick points. */
-    public void moveMember(int index, WorldPoint previous, WorldPoint current, double alpha) {
-        WorldPoint point = previous.interpolateTo(current, alpha);
-        members.get(index).transform.setToTranslation(point.x(), point.y(), point.z());
+    /** Places the member at the given index on a world point. */
+    public void placeMember(int index, WorldPoint at) {
+        members.get(index).transform.setToTranslation(at.x(), at.y(), at.z());
     }
 
     /** Draws every swarm member with the given batch and lighting. */

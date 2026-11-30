@@ -44,6 +44,13 @@ public final class IsoCamera {
         camera.update();
     }
 
+    /** Keeps the view the same number of tiles tall when the window changes size. */
+    public void resize(float viewportWidth, float viewportHeight) {
+        camera.viewportWidth = VIEWPORT_TILES * viewportWidth / viewportHeight;
+        camera.viewportHeight = VIEWPORT_TILES;
+        camera.update();
+    }
+
     /** The underlying camera to hand to a model batch. */
     public OrthographicCamera camera() {
         return camera;

@@ -1,7 +1,5 @@
 package dev.erizo.firewall.client.mission;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -17,6 +15,7 @@ import dev.erizo.firewall.missions.Mission;
 import dev.erizo.firewall.missions.MissionResult;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 /** The 2D spy mission panel drawn over the paused defense: question, options, then the outcome. */
 public final class MissionOverlay implements MissionView, Disposable {
@@ -26,29 +25,30 @@ public final class MissionOverlay implements MissionView, Disposable {
 
     private final Stage stage;
     private final MissionPresenter presenter;
+    private final IntConsumer onAnswer;
     private final Consumer<MissionResult> onClosed;
-    private final Label.LabelStyle labelStyle;
-    private final TextButton.TextButtonStyle buttonStyle;
+    private final OverlayLook look;
     private final Table panel = new Table();
     private Mission mission;
     private boolean open;
 
     public MissionOverlay(
             Viewport viewport,
-            BitmapFont font,
+            OverlayLook look,
             PlayMissionUseCase playMission,
+            IntConsumer onAnswer,
             Consumer<MissionResult> onClosed) {
         this.stage = new Stage(viewport);
         this.presenter = new MissionPresenter(playMission, this);
+        this.look = look;
+        this.onAnswer = onAnswer;
         this.onClosed = onClosed;
-        this.labelStyle = new Label.LabelStyle(font, Color.WHITE);
-        this.buttonStyle = new TextButton.TextButtonStyle();
-        this.buttonStyle.font = font;
-        this.buttonStyle.fontColor = Color.WHITE;
-        this.buttonStyle.overFontColor = Color.YELLOW;
+        panel.setBackground(look.panel());
+        panel.pad(PAD * 2);
         Table root = new Table();
         root.setFillParent(true);
-        root.add(panel).width(PANEL_WIDTH);
+        root.setBackground(look.dim());
+        root.add(panel).width(PANEL_WIDTH + PAD * 4);
         stage.addActor(root);
     }
 
@@ -65,16 +65,15 @@ public final class MissionOverlay implements MissionView, Disposable {
         panel.add(wrapped(prompt)).width(PANEL_WIDTH).padBottom(PAD).row();
         for (int index = 0; index < options.size(); index++) {
             int chosen = index;
-            panel.add(button((index + 1) + ". " + options.get(index),
-                    () -> presenter.answer(mission, chosen))).left().pad(PAD / 2f).row();
+            panel.add(button((index + 1) + ". " + options.get(index), () -> answer(chosen)))
+                    .width(PANEL_WIDTH).pad(PAD / 2f).row();
         }
     }
 
     @Override
     public void showOutcome(MissionResult result) {
         panel.clearChildren();
-        panel.add(new Label(result.success() ? "Mission complete" : "Mission failed", labelStyle))
-                .padBottom(PAD).row();
+        panel.add(new Label(outcomeTitle(result), look.text())).padBottom(PAD).row();
         panel.add(wrapped(result.explanation())).width(PANEL_WIDTH).padBottom(PAD).row();
         panel.add(button("Continue", () -> close(result)));
     }
@@ -97,20 +96,32 @@ public final class MissionOverlay implements MissionView, Disposable {
         return stage;
     }
 
+    private void answer(int chosenOption) {
+        onAnswer.accept(chosenOption);
+        presenter.answer(mission, chosenOption);
+    }
+
     private void close(MissionResult result) {
         open = false;
         panel.clearChildren();
         onClosed.accept(result);
     }
 
+    private static String outcomeTitle(MissionResult result) {
+        if (result.success()) {
+            return "Mission complete: +" + result.bitsReward() + " bits";
+        }
+        return "Mission failed: nothing lost";
+    }
+
     private Label wrapped(String text) {
-        Label label = new Label(text, labelStyle);
+        Label label = new Label(text, look.text());
         label.setWrap(true);
         return label;
     }
 
     private TextButton button(String text, Runnable action) {
-        TextButton button = new TextButton(text, buttonStyle);
+        TextButton button = new TextButton(text, look.button());
         button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
