@@ -11,7 +11,8 @@ import dev.erizo.firewall.client.assets.AssetCatalog;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.Optional;
-import java.util.Set;
+import java.util.function.BiPredicate;
+import net.mgsx.gltf.scene3d.attributes.PBRColorAttribute;
 
 /** The see-through tower shown on the hovered tile while placing, tinted by whether it fits there. */
 public final class PlacementGhost {
@@ -19,21 +20,21 @@ public final class PlacementGhost {
     private static final float OPACITY = 0.6f;
 
     private final AssetCatalog catalog;
-    private final PlacementRule rule;
+    private final BiPredicate<TowerKind, GridPosition> canPlace;
     private TowerKind kind;
     private ModelInstance instance;
     private GridPosition hovered;
     private GhostTint tint = GhostTint.INVALID;
 
-    public PlacementGhost(AssetCatalog catalog, PlacementRule rule) {
+    public PlacementGhost(AssetCatalog catalog, BiPredicate<TowerKind, GridPosition> canPlace) {
         this.catalog = catalog;
-        this.rule = rule;
+        this.canPlace = canPlace;
     }
 
     /** Starts placing a tower of the given kind. */
-    public void pick(TowerKind kind) {
-        this.kind = kind;
-        this.instance = new ModelInstance(catalog.model(UnitModelIds.towerModel(kind)));
+    public void pick(TowerKind picked) {
+        this.kind = picked;
+        this.instance = new ModelInstance(catalog.model(UnitModelIds.towerModel(picked)));
         this.hovered = null;
     }
 
@@ -45,13 +46,13 @@ public final class PlacementGhost {
     }
 
     /** Moves the ghost to the tile under the mouse, or hides it when the mouse is off the map. */
-    public void hover(Optional<GridPosition> tile, Set<GridPosition> occupied) {
+    public void hover(Optional<GridPosition> tile) {
         if (instance == null || tile.isEmpty()) {
             hovered = null;
             return;
         }
         hovered = tile.get();
-        tint = GhostTint.forValidity(rule.canPlaceAt(hovered, occupied));
+        tint = GhostTint.forValidity(canPlace.test(kind, hovered));
         WorldPoint point = WorldPoint.ofGrid(hovered);
         instance.transform.setToTranslation(point.x(), point.y(), point.z());
         applyTint();
@@ -92,6 +93,7 @@ public final class PlacementGhost {
     private void applyTint() {
         for (Material material : instance.materials) {
             material.set(ColorAttribute.createDiffuse(tint.color()));
+            material.set(PBRColorAttribute.createBaseColorFactor(tint.color()));
             material.set(new BlendingAttribute(OPACITY));
         }
     }

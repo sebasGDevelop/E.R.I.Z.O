@@ -61,6 +61,20 @@ public final class DefenseMatch {
         return tower;
     }
 
+    /** Whether a tower of the kind could be placed on the tile now: a free BUILD tile the player can afford. */
+    public boolean canPlaceTower(TowerKind kind, GridPosition position) {
+        return map.contains(position)
+                && map.tileAt(position) == TileType.BUILD
+                && towerAt(position).isEmpty()
+                && bits.canAfford(kind.cost());
+    }
+
+    /** Whether the tower on the tile could take the upgrade now: below the upgrade limit and affordable. */
+    public boolean canUpgradeTowerAt(GridPosition position, UpgradeKind upgrade) {
+        return towerAt(position).filter(tower -> tower.upgradeCount() < Tower.MAX_UPGRADES).isPresent()
+                && bits.canAfford(upgrade.cost());
+    }
+
     /** Adds an enemy to the field, as a wave spawns or a test sets up. */
     public void addEnemy(Enemy enemy) {
         enemies.add(enemy);

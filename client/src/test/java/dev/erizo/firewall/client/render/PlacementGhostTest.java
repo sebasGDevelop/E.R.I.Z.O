@@ -7,58 +7,33 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g3d.Model;
 import dev.erizo.firewall.client.assets.AssetCatalog;
-import dev.erizo.firewall.defense.MapLayout;
-import dev.erizo.firewall.defense.TileType;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.shared.GridPosition;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class PlacementGhostTest {
 
-    private static final GridPosition BUILD_TILE = new GridPosition(3, 2);
-    private static final GridPosition PATH_TILE = new GridPosition(3, 0);
+    private static final GridPosition VALID_TILE = new GridPosition(3, 2);
+    private static final GridPosition INVALID_TILE = new GridPosition(3, 0);
 
-    private final PlacementGhost ghost = new PlacementGhost(new EmptyModelCatalog(), new PlacementRule(map()));
+    private final PlacementGhost ghost = new PlacementGhost(
+            new EmptyModelCatalog(), (kind, tile) -> tile.equals(VALID_TILE));
 
-    private static MapLayout map() {
-        List<List<TileType>> rows = new ArrayList<>();
-        for (int y = 0; y < MapLayout.HEIGHT; y++) {
-            rows.add(new ArrayList<>(Collections.nCopies(MapLayout.WIDTH, TileType.BUILD)));
-        }
-        for (int x = 0; x < MapLayout.WIDTH; x++) {
-            rows.get(0).set(x, TileType.PATH);
-        }
-        return MapLayout.fromRows(rows);
+    @Test
+    void placeableTile_overValidTile_isThatTile() {
+        ghost.pick(TowerKind.SPIKE_WALL);
+
+        ghost.hover(Optional.of(VALID_TILE));
+
+        assertThat(ghost.placeableTile()).contains(VALID_TILE);
     }
 
     @Test
-    void placeableTile_overFreeBuildTile_isThatTile() {
+    void placeableTile_overInvalidTile_isEmpty() {
         ghost.pick(TowerKind.SPIKE_WALL);
 
-        ghost.hover(Optional.of(BUILD_TILE), Set.of());
-
-        assertThat(ghost.placeableTile()).contains(BUILD_TILE);
-    }
-
-    @Test
-    void placeableTile_overPathTile_isEmpty() {
-        ghost.pick(TowerKind.SPIKE_WALL);
-
-        ghost.hover(Optional.of(PATH_TILE), Set.of());
-
-        assertThat(ghost.placeableTile()).isEmpty();
-    }
-
-    @Test
-    void placeableTile_overOccupiedTile_isEmpty() {
-        ghost.pick(TowerKind.SPIKE_WALL);
-
-        ghost.hover(Optional.of(BUILD_TILE), Set.of(BUILD_TILE));
+        ghost.hover(Optional.of(INVALID_TILE));
 
         assertThat(ghost.placeableTile()).isEmpty();
     }
@@ -66,24 +41,35 @@ class PlacementGhostTest {
     @Test
     void placeableTile_mouseOffTheMap_isEmpty() {
         ghost.pick(TowerKind.SPIKE_WALL);
-        ghost.hover(Optional.of(BUILD_TILE), Set.of());
+        ghost.hover(Optional.of(VALID_TILE));
 
-        ghost.hover(Optional.empty(), Set.of());
+        ghost.hover(Optional.empty());
 
         assertThat(ghost.placeableTile()).isEmpty();
     }
 
     @Test
     void placeableTile_withoutPickedTower_isEmpty() {
-        ghost.hover(Optional.of(BUILD_TILE), Set.of());
+        ghost.hover(Optional.of(VALID_TILE));
 
         assertThat(ghost.placeableTile()).isEmpty();
     }
 
     @Test
+    void hover_asksThePlacementCheckForThePickedKind() {
+        PlacementGhost honeypotOnly = new PlacementGhost(
+                new EmptyModelCatalog(), (kind, tile) -> kind == TowerKind.HONEYPOT);
+        honeypotOnly.pick(TowerKind.SPIKE_WALL);
+
+        honeypotOnly.hover(Optional.of(VALID_TILE));
+
+        assertThat(honeypotOnly.placeableTile()).isEmpty();
+    }
+
+    @Test
     void clear_stopsPlacing() {
         ghost.pick(TowerKind.HONEYPOT);
-        ghost.hover(Optional.of(BUILD_TILE), Set.of());
+        ghost.hover(Optional.of(VALID_TILE));
 
         ghost.clear();
 

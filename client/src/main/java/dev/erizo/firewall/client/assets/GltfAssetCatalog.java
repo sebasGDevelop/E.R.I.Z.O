@@ -32,6 +32,7 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     private final Map<String, Model> placeholderModels = new HashMap<>();
     private final Map<String, TextureRegion> loadedIcons = new HashMap<>();
     private final Map<String, BitmapFont> loadedFonts = new HashMap<>();
+    private final Map<String, Sound> loadedSounds = new HashMap<>();
     private final BitmapFont defaultFont = new BitmapFont();
     private TextureRegion placeholderIcon;
 
@@ -65,7 +66,7 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     @Override
     public Sound sound(String id) {
         return existing(AssetKind.SOUND, id)
-                .map(Gdx.audio::newSound)
+                .map(file -> loadedSounds.computeIfAbsent(id, key -> Gdx.audio.newSound(file)))
                 .orElse(null);
     }
 
@@ -113,6 +114,7 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
         placeholderModels.values().forEach(Model::dispose);
         loadedIcons.values().forEach(region -> region.getTexture().dispose());
         loadedFonts.values().forEach(BitmapFont::dispose);
+        loadedSounds.values().forEach(Sound::dispose);
         if (placeholderIcon != null) {
             placeholderIcon.getTexture().dispose();
         }

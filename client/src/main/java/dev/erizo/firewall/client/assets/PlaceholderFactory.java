@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
+import net.mgsx.gltf.scene3d.attributes.PBRColorAttribute;
 
 /**
  * Builds the colored primitive models and plain icon used when an asset id is missing.
@@ -52,6 +53,6 @@ public final class PlaceholderFactory {
     }
 
     private Material material(Color color) {
-        return new Material(ColorAttribute.createDiffuse(color));
+        return new Material(ColorAttribute.createDiffuse(color), PBRColorAttribute.createBaseColorFactor(color));
     }
 }

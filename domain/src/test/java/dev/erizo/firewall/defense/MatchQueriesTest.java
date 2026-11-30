@@ -1,0 +1,78 @@
+package dev.erizo.firewall.defense;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dev.erizo.firewall.shared.GridPosition;
+import org.junit.jupiter.api.Test;
+
+class MatchQueriesTest {
+
+    private static final GridPosition BUILD_TILE = new GridPosition(3, 2);
+    private static final GridPosition PATH_TILE = new GridPosition(2, 1);
+    private static final GridPosition BLOCKED_TILE = new GridPosition(0, 0);
+
+    private final DefenseMatch match = DefenseMatch.start(ReleaseOneMap.layout(), ReleaseOneMap.path());
+
+    @Test
+    void canPlaceTower_freeAffordableBuildTile_isTrue() {
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, BUILD_TILE)).isTrue();
+    }
+
+    @Test
+    void canPlaceTower_pathTile_isFalse() {
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, PATH_TILE)).isFalse();
+    }
+
+    @Test
+    void canPlaceTower_blockedTile_isFalse() {
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, BLOCKED_TILE)).isFalse();
+    }
+
+    @Test
+    void canPlaceTower_outsideTheMap_isFalse() {
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, new GridPosition(12, 2))).isFalse();
+    }
+
+    @Test
+    void canPlaceTower_occupiedTile_isFalse() {
+        match.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);
+
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, BUILD_TILE)).isFalse();
+    }
+
+    @Test
+    void canPlaceTower_unaffordableKind_isFalse() {
+        match.placeTower(TowerKind.TRAFFIC_VALVE, BUILD_TILE);
+
+        assertThat(match.canPlaceTower(TowerKind.TRAFFIC_VALVE, new GridPosition(3, 3))).isFalse();
+    }
+
+    @Test
+    void canUpgradeTowerAt_affordableUpgrade_isTrue() {
+        match.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);
+
+        assertThat(match.canUpgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE)).isTrue();
+    }
+
+    @Test
+    void canUpgradeTowerAt_emptyTile_isFalse() {
+        assertThat(match.canUpgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE)).isFalse();
+    }
+
+    @Test
+    void canUpgradeTowerAt_unaffordableUpgrade_isFalse() {
+        match.placeTower(TowerKind.TRAFFIC_VALVE, BUILD_TILE);
+
+        assertThat(match.canUpgradeTowerAt(BUILD_TILE, UpgradeKind.DOUBLE_SHOT)).isFalse();
+    }
+
+    @Test
+    void canUpgradeTowerAt_atTheUpgradeLimit_isFalse() {
+        match.applyMissionReward("bonus", true, 200);
+        match.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);
+        match.upgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE);
+        match.upgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE);
+
+        assertThat(match.canUpgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE)).isFalse();
+    }
+}
