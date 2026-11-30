@@ -1,6 +1,8 @@
 package dev.erizo.firewall.defense;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.ArrayList;
@@ -49,6 +51,43 @@ class MissionRewardTest {
         match.applyMissionReward("intercept", false, 40);
 
         assertThat(match.bits().amount()).isEqualTo(100);
+    }
+
+    @Test
+    void applyMissionReward_whenCompleted_countsTheMission() {
+        DefenseMatch match = DefenseMatch.start(map, straightPath());
+
+        match.applyMissionReward("intercept", true, 40);
+
+        assertThat(match.missionsCompleted()).isEqualTo(1);
+    }
+
+    @Test
+    void applyMissionReward_whenFailed_doesNotCountTheMission() {
+        DefenseMatch match = DefenseMatch.start(map, straightPath());
+
+        match.applyMissionReward("intercept", false, 40);
+
+        assertThat(match.missionsCompleted()).isZero();
+    }
+
+    @Test
+    void applyMissionReward_secondAnswerForSameMission_isRejected() {
+        DefenseMatch match = DefenseMatch.start(map, straightPath());
+        match.applyMissionReward("intercept", false, 40);
+
+        assertThatThrownBy(() -> match.applyMissionReward("intercept", true, 40))
+                .isInstanceOf(MissionAlreadyAnsweredException.class);
+    }
+
+    @Test
+    void applyMissionReward_rejectedSecondAnswer_keepsTheBitsUnchanged() {
+        DefenseMatch match = DefenseMatch.start(map, straightPath());
+        match.applyMissionReward("intercept", true, 40);
+
+        catchThrowable(() -> match.applyMissionReward("intercept", true, 40));
+
+        assertThat(match.bits().amount()).isEqualTo(140);
     }
 
     @Test

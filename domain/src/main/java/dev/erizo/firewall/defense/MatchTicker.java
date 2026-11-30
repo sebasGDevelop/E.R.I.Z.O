@@ -7,7 +7,6 @@ import java.util.List;
 public final class MatchTicker {
 
     private static final double NORMAL_DAILY_MODIFIER = 1.0;
-    private static final int MISSIONS_COMPLETED = 0;
 
     private final DefenseMatch match;
     private final WaveSchedule schedule;
@@ -56,7 +55,7 @@ public final class MatchTicker {
                 schedule.wavesCleared(),
                 match.nodeIntegrity().value(),
                 match.bits().amount(),
-                MISSIONS_COMPLETED,
+                match.missionsCompleted(),
                 match.towersSold(),
                 NORMAL_DAILY_MODIFIER);
         return new MatchResult(
