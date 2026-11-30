@@ -1,8 +1,9 @@
 ﻿# Product Roadmap
 
 Hedgehog Firewall is a 3D isometric tower defense. E.R.I.Z.O. agents defend the
-Central Node from waves of friendly malware by placing and upgrading security
-towers, with short spy missions between waves that teach security concepts.
+Central Node from waves of friendly malware by building and upgrading security
+towers on the build spots each level provides. It is pure play: between waves you
+build, there are no quizzes or question breaks.
 
 This roadmap holds the product backlog (epics and user stories) and the story
 map (backbone, releases and estimates).
@@ -11,15 +12,16 @@ map (backbone, releases and estimates).
 
 ### Backbone (the main user journey, left to right)
 
-Open headquarters -> Pick map -> Build towers -> Survive waves -> Play a mission
+Open headquarters -> Pick a level -> Build towers on build spots -> Survive waves
 -> See report -> Check ranking
 
 ### Releases
 
-- **Release 1** — core single-map experience: build and manage towers, survive 8
-  waves, one spy mission, daily challenge, leaderboards and profile.
-- **Release 2** — more content and depth: extra maps, waves and towers, a second
-  spy mission, richer reports.
+- **Release 1** — core single-level experience: build towers on fixed build spots,
+  upgrade, retarget and sell them, survive 8 waves, daily challenge, leaderboards
+  and profile.
+- **Release 2** — more content and depth: a campaign of extra levels with their own
+  paths and build spots, new towers and enemies, richer reports.
 - **Release 3** — social and long-term play: groups, seasons, cosmetics and
   accessibility options.
 
@@ -32,68 +34,51 @@ are listed as scope only and are estimated when they are pulled into a release.
 
 ### Epic: Defense
 
-The map, path, tiles, towers, upgrades, targeting, enemies, waves and the match
-itself.
+The level, its path and build spots, towers, upgrades, targeting, enemies, waves
+and the match itself.
 
 #### Release 1
 
-**Build towers (5 pts)**
-As an agent, I want to place towers on free tiles, so that I can stop the malware.
-- Given I have 50 bits and a free tile, When I place a Spike Wall costing 50, Then the tower appears and my bits drop to 0.
-- Given I have 10 bits, When I try to place a Spike Wall, Then the placement is rejected and nothing changes.
+**Build towers on build spots (5 pts)**
+As an agent, I want each level to show where towers go and let me pick one from a menu, so that I can plan my defense.
+- Given a free build spot and 50 bits, When I open its menu and pick a Spike Wall costing 40, Then the tower appears on that spot and my bits drop to 10.
+- Given 30 bits, When I open a build spot menu, Then towers I cannot afford are shown locked and cannot be picked.
+- Given a tile that is not a build spot, When I click it, Then no tower menu opens.
 
 **Survive waves (8 pts)**
 As an agent, I want enemies to arrive in waves along the path, so that the defense has a goal.
 - Given a wave is running, When an enemy reaches the Central Node, Then node integrity decreases.
 - Given all 8 waves are cleared and integrity is above 0, When the last enemy is disinfected, Then the match ends in victory.
 
-**Upgrade and sell towers (3 pts)**
-As an agent, I want to upgrade or sell a tower, so that I can adapt my strategy.
+**Upgrade, retarget and sell towers (3 pts)**
+As an agent, I want to open a built tower's menu to upgrade, retarget or sell it, so that I can adapt my strategy.
 - Given I have enough bits, When I upgrade a tower, Then its stats improve and bits are spent.
-- Given a placed tower, When I sell it, Then I get part of its cost back and the tile is free.
+- Given a placed tower, When I sell it, Then I get part of its cost back and the build spot is free again.
 
 #### Release 2
 
-- As an agent, I want additional maps and paths, so that each match feels different.
+- As an agent, I want a campaign of levels with their own paths and build spots, so that each match feels different.
 - As an agent, I want new towers and enemy types, so that I face fresh tactical choices.
 
 #### Release 3
 
 - As an agent, I want seasonal defense modifiers, so that the meta changes over time.
 
-### Epic: Missions
-
-Spy missions between waves, their steps and results.
-
-#### Release 1
-
-**Play a spy mission (5 pts)**
-As an agent, I want a short mission between waves, so that I learn a security concept.
-- Given a wave just ended, When the mission starts, Then I see the Intercept the Message challenge.
-- Given I answer correctly, When the mission ends, Then I earn a bit reward.
-
-#### Release 2
-
-- As an agent, I want the Is This Seal Real? certificate-chain mission, so that I learn to verify trust.
-
-#### Release 3
-
-- As an agent, I want a mission archive, so that I can replay past missions to practice.
-
 ### Epic: Content
 
-Wave and mission definitions served by the API, so content grows without code changes.
+Levels (tiles, path, build spots) and waves served by the API, so content grows
+without code changes.
 
 #### Release 1
 
-**Load content from the API (2 pts)**
-As an agent, I want waves and missions delivered as data, so that new content appears without updating the client.
-- Given the API serves the Release 1 wave set, When I start a match, Then the 8 waves load from that data.
-- Given the API serves a mission set, When a wave ends, Then the next mission loads from that data.
+**Load content from the API (3 pts)**
+As an agent, I want levels and waves delivered as data, so that new content appears without updating the client.
+- Given the API serves the Release 1 level and wave set, When I start a match, Then the level and its 8 waves load from that data.
+- Given the API is unreachable, When I start a match, Then the bundled level and waves are used.
 
 #### Release 2
 
-- As a content author, I want to add waves and missions as data files, so that I can expand the game without code changes.
+- As a content author, I want to add a level as a data file with its build spots, so that I can expand the game without code changes.
 
 #### Release 3
 
@@ -120,14 +105,15 @@ As an agent, I want a daily challenge with a fixed seed, so that I can compare r
 
 ### Epic: Leaderboards
 
-Weekly and group rankings.
+Weekly and group rankings, one level at a time.
 
 #### Release 1
 
 **Leaderboards (5 pts)**
-As an agent, I want to see weekly and group rankings, so that I can compete.
+As an agent, I want to see weekly and group rankings for a level, so that I can compete.
 - Given scores exist, When I open the weekly ranking, Then I see the top agents ordered by score.
 - Given I belong to a group, When I open its ranking, Then I only see members of that group.
+- Given built-in training agents are listed, When I read the ranking, Then each of them is tagged as a training agent.
 
 #### Release 2
 
