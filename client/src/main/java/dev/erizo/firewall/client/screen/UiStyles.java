@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageTextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
@@ -20,6 +22,7 @@ public final class UiStyles implements Disposable {
     private static final Color BUTTON_DISABLED = new Color(0.25f, 0.25f, 0.25f, 1f);
     private static final Color TRAINING_TAG = new Color(0.65f, 0.75f, 0.85f, 1f);
     private static final float TITLE_SCALE = 1.6f;
+    private static final Color ICON_DISABLED = new Color(0.45f, 0.45f, 0.45f, 1f);
 
     private final Texture pixel;
     private final Label.LabelStyle title;
@@ -57,6 +60,14 @@ public final class UiStyles implements Disposable {
     /** A filled text button. */
     public TextButton button(String text) {
         return new TextButton(text, button);
+    }
+
+    /** A filled button with an icon before its text; the icon greys out while the button is disabled. */
+    public ImageTextButton iconButton(String text, TextureRegion icon) {
+        ImageTextButton.ImageTextButtonStyle style = new ImageTextButton.ImageTextButtonStyle(button);
+        style.imageUp = new TextureRegionDrawable(icon);
+        style.imageDisabled = new TextureRegionDrawable(icon).tint(ICON_DISABLED);
+        return new ImageTextButton(text, style);
     }
 
     /** The plain fill used for panels behind HUD text. */

@@ -9,28 +9,32 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import dev.erizo.firewall.client.assets.AssetCatalog;
 import dev.erizo.firewall.client.defense.DefensePresenter;
+import dev.erizo.firewall.client.defense.SpotMenuModel;
 import dev.erizo.firewall.client.hud.HudPresenter;
 import dev.erizo.firewall.client.hud.HudStage;
 import dev.erizo.firewall.client.render.BountyNumbers;
 import dev.erizo.firewall.client.render.DefenseScene;
 import dev.erizo.firewall.client.render.GroundPicker;
+import dev.erizo.firewall.client.render.RangeMarker;
 import dev.erizo.firewall.client.render.TowerSelection;
 import dev.erizo.firewall.client.render.effect.EffectListener;
 import dev.erizo.firewall.client.render.effect.EffectQueue;
 import dev.erizo.firewall.defense.DomainEventPublisher;
 import dev.erizo.firewall.defense.MapLayout;
 import dev.erizo.firewall.defense.MatchResult;
+import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-/** The match: the 3D map with its HUD and the tower panel. */
+/** The match: the 3D map with its HUD, the build spot menu and the tower panel. */
 public final class DefenseScreen extends ScreenAdapter {
 
     private static final float ZOOM_STEP = 0.1f;
 
+    private final MapLayout map;
     private final AssetCatalog catalog;
     private final DefensePresenter presenter;
     private final Consumer<MatchResult> onFinished;
@@ -39,6 +43,7 @@ public final class DefenseScreen extends ScreenAdapter {
     private final HudStage hud;
     private final HudPresenter hudPresenter;
     private final TowerPanel towerPanel;
+    private final SpotMenu spotMenu;
     private final EffectQueue effects = new EffectQueue();
     private final BountyNumbers bountyNumbers;
     private final InputMultiplexer playInput;
@@ -53,6 +58,7 @@ public final class DefenseScreen extends ScreenAdapter {
             Function<DomainEventPublisher, DefensePresenter> startMatch,
             Consumer<MatchResult> onFinished) {
         DomainEventPublisher events = new DomainEventPublisher();
+        this.map = map;
         this.catalog = catalog;
         this.presenter = startMatch.apply(events);
         this.onFinished = onFinished;
@@ -61,10 +67,12 @@ public final class DefenseScreen extends ScreenAdapter {
         this.hud = new HudStage(new ScreenViewport(), catalog);
         this.hudPresenter = new HudPresenter(hud, presenter.totalWaves());
         this.towerPanel = new TowerPanel(styles, this::upgradeSelected, this::cycleSelectedTarget, this::sellSelected);
+        this.spotMenu = new SpotMenu(styles, catalog, this::placeOnSpot);
         this.bountyNumbers = new BountyNumbers(presenter.tracks()::lastKnown);
         events.register(new EffectListener(effects, presenter.tracks()::lastKnown));
         events.register(bountyNumbers);
         hud.addSidePanel(towerPanel);
+        hud.stage().addActor(spotMenu);
         this.playInput = new InputMultiplexer(hud.stage(), new WorldInput());
     }
 
@@ -79,7 +87,8 @@ public final class DefenseScreen extends ScreenAdapter {
         bountyNumbers.update(deltaSeconds);
         playEffects();
         refreshPanels();
-        scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), hovered, selection(),
+        refreshSpotMenu();
+        scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), hovered, shownRange(),
                 bountyNumbers.active());
         hud.render(deltaSeconds);
         finishWhenOver();
@@ -118,6 +127,25 @@ public final class DefenseScreen extends ScreenAdapter {
                 upgrade -> presenter.canUpgrade(selected, upgrade));
     }
 
+    private void refreshSpotMenu() {
+        Optional<SpotMenuModel> model = spotMenu.spot()
+                .flatMap(spot -> SpotMenuModel.forTile(map, presenter.match(), spot));
+        if (model.isEmpty()) {
+            spotMenu.close();
+            return;
+        }
+        spotMenu.show(model.get(), scene.screenPositionOf(model.get().spot()));
+    }
+
+    private Optional<RangeMarker> shownRange() {
+        Optional<RangeMarker> preview = spotMenu.spot().flatMap(spot -> spotMenu.hoveredOption()
+                .map(kind -> new RangeMarker(spot, kind.stats().rangeTiles())));
+        if (preview.isPresent()) {
+            return preview;
+        }
+        return selection().map(tower -> new RangeMarker(tower.position(), tower.rangeTiles()));
+    }
+
     private void finishWhenOver() {
         if (presenter.isOver() && !finished) {
             finished = true;
@@ -127,6 +155,12 @@ public final class DefenseScreen extends ScreenAdapter {
 
     private Optional<TowerSelection> selection() {
         return Optional.ofNullable(selected).flatMap(presenter::selectionAt);
+    }
+
+    private void placeOnSpot(TowerKind kind) {
+        spotMenu.spot()
+                .filter(spot -> presenter.placeTower(kind, spot))
+                .ifPresent(spot -> spotMenu.close());
     }
 
     private void upgradeSelected(UpgradeKind upgrade) {
@@ -152,14 +186,22 @@ public final class DefenseScreen extends ScreenAdapter {
     }
 
     private void clickTile(Optional<GridPosition> tile) {
+        spotMenu.close();
+        Optional<SpotMenuModel> menu = tile.flatMap(target -> SpotMenuModel.forTile(map, presenter.match(), target));
+        if (menu.isPresent()) {
+            selected = null;
+            spotMenu.open(menu.get());
+            return;
+        }
         selected = tile.filter(target -> presenter.selectionAt(target).isPresent()).orElse(null);
     }
 
     private void cancel() {
+        spotMenu.close();
         selected = null;
     }
 
-    /** Mouse and keyboard on the 3D map: hover, select, rotate and zoom. */
+    /** Mouse and keyboard on the 3D map: hover, open menus, select, rotate and zoom. */
     private final class WorldInput extends InputAdapter {
 
         @Override

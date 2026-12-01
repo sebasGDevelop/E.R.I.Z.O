@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Disposable;
 import dev.erizo.firewall.client.assets.AssetCatalog;
@@ -31,7 +32,7 @@ import net.mgsx.gltf.scene3d.shaders.PBRShaderProvider;
 public final class DefenseScene implements Disposable {
 
     private static final Color SKY = new Color(0.55f, 0.75f, 0.85f, 1f);
-    private static final Color SELECTED_RANGE = Color.CYAN;
+    private static final Color RANGE = Color.CYAN;
     private static final Color SPOT = new Color(1f, 1f, 1f, 0.55f);
     private static final Color SPOT_HOVERED = new Color(1f, 0.85f, 0.25f, 0.95f);
     private static final float SPOT_INNER_RADIUS = 0.30f;
@@ -66,7 +67,7 @@ public final class DefenseScene implements Disposable {
 
     /** Draws one frame: the world, build spot rings, range circles, health bars and bounty numbers. */
     public void render(DefenseMatch match, EnemyTracks tracks, double alpha, Optional<GridPosition> hovered,
-                       Optional<TowerSelection> selected, List<FloatingNumber> numbers) {
+                       Optional<RangeMarker> range, List<FloatingNumber> numbers) {
         syncTowers(match.towers());
         Gdx.gl.glClearColor(SKY.r, SKY.g, SKY.b, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
@@ -76,10 +77,17 @@ public final class DefenseScene implements Disposable {
         drawEnemies(tracks, alpha);
         batch.end();
         drawSpotMarkers(match, hovered);
-        selected.ifPresent(selection -> decal.drawRange(
-                camera.camera(), WorldPoint.ofGrid(selection.position()), selection.rangeTiles(), SELECTED_RANGE));
+        range.ifPresent(marker -> decal.drawRange(
+                camera.camera(), WorldPoint.ofGrid(marker.center()), marker.rangeTiles(), RANGE));
         overlay.drawHealthBars(camera.camera(), healthBars(tracks, alpha));
         overlay.drawNumbers(camera.camera(), numbers);
+    }
+
+    /** Where the center of the tile appears in the window, in pixels from the bottom left. */
+    public Vector2 screenPositionOf(GridPosition tile) {
+        WorldPoint point = WorldPoint.ofGrid(tile);
+        Vector3 screen = camera.camera().project(new Vector3(point.x(), point.y(), point.z()));
+        return new Vector2(screen.x, screen.y);
     }
 
     public IsoCamera camera() {
