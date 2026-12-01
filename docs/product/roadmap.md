@@ -13,15 +13,16 @@ map (backbone, releases and estimates).
 ### Backbone (the main user journey, left to right)
 
 Open headquarters -> Pick a level -> Build towers on build spots -> Survive waves
--> See report -> Check ranking
+(call them early when ready) -> See report -> Check the level's ranking
 
 ### Releases
 
-- **Release 1** — core single-level experience: build towers on fixed build spots,
-  upgrade, retarget and sell them, survive 8 waves, daily challenge, leaderboards
-  and profile.
-- **Release 2** — more content and depth: a campaign of extra levels with their own
-  paths and build spots, new towers and enemies, richer reports.
+- **Release 1** — a short campaign of three levels (easy, medium, hard), each with
+  its own path, build spots and look: build towers on fixed build spots, upgrade,
+  retarget and sell them, survive 8 waves per level, call waves early for bonus
+  bits, daily challenge, per-level leaderboards and profile.
+- **Release 2** — more content and depth: more levels, level unlocks and star
+  ratings, levels with two entrances, new towers and enemies, richer reports.
 - **Release 3** — social and long-term play: groups, seasons, cosmetics and
   accessibility options.
 
@@ -46,9 +47,21 @@ As an agent, I want each level to show where towers go and let me pick one from 
 - Given a tile that is not a build spot, When I click it, Then no tower menu opens.
 
 **Survive waves (8 pts)**
-As an agent, I want enemies to arrive in waves along the path, so that the defense has a goal.
+As an agent, I want enemies to arrive in waves along the path, with build time before each wave, so that the defense has a goal and I have time to prepare.
+- Given a match starts, When the level opens, Then I get build time before wave 1 arrives.
 - Given a wave is running, When an enemy reaches the Central Node, Then node integrity decreases.
 - Given all 8 waves are cleared and integrity is above 0, When the last enemy is disinfected, Then the match ends in victory.
+
+**Call the next wave early (3 pts)**
+As an agent, I want to bring the next wave sooner when I am ready, so that I earn bonus bits and keep the pace up.
+- Given 20 seconds of build time are left, When I call the next wave, Then it starts right away and I earn 40 bonus bits.
+- Given enemies of the current wave are still on the level, When I call the next wave, Then both waves run together and I earn 60 bonus bits.
+- Given wave 8 is the last wave, When it has started, Then there is nothing left to call.
+
+**Three levels (5 pts)**
+As an agent, I want three levels of rising difficulty, so that the game keeps challenging me.
+- Given I open map select, When the levels load, Then I see Treehouse Grove, Root Cellar and Canopy Uplink in difficulty order, all playable.
+- Given a level, When its defense is built well, Then all 8 waves can be cleared; When nothing is built, Then the Central Node falls.
 
 **Upgrade, retarget and sell towers (3 pts)**
 As an agent, I want to open a built tower's menu to upgrade, retarget or sell it, so that I can adapt my strategy.
@@ -57,7 +70,8 @@ As an agent, I want to open a built tower's menu to upgrade, retarget or sell it
 
 #### Release 2
 
-- As an agent, I want a campaign of levels with their own paths and build spots, so that each match feels different.
+- As an agent, I want more levels, unlocked one after another with star ratings, so that I have a campaign to progress through.
+- As an agent, I want levels with two entrances, so that I must split my defense.
 - As an agent, I want new towers and enemy types, so that I face fresh tactical choices.
 
 #### Release 3
