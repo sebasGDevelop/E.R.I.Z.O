@@ -3,7 +3,6 @@ package dev.erizo.firewall.client.defense;
 import dev.erizo.firewall.application.AdvanceTickUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
 import dev.erizo.firewall.client.render.FixedStepLoop;
-import dev.erizo.firewall.client.render.TowerSelection;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.ChangeTargetCommand;
 import dev.erizo.firewall.defense.CommandLog;
@@ -11,6 +10,7 @@ import dev.erizo.firewall.defense.DefenseMatch;
 import dev.erizo.firewall.defense.DomainEventPublisher;
 import dev.erizo.firewall.defense.EnemyKind;
 import dev.erizo.firewall.defense.EnemyPath;
+import dev.erizo.firewall.defense.MapLayout;
 import dev.erizo.firewall.defense.MatchCommand;
 import dev.erizo.firewall.defense.MatchResult;
 import dev.erizo.firewall.defense.MatchTicker;
@@ -33,6 +33,7 @@ import java.util.Optional;
 public final class DefensePresenter {
 
     private final MatchTicker ticker;
+    private final MapLayout map;
     private final CommandLog commandLog = new CommandLog();
     private final AdvanceTickUseCase advanceTick;
     private final List<WaveDefinition> waves;
@@ -46,6 +47,7 @@ public final class DefensePresenter {
             List<WaveDefinition> waves,
             DomainEventPublisher events) {
         this.ticker = startMatch.start(commandLog, events);
+        this.map = startMatch.layout();
         this.advanceTick = new AdvanceTickUseCase(ticker);
         this.waves = List.copyOf(waves);
         this.tracks = new EnemyTracks(path);
@@ -58,8 +60,7 @@ public final class DefensePresenter {
         }
     }
 
-    /** Whether a tower of the kind could be placed on the tile now. */
-    public boolean canPlace(TowerKind kind, GridPosition tile) {
+    private boolean canPlace(TowerKind kind, GridPosition tile) {
         return !hasCommandThisTick() && ticker.match().canPlaceTower(kind, tile);
     }
 
@@ -68,8 +69,7 @@ public final class DefensePresenter {
         return recordIf(canPlace(kind, tile), new PlaceTowerCommand(ticker.tick(), kind, tile));
     }
 
-    /** Whether the tower on the tile could take the upgrade now. */
-    public boolean canUpgrade(GridPosition tile, UpgradeKind upgrade) {
+    private boolean canUpgrade(GridPosition tile, UpgradeKind upgrade) {
         return !hasCommandThisTick() && ticker.match().canUpgradeTowerAt(tile, upgrade);
     }
 
@@ -102,9 +102,9 @@ public final class DefensePresenter {
         return strategies.getOrDefault(tile, TargetStrategyKind.FIRST);
     }
 
-    /** What the selection panel shows for the tower on the tile, if there is one. */
-    public Optional<TowerSelection> selectionAt(GridPosition tile) {
-        return ticker.match().towerAt(tile).map(TowerSelection::of);
+    /** The menu for the clicked tile: towers to build on a free build spot, or the menu of the tower on it. */
+    public Optional<SpotMenuModel> menuAt(GridPosition tile) {
+        return SpotMenuModel.forTile(map, ticker.match(), tile, strategyAt(tile));
     }
 
     /** The enemy types of the wave the player builds for next. */

@@ -16,7 +16,6 @@ import dev.erizo.firewall.client.render.BountyNumbers;
 import dev.erizo.firewall.client.render.DefenseScene;
 import dev.erizo.firewall.client.render.GroundPicker;
 import dev.erizo.firewall.client.render.RangeMarker;
-import dev.erizo.firewall.client.render.TowerSelection;
 import dev.erizo.firewall.client.render.effect.EffectListener;
 import dev.erizo.firewall.client.render.effect.EffectQueue;
 import dev.erizo.firewall.defense.DomainEventPublisher;
@@ -29,12 +28,11 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-/** The match: the 3D map with its HUD, the build spot menu and the tower panel. */
+/** The match: the 3D map with its HUD and the menu on the clicked build spot. */
 public final class DefenseScreen extends ScreenAdapter {
 
     private static final float ZOOM_STEP = 0.1f;
 
-    private final MapLayout map;
     private final AssetCatalog catalog;
     private final DefensePresenter presenter;
     private final Consumer<MatchResult> onFinished;
@@ -42,13 +40,12 @@ public final class DefenseScreen extends ScreenAdapter {
     private final GroundPicker picker;
     private final HudStage hud;
     private final HudPresenter hudPresenter;
-    private final TowerPanel towerPanel;
     private final SpotMenu spotMenu;
     private final EffectQueue effects = new EffectQueue();
     private final BountyNumbers bountyNumbers;
     private final InputMultiplexer playInput;
     private Optional<GridPosition> hovered = Optional.empty();
-    private GridPosition selected;
+    private Optional<SpotMenuModel> openMenu = Optional.empty();
     private boolean finished;
 
     public DefenseScreen(
@@ -58,7 +55,6 @@ public final class DefenseScreen extends ScreenAdapter {
             Function<DomainEventPublisher, DefensePresenter> startMatch,
             Consumer<MatchResult> onFinished) {
         DomainEventPublisher events = new DomainEventPublisher();
-        this.map = map;
         this.catalog = catalog;
         this.presenter = startMatch.apply(events);
         this.onFinished = onFinished;
@@ -66,12 +62,11 @@ public final class DefenseScreen extends ScreenAdapter {
         this.picker = new GroundPicker(map);
         this.hud = new HudStage(new ScreenViewport(), catalog);
         this.hudPresenter = new HudPresenter(hud, presenter.totalWaves());
-        this.towerPanel = new TowerPanel(styles, this::upgradeSelected, this::cycleSelectedTarget, this::sellSelected);
-        this.spotMenu = new SpotMenu(styles, catalog, this::placeOnSpot);
+        this.spotMenu = new SpotMenu(styles, catalog,
+                new SpotMenuActions(this::placeOnSpot, this::upgradeOnSpot, this::cycleTargetOnSpot, this::sellOnSpot));
         this.bountyNumbers = new BountyNumbers(presenter.tracks()::lastKnown);
         events.register(new EffectListener(effects, presenter.tracks()::lastKnown));
         events.register(bountyNumbers);
-        hud.addSidePanel(towerPanel);
         hud.stage().addActor(spotMenu);
         this.playInput = new InputMultiplexer(hud.stage(), new WorldInput());
     }
@@ -86,7 +81,8 @@ public final class DefenseScreen extends ScreenAdapter {
         presenter.update(deltaSeconds);
         bountyNumbers.update(deltaSeconds);
         playEffects();
-        refreshPanels();
+        hudPresenter.refresh(presenter.match(), presenter.waveNumber(), presenter.buildTicksRemaining(),
+                presenter.nextWaveEnemies());
         refreshSpotMenu();
         scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), hovered, shownRange(),
                 bountyNumbers.active());
@@ -114,36 +110,20 @@ public final class DefenseScreen extends ScreenAdapter {
         }
     }
 
-    private void refreshPanels() {
-        hudPresenter.refresh(presenter.match(), presenter.waveNumber(), presenter.buildTicksRemaining(),
-                presenter.nextWaveEnemies());
-        Optional<TowerSelection> selection = selection();
-        if (selection.isEmpty()) {
-            selected = null;
-            towerPanel.hide();
-            return;
-        }
-        towerPanel.show(selection.get(), presenter.strategyAt(selected),
-                upgrade -> presenter.canUpgrade(selected, upgrade));
-    }
-
     private void refreshSpotMenu() {
-        Optional<SpotMenuModel> model = spotMenu.spot()
-                .flatMap(spot -> SpotMenuModel.forTile(map, presenter.match(), spot));
-        if (model.isEmpty()) {
+        openMenu = spotMenu.spot().flatMap(presenter::menuAt);
+        if (openMenu.isEmpty()) {
             spotMenu.close();
             return;
         }
-        spotMenu.show(model.get(), scene.screenPositionOf(model.get().spot()));
+        spotMenu.show(openMenu.get(), scene.screenPositionOf(openMenu.get().spot()));
     }
 
     private Optional<RangeMarker> shownRange() {
-        Optional<RangeMarker> preview = spotMenu.spot().flatMap(spot -> spotMenu.hoveredOption()
-                .map(kind -> new RangeMarker(spot, kind.stats().rangeTiles())));
-        if (preview.isPresent()) {
-            return preview;
-        }
-        return selection().map(tower -> new RangeMarker(tower.position(), tower.rangeTiles()));
+        return openMenu.flatMap(menu -> menu.builtTower()
+                .map(tower -> new RangeMarker(menu.spot(), tower.rangeTiles()))
+                .or(() -> spotMenu.hoveredOption()
+                        .map(kind -> new RangeMarker(menu.spot(), kind.stats().rangeTiles()))));
     }
 
     private void finishWhenOver() {
@@ -153,32 +133,24 @@ public final class DefenseScreen extends ScreenAdapter {
         }
     }
 
-    private Optional<TowerSelection> selection() {
-        return Optional.ofNullable(selected).flatMap(presenter::selectionAt);
-    }
-
     private void placeOnSpot(TowerKind kind) {
         spotMenu.spot()
                 .filter(spot -> presenter.placeTower(kind, spot))
-                .ifPresent(spot -> spotMenu.close());
+                .ifPresent(spot -> closeMenu());
     }
 
-    private void upgradeSelected(UpgradeKind upgrade) {
-        if (selected != null) {
-            presenter.upgrade(selected, upgrade);
-        }
+    private void upgradeOnSpot(UpgradeKind upgrade) {
+        spotMenu.spot().ifPresent(spot -> presenter.upgrade(spot, upgrade));
     }
 
-    private void cycleSelectedTarget() {
-        if (selected != null) {
-            presenter.cycleStrategy(selected);
-        }
+    private void cycleTargetOnSpot() {
+        spotMenu.spot().ifPresent(presenter::cycleStrategy);
     }
 
-    private void sellSelected() {
-        if (selected != null && presenter.sell(selected)) {
-            selected = null;
-        }
+    private void sellOnSpot() {
+        spotMenu.spot()
+                .filter(presenter::sell)
+                .ifPresent(spot -> closeMenu());
     }
 
     private Optional<GridPosition> tileUnder(int screenX, int screenY) {
@@ -186,22 +158,16 @@ public final class DefenseScreen extends ScreenAdapter {
     }
 
     private void clickTile(Optional<GridPosition> tile) {
-        spotMenu.close();
-        Optional<SpotMenuModel> menu = tile.flatMap(target -> SpotMenuModel.forTile(map, presenter.match(), target));
-        if (menu.isPresent()) {
-            selected = null;
-            spotMenu.open(menu.get());
-            return;
-        }
-        selected = tile.filter(target -> presenter.selectionAt(target).isPresent()).orElse(null);
+        closeMenu();
+        tile.filter(target -> presenter.menuAt(target).isPresent()).ifPresent(spotMenu::open);
     }
 
-    private void cancel() {
+    private void closeMenu() {
         spotMenu.close();
-        selected = null;
+        openMenu = Optional.empty();
     }
 
-    /** Mouse and keyboard on the 3D map: hover, open menus, select, rotate and zoom. */
+    /** Mouse and keyboard on the 3D map: hover, open menus, rotate and zoom. */
     private final class WorldInput extends InputAdapter {
 
         @Override
@@ -213,7 +179,7 @@ public final class DefenseScreen extends ScreenAdapter {
         @Override
         public boolean touchDown(int screenX, int screenY, int pointer, int button) {
             if (button == Input.Buttons.RIGHT) {
-                cancel();
+                closeMenu();
                 return true;
             }
             clickTile(tileUnder(screenX, screenY));
@@ -227,7 +193,7 @@ public final class DefenseScreen extends ScreenAdapter {
             } else if (keycode == Input.Keys.E) {
                 scene.camera().rotateClockwise();
             } else if (keycode == Input.Keys.ESCAPE) {
-                cancel();
+                closeMenu();
             }
             return true;
         }

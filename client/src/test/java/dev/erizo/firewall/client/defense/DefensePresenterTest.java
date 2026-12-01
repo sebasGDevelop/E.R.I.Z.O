@@ -89,7 +89,7 @@ class DefensePresenterTest {
 
         presenter.update(ONE_TICK);
 
-        assertThat(presenter.selectionAt(BUILD_TILE).orElseThrow().rangeTiles()).isEqualTo(3.0);
+        assertThat(presenter.menuAt(BUILD_TILE).orElseThrow().builtTower().orElseThrow().rangeTiles()).isEqualTo(3.0);
     }
 
     @Test

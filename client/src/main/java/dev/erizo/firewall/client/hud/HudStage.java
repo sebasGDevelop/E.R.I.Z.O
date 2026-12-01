@@ -1,7 +1,6 @@
 package dev.erizo.firewall.client.hud;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -56,15 +55,6 @@ public final class HudStage implements HudView, Disposable {
     /** The stage, so a screen can route input to the HUD. */
     public Stage stage() {
         return stage;
-    }
-
-    /** Shows an extra panel along the right edge of the HUD. */
-    public void addSidePanel(Actor panel) {
-        Table side = new Table();
-        side.setFillParent(true);
-        side.right().padRight(PAD);
-        side.add(panel);
-        stage.addActor(side);
     }
 
     private void layout() {
