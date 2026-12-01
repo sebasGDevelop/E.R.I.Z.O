@@ -30,6 +30,7 @@
     "icon.hud.bits": "ui/icons/hud-bits.png",
     "icon.hud.node-integrity": "ui/icons/hud-node-integrity.png",
     "icon.hud.sell": "ui/icons/hud-sell.png",
+    "icon.hud.target": "ui/icons/hud-target.png",
     "icon.hud.wave": "ui/icons/hud-wave.png"
   },
   "fonts": {
