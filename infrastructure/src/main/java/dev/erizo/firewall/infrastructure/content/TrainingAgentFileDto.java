@@ -8,6 +8,5 @@ record TrainingAgentFileDto(
         @JsonProperty("wavesCleared") int wavesCleared,
         @JsonProperty("nodeIntegrity") int nodeIntegrity,
         @JsonProperty("bitsLeft") int bitsLeft,
-        @JsonProperty("missionsCompleted") int missionsCompleted,
         @JsonProperty("towersSold") int towersSold) {
 }

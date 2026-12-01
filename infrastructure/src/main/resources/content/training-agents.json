@@ -1,13 +1,13 @@
 [
-  { "agentName": "Agent Spinelock", "wavesCleared": 8, "nodeIntegrity": 18, "bitsLeft": 142, "missionsCompleted": 2, "towersSold": 1 },
-  { "agentName": "Agent Checksum", "wavesCleared": 8, "nodeIntegrity": 16, "bitsLeft": 97, "missionsCompleted": 2, "towersSold": 0 },
-  { "agentName": "Agent Rubber Duck", "wavesCleared": 8, "nodeIntegrity": 15, "bitsLeft": 211, "missionsCompleted": 1, "towersSold": 2 },
-  { "agentName": "Agent Nonce", "wavesCleared": 8, "nodeIntegrity": 12, "bitsLeft": 64, "missionsCompleted": 2, "towersSold": 3 },
-  { "agentName": "Agent Root Cause", "wavesCleared": 8, "nodeIntegrity": 9, "bitsLeft": 158, "missionsCompleted": 1, "towersSold": 0 },
-  { "agentName": "Agent Off-By-One", "wavesCleared": 8, "nodeIntegrity": 1, "bitsLeft": 23, "missionsCompleted": 2, "towersSold": 4 },
-  { "agentName": "Agent Handshake", "wavesCleared": 7, "nodeIntegrity": 0, "bitsLeft": 88, "missionsCompleted": 2, "towersSold": 1 },
-  { "agentName": "Agent Quill", "wavesCleared": 6, "nodeIntegrity": 0, "bitsLeft": 45, "missionsCompleted": 2, "towersSold": 0 },
-  { "agentName": "Agent Burrow", "wavesCleared": 5, "nodeIntegrity": 0, "bitsLeft": 130, "missionsCompleted": 1, "towersSold": 2 },
-  { "agentName": "Agent Sudo", "wavesCleared": 3, "nodeIntegrity": 0, "bitsLeft": 12, "missionsCompleted": 1, "towersSold": 5 },
-  { "agentName": "Agent Fuzzer", "wavesCleared": 2, "nodeIntegrity": 0, "bitsLeft": 71, "missionsCompleted": 0, "towersSold": 0 }
+  { "agentName": "Agent Spinelock", "wavesCleared": 8, "nodeIntegrity": 18, "bitsLeft": 142, "towersSold": 1 },
+  { "agentName": "Agent Checksum", "wavesCleared": 8, "nodeIntegrity": 16, "bitsLeft": 97, "towersSold": 0 },
+  { "agentName": "Agent Rubber Duck", "wavesCleared": 8, "nodeIntegrity": 15, "bitsLeft": 211, "towersSold": 2 },
+  { "agentName": "Agent Nonce", "wavesCleared": 8, "nodeIntegrity": 12, "bitsLeft": 64, "towersSold": 3 },
+  { "agentName": "Agent Root Cause", "wavesCleared": 8, "nodeIntegrity": 9, "bitsLeft": 158, "towersSold": 0 },
+  { "agentName": "Agent Off-By-One", "wavesCleared": 8, "nodeIntegrity": 1, "bitsLeft": 23, "towersSold": 4 },
+  { "agentName": "Agent Handshake", "wavesCleared": 7, "nodeIntegrity": 0, "bitsLeft": 88, "towersSold": 1 },
+  { "agentName": "Agent Quill", "wavesCleared": 6, "nodeIntegrity": 0, "bitsLeft": 45, "towersSold": 0 },
+  { "agentName": "Agent Burrow", "wavesCleared": 5, "nodeIntegrity": 0, "bitsLeft": 130, "towersSold": 2 },
+  { "agentName": "Agent Sudo", "wavesCleared": 3, "nodeIntegrity": 0, "bitsLeft": 12, "towersSold": 5 },
+  { "agentName": "Agent Fuzzer", "wavesCleared": 2, "nodeIntegrity": 0, "bitsLeft": 71, "towersSold": 0 }
 ]
