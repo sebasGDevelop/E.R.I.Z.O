@@ -23,6 +23,7 @@ import dev.erizo.firewall.client.screen.UiStyles;
 import dev.erizo.firewall.community.LeaderboardEntry;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
+import dev.erizo.firewall.content.WaveSource;
 import dev.erizo.firewall.defense.MatchResult;
 import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
@@ -40,22 +41,21 @@ public final class HedgehogFirewallGame extends Game {
 
     private static final String PLAYER_NAME = "You";
     private static final String MANIFEST = "manifest.json";
-    private static final String FIRST_MAP_ID = "treehouse-grove";
 
     private final Map<ScreenId, Supplier<Screen>> screens = new EnumMap<>(ScreenId.class);
     private GltfAssetCatalog catalog;
     private UiStyles styles;
     private MatchResult lastResult;
+    private MapDefinition chosenMap;
+    private List<WaveDefinition> chosenWaves;
 
     @Override
     public void create() {
         catalog = new GltfAssetCatalog(loadManifest(), Gdx.files::internal, new PlaceholderFactory(),
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
-        JsonContentSource content = new JsonContentSource();
-        MapDefinition map = content.map(FIRST_MAP_ID);
         ScreenFlow flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
-        registerScreens(flow, map, content.loadWaves(map.id()));
+        registerScreens(flow, new JsonContentSource());
         switchTo(ScreenId.HEADQUARTERS);
     }
 
@@ -66,20 +66,30 @@ public final class HedgehogFirewallGame extends Game {
         catalog.dispose();
     }
 
-    private void registerScreens(ScreenFlow flow, MapDefinition map, List<WaveDefinition> waves) {
-        StartMatchUseCase startMatch = new StartMatchUseCase(map, waves);
+    private void registerScreens(ScreenFlow flow, JsonContentSource content) {
+        List<MapDefinition> maps = content.maps();
         WeeklyLeaderboardUseCase leaderboard = new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource());
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
-        screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, map.name(), waves.size()));
-        screens.put(ScreenId.DEFENSE, () -> new DefenseScreen(startMatch.layout(), catalog, styles,
-                events -> new DefensePresenter(startMatch, startMatch.path(), waves, events),
+        screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, maps, map -> choose(content, map)));
+        screens.put(ScreenId.DEFENSE, () -> defenseScreen(flow));
+        screens.put(ScreenId.AGENT_REPORT, () -> new AgentReportScreen(styles, flow, lastResult, chosenWaves.size()));
+        screens.put(ScreenId.LEADERBOARD, () -> new LeaderboardScreen(styles, flow, leaderboard.show(
+                Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score())))));
+    }
+
+    private void choose(WaveSource waves, MapDefinition map) {
+        chosenMap = map;
+        chosenWaves = waves.loadWaves(map.id());
+    }
+
+    private Screen defenseScreen(ScreenFlow flow) {
+        StartMatchUseCase startMatch = new StartMatchUseCase(chosenMap, chosenWaves);
+        return new DefenseScreen(startMatch.layout(), catalog, styles,
+                events -> new DefensePresenter(startMatch, startMatch.path(), chosenWaves, events),
                 result -> {
                     lastResult = result;
                     flow.advance();
-                }));
-        screens.put(ScreenId.AGENT_REPORT, () -> new AgentReportScreen(styles, flow, lastResult, waves.size()));
-        screens.put(ScreenId.LEADERBOARD, () -> new LeaderboardScreen(styles, flow, leaderboard.show(
-                Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score())))));
+                });
     }
 
     private void switchTo(ScreenId id) {

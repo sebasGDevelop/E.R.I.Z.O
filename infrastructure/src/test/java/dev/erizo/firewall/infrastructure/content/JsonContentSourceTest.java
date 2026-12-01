@@ -91,6 +91,13 @@ class JsonContentSourceTest {
     }
 
     @Test
+    void maps_bundledContent_listsTreehouseGrove() {
+        List<String> ids = new JsonContentSource().maps().stream().map(MapDefinition::id).toList();
+
+        assertThat(ids).containsExactly("treehouse-grove");
+    }
+
+    @Test
     void map_readsTheDisplayName() {
         assertThat(source.map("test-hollow").name()).isEqualTo("Test Hollow");
     }
