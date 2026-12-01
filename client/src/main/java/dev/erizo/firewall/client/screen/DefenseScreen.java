@@ -14,14 +14,12 @@ import dev.erizo.firewall.client.hud.HudStage;
 import dev.erizo.firewall.client.render.BountyNumbers;
 import dev.erizo.firewall.client.render.DefenseScene;
 import dev.erizo.firewall.client.render.GroundPicker;
-import dev.erizo.firewall.client.render.PlacementGhost;
 import dev.erizo.firewall.client.render.TowerSelection;
 import dev.erizo.firewall.client.render.effect.EffectListener;
 import dev.erizo.firewall.client.render.effect.EffectQueue;
 import dev.erizo.firewall.defense.DomainEventPublisher;
 import dev.erizo.firewall.defense.MapLayout;
 import dev.erizo.firewall.defense.MatchResult;
-import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.Optional;
@@ -38,13 +36,13 @@ public final class DefenseScreen extends ScreenAdapter {
     private final Consumer<MatchResult> onFinished;
     private final DefenseScene scene;
     private final GroundPicker picker;
-    private final PlacementGhost ghost;
     private final HudStage hud;
     private final HudPresenter hudPresenter;
     private final TowerPanel towerPanel;
     private final EffectQueue effects = new EffectQueue();
     private final BountyNumbers bountyNumbers;
     private final InputMultiplexer playInput;
+    private Optional<GridPosition> hovered = Optional.empty();
     private GridPosition selected;
     private boolean finished;
 
@@ -60,8 +58,7 @@ public final class DefenseScreen extends ScreenAdapter {
         this.onFinished = onFinished;
         this.scene = new DefenseScene(map, catalog);
         this.picker = new GroundPicker(map);
-        this.ghost = new PlacementGhost(catalog, presenter::canPlace);
-        this.hud = new HudStage(new ScreenViewport(), catalog, this::pickTower);
+        this.hud = new HudStage(new ScreenViewport(), catalog);
         this.hudPresenter = new HudPresenter(hud, presenter.totalWaves());
         this.towerPanel = new TowerPanel(styles, this::upgradeSelected, this::cycleSelectedTarget, this::sellSelected);
         this.bountyNumbers = new BountyNumbers(presenter.tracks()::lastKnown);
@@ -82,7 +79,7 @@ public final class DefenseScreen extends ScreenAdapter {
         bountyNumbers.update(deltaSeconds);
         playEffects();
         refreshPanels();
-        scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), ghost, selection(),
+        scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), hovered, selection(),
                 bountyNumbers.active());
         hud.render(deltaSeconds);
         finishWhenOver();
@@ -132,11 +129,6 @@ public final class DefenseScreen extends ScreenAdapter {
         return Optional.ofNullable(selected).flatMap(presenter::selectionAt);
     }
 
-    private void pickTower(TowerKind kind) {
-        selected = null;
-        ghost.pick(kind);
-    }
-
     private void upgradeSelected(UpgradeKind upgrade) {
         if (selected != null) {
             presenter.upgrade(selected, upgrade);
@@ -160,27 +152,19 @@ public final class DefenseScreen extends ScreenAdapter {
     }
 
     private void clickTile(Optional<GridPosition> tile) {
-        Optional<TowerKind> placing = ghost.kind();
-        if (placing.isPresent()) {
-            ghost.placeableTile()
-                    .filter(target -> presenter.placeTower(placing.get(), target))
-                    .ifPresent(target -> ghost.clear());
-            return;
-        }
         selected = tile.filter(target -> presenter.selectionAt(target).isPresent()).orElse(null);
     }
 
     private void cancel() {
-        ghost.clear();
         selected = null;
     }
 
-    /** Mouse and keyboard on the 3D map: place, select, rotate and zoom. */
+    /** Mouse and keyboard on the 3D map: hover, select, rotate and zoom. */
     private final class WorldInput extends InputAdapter {
 
         @Override
         public boolean mouseMoved(int screenX, int screenY) {
-            ghost.hover(tileUnder(screenX, screenY));
+            hovered = tileUnder(screenX, screenY);
             return false;
         }
 

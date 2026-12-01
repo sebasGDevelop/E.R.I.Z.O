@@ -63,26 +63,13 @@ class HudPresenterTest {
         assertThat(view.lastStatus.nextWaveEnemies()).containsExactly(EnemyKind.WORMY, EnemyKind.TROJY);
     }
 
-    @Test
-    void refresh_showsTheShopForTheMatchBits() {
-        presenter.refresh(freshMatch(), 1, 300, List.of());
-
-        assertThat(view.lastShop).allMatch(ShopEntry::affordable);
-    }
-
     private static final class RecordingHudView implements HudView {
 
         private HudSnapshot lastStatus;
-        private List<ShopEntry> lastShop;
 
         @Override
         public void showStatus(HudSnapshot snapshot) {
             lastStatus = snapshot;
-        }
-
-        @Override
-        public void showShop(List<ShopEntry> entries) {
-            lastShop = entries;
         }
     }
 }

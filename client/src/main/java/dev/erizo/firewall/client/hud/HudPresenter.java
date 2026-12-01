@@ -15,7 +15,7 @@ public final class HudPresenter {
         this.totalWaves = totalWaves;
     }
 
-    /** Pushes the match's bits, integrity and wave progress to the view, with the shop state. */
+    /** Pushes the match's bits, integrity, wave progress and next wave preview to the view. */
     public void refresh(DefenseMatch match, int waveNumber, int buildTicksRemaining, List<EnemyKind> nextWave) {
         view.showStatus(new HudSnapshot(
                 match.bits().amount(),
@@ -24,6 +24,5 @@ public final class HudPresenter {
                 totalWaves,
                 buildTicksRemaining,
                 nextWave.stream().distinct().toList()));
-        view.showShop(ShopEntry.forBits(match.bits()));
     }
 }

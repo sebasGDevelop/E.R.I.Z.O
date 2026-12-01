@@ -15,6 +15,7 @@ import dev.erizo.firewall.defense.Enemy;
 import dev.erizo.firewall.defense.MapLayout;
 import dev.erizo.firewall.defense.Tower;
 import dev.erizo.firewall.shared.EnemyId;
+import dev.erizo.firewall.shared.GridPosition;
 import dev.erizo.firewall.shared.TowerId;
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +32,11 @@ public final class DefenseScene implements Disposable {
 
     private static final Color SKY = new Color(0.55f, 0.75f, 0.85f, 1f);
     private static final Color SELECTED_RANGE = Color.CYAN;
+    private static final Color SPOT = new Color(1f, 1f, 1f, 0.55f);
+    private static final Color SPOT_HOVERED = new Color(1f, 0.85f, 0.25f, 0.95f);
+    private static final float SPOT_INNER_RADIUS = 0.30f;
+    private static final float SPOT_OUTER_RADIUS = 0.42f;
+    private static final float SPOT_HOVERED_OUTER_RADIUS = 0.47f;
     private static final float AMBIENT = 0.6f;
     private static final float SUN_INTENSITY = 1.6f;
 
@@ -39,6 +45,7 @@ public final class DefenseScene implements Disposable {
     private final Environment environment = new Environment();
     private final IsoCamera camera;
     private final MapView mapView;
+    private final BuildSpotMarkers spotMarkers;
     private final BuzzCloudView buzzCloud;
     private final RangeDecal decal = new RangeDecal();
     private final WorldOverlay overlay;
@@ -50,14 +57,15 @@ public final class DefenseScene implements Disposable {
         this.batch = new ModelBatch(PBRShaderProvider.createDefault(shaderConfig()));
         this.camera = new IsoCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapCenter(map));
         this.mapView = new MapView(map, catalog);
+        this.spotMarkers = new BuildSpotMarkers(map);
         this.buzzCloud = new BuzzCloudView(catalog);
         this.overlay = new WorldOverlay(catalog.font("font.body"));
         environment.set(new ColorAttribute(ColorAttribute.AmbientLight, AMBIENT, AMBIENT, AMBIENT, 1f));
         environment.add(new DirectionalLightEx().set(Color.WHITE, new Vector3(-0.4f, -1f, -0.3f), SUN_INTENSITY));
     }
 
-    /** Draws one frame: the world, the placement ghost, range circles, health bars and bounty numbers. */
-    public void render(DefenseMatch match, EnemyTracks tracks, double alpha, PlacementGhost ghost,
+    /** Draws one frame: the world, build spot rings, range circles, health bars and bounty numbers. */
+    public void render(DefenseMatch match, EnemyTracks tracks, double alpha, Optional<GridPosition> hovered,
                        Optional<TowerSelection> selected, List<FloatingNumber> numbers) {
         syncTowers(match.towers());
         Gdx.gl.glClearColor(SKY.r, SKY.g, SKY.b, 1f);
@@ -66,9 +74,8 @@ public final class DefenseScene implements Disposable {
         mapView.render(batch, environment);
         towers.values().forEach(view -> view.render(batch, environment));
         drawEnemies(tracks, alpha);
-        ghost.render(batch, environment);
         batch.end();
-        ghost.renderRange(decal, camera.camera());
+        drawSpotMarkers(match, hovered);
         selected.ifPresent(selection -> decal.drawRange(
                 camera.camera(), WorldPoint.ofGrid(selection.position()), selection.rangeTiles(), SELECTED_RANGE));
         overlay.drawHealthBars(camera.camera(), healthBars(tracks, alpha));
@@ -82,6 +89,14 @@ public final class DefenseScene implements Disposable {
     /** Keeps the camera's view matched to the window. */
     public void resize(int width, int height) {
         camera.resize(width, height);
+    }
+
+    private void drawSpotMarkers(DefenseMatch match, Optional<GridPosition> hovered) {
+        for (SpotMarker marker : spotMarkers.markers(match, hovered)) {
+            decal.drawRing(camera.camera(), WorldPoint.ofGrid(marker.position()), SPOT_INNER_RADIUS,
+                    marker.highlighted() ? SPOT_HOVERED_OUTER_RADIUS : SPOT_OUTER_RADIUS,
+                    marker.highlighted() ? SPOT_HOVERED : SPOT);
+        }
     }
 
     private void drawEnemies(EnemyTracks tracks, double alpha) {

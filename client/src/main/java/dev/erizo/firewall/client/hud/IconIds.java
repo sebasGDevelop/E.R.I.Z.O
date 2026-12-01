@@ -26,7 +26,7 @@ public final class IconIds {
     private IconIds() {
     }
 
-    /** The shop icon id for a tower kind. */
+    /** The icon id for a tower kind. */
     public static String towerIcon(TowerKind kind) {
         return TOWER_ICONS.get(kind);
     }
