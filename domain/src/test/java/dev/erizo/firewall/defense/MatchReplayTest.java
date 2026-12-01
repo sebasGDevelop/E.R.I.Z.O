@@ -1,6 +1,7 @@
 package dev.erizo.firewall.defense;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
@@ -95,5 +96,23 @@ class MatchReplayTest {
         MatchResult result = replay.run(SEED, new CommandLog());
 
         assertThat(result.nodeIntegrity()).isEqualTo(0);
+    }
+
+    @Test
+    void run_commandPlacingATowerOnThePath_isRejectedAsAPlacementError() {
+        CommandLog log = new CommandLog();
+        log.record(new PlaceTowerCommand(0, TowerKind.SPIKE_WALL, new GridPosition(3, 0)));
+        MatchReplay replay = new MatchReplay(map, path, oneWormyWave());
+
+        assertThatThrownBy(() -> replay.run(SEED, log)).isInstanceOf(InvalidPlacementException.class);
+    }
+
+    @Test
+    void run_commandPlacingATowerOutsideTheMap_isRejectedAsAPlacementError() {
+        CommandLog log = new CommandLog();
+        log.record(new PlaceTowerCommand(0, TowerKind.SPIKE_WALL, new GridPosition(12, 1)));
+        MatchReplay replay = new MatchReplay(map, path, oneWormyWave());
+
+        assertThatThrownBy(() -> replay.run(SEED, log)).isInstanceOf(InvalidPlacementException.class);
     }
 }

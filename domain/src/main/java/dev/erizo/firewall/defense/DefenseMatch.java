@@ -167,8 +167,8 @@ public final class DefenseMatch {
     }
 
     private void requireBuildableTile(GridPosition position) {
-        if (map.tileAt(position) != TileType.BUILD) {
-            throw new InvalidPlacementException("Tile " + position + " is not a BUILD tile");
+        if (!map.contains(position) || map.tileAt(position) != TileType.BUILD) {
+            throw new InvalidPlacementException("Tile " + position + " is not a build spot");
         }
     }
 

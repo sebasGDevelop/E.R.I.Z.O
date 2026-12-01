@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 
 class TrainingAgentLeaderboardSourceTest {
 
-    private static final List<WaveDefinition> WAVES = new JsonContentSource("content/waves.json").loadWaves();
+    private static final List<WaveDefinition> WAVES = new JsonContentSource().loadWaves("treehouse-grove");
 
     private final TrainingAgentLeaderboardSource source = new TrainingAgentLeaderboardSource();
 

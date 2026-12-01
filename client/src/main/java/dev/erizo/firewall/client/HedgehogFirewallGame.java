@@ -54,7 +54,7 @@ public final class HedgehogFirewallGame extends Game {
         catalog = new GltfAssetCatalog(loadManifest(), Gdx.files::internal, new PlaceholderFactory(),
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
-        List<WaveDefinition> waves = new JsonContentSource("content/waves.json").loadWaves();
+        List<WaveDefinition> waves = new JsonContentSource().loadWaves(ReleaseOneMap.ID);
         ScreenFlow flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
         registerScreens(flow, waves);
         switchTo(ScreenId.HEADQUARTERS);

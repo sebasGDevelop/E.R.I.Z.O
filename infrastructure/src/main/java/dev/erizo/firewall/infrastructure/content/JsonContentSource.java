@@ -2,41 +2,99 @@ package dev.erizo.firewall.infrastructure.content;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.erizo.firewall.content.MapDefinition;
+import dev.erizo.firewall.content.MapSource;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
 import dev.erizo.firewall.content.WaveSource;
+import dev.erizo.firewall.defense.InvalidMapException;
+import dev.erizo.firewall.defense.MapTrace;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Pattern;
 
-/** Loads wave content from JSON classpath resources. */
-public final class JsonContentSource implements WaveSource {
+/** Loads maps from {@code <root>/maps/<mapId>.json} and their waves from {@code <root>/waves/<mapId>.json}. */
+public final class JsonContentSource implements MapSource, WaveSource {
 
-    private final ObjectMapper objectMapper;
-    private final String wavesPath;
+    private static final String DEFAULT_ROOT = "content";
+    private static final String JSON = ".json";
+    private static final Pattern MAP_ID = Pattern.compile("[a-z0-9]+(-[a-z0-9]+)*");
 
-    public JsonContentSource(String wavesPath) {
-        this.objectMapper = new ObjectMapper();
-        this.wavesPath = wavesPath;
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final String root;
+    private final ClassLoader loader;
+    private final ClasspathFolder folder;
+
+    public JsonContentSource() {
+        this(DEFAULT_ROOT);
+    }
+
+    public JsonContentSource(String root) {
+        this(root, JsonContentSource.class.getClassLoader());
+    }
+
+    JsonContentSource(String root, ClassLoader loader) {
+        this.root = root;
+        this.loader = loader;
+        this.folder = new ClasspathFolder(loader);
     }
 
     @Override
-    public List<WaveDefinition> loadWaves() {
-        List<WaveFileDto> dtos = readList(wavesPath, new TypeReference<List<WaveFileDto>>() {});
+    public List<MapDefinition> maps() {
+        return folder.fileNames(root + "/maps").stream()
+                .filter(name -> name.endsWith(JSON))
+                .map(name -> name.substring(0, name.length() - JSON.length()))
+                .map(this::map)
+                .toList();
+    }
+
+    @Override
+    public MapDefinition map(String mapId) {
+        String path = root + "/maps/" + requireMapId(mapId) + JSON;
+        MapFileDto dto = read(path, new TypeReference<MapFileDto>() {});
+        if (!mapId.equals(dto.id())) {
+            throw new ContentLoadException("Map file " + path + " declares id " + dto.id());
+        }
+        return checked(dto);
+    }
+
+    @Override
+    public List<WaveDefinition> loadWaves(String mapId) {
+        String path = root + "/waves/" + requireMapId(mapId) + JSON;
+        List<WaveFileDto> dtos = read(path, new TypeReference<List<WaveFileDto>>() {});
         return dtos.stream()
                 .sorted(Comparator.comparingInt(WaveFileDto::number))
                 .map(JsonContentSource::toWaveDefinition)
                 .toList();
     }
 
-    private <T> List<T> readList(String resourcePath, TypeReference<List<T>> type) {
-        try (InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+    private <T> T read(String resourcePath, TypeReference<T> type) {
+        try (InputStream stream = loader.getResourceAsStream(resourcePath)) {
             if (stream == null) {
                 throw new ContentLoadException("Content resource not found: " + resourcePath);
             }
             return objectMapper.readValue(stream, type);
-        } catch (java.io.IOException cause) {
+        } catch (IOException cause) {
             throw new ContentLoadException("Could not read content: " + resourcePath, cause);
+        }
+    }
+
+    private static String requireMapId(String mapId) {
+        if (mapId == null || !MAP_ID.matcher(mapId).matches()) {
+            throw new ContentLoadException("Map id must be lowercase words joined by dashes: " + mapId);
+        }
+        return mapId;
+    }
+
+    private static MapDefinition checked(MapFileDto dto) {
+        try {
+            MapDefinition definition = new MapDefinition(dto.id(), dto.name(), dto.rows());
+            MapTrace.of(definition);
+            return definition;
+        } catch (IllegalArgumentException | InvalidMapException problem) {
+            throw new ContentLoadException(problem.getMessage(), problem);
         }
     }
 

@@ -19,7 +19,7 @@ class WaveSourceExtensionTest {
 
     private static final class InMemoryWaveSource implements WaveSource {
         @Override
-        public List<WaveDefinition> loadWaves() {
+        public List<WaveDefinition> loadWaves(String mapId) {
             return List.of(new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0))));
         }
     }
@@ -48,7 +48,7 @@ class WaveSourceExtensionTest {
     @Test
     void newWaveSource_drivesAMatch_withoutEditingExistingClasses() {
         MapLayout map = buildMap();
-        List<WaveDefinition> waves = new InMemoryWaveSource().loadWaves();
+        List<WaveDefinition> waves = new InMemoryWaveSource().loadWaves("test-grove");
         MatchReplay replay = new MatchReplay(map, straightPath(map), waves);
 
         MatchResult result = replay.run(new Seed(1), new CommandLog());
