@@ -4,7 +4,6 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.files.FileHandle;
-import dev.erizo.firewall.application.PlayMissionUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
 import dev.erizo.firewall.application.WeeklyLeaderboardUseCase;
 import dev.erizo.firewall.client.assets.AssetManifest;
@@ -13,7 +12,6 @@ import dev.erizo.firewall.client.assets.GltfAssetCatalog;
 import dev.erizo.firewall.client.assets.MissingAssetLog;
 import dev.erizo.firewall.client.assets.PlaceholderFactory;
 import dev.erizo.firewall.client.defense.DefensePresenter;
-import dev.erizo.firewall.client.mission.MissionOffer;
 import dev.erizo.firewall.client.screen.AgentReportScreen;
 import dev.erizo.firewall.client.screen.DefenseScreen;
 import dev.erizo.firewall.client.screen.HeadquartersScreen;
@@ -31,9 +29,6 @@ import dev.erizo.firewall.defense.MatchResult;
 import dev.erizo.firewall.defense.ReleaseOneMap;
 import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
-import dev.erizo.firewall.missions.Mission;
-import dev.erizo.firewall.missions.MissionFactory;
-import dev.erizo.firewall.missions.MissionSchedule;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -48,8 +43,6 @@ public final class HedgehogFirewallGame extends Game {
 
     private static final String PLAYER_NAME = "You";
     private static final String MANIFEST = "manifest.json";
-    private static final String INTERCEPT_MISSION = "intercept-the-message";
-    private static final String SEAL_MISSION = "is-this-seal-real";
 
     private final Map<ScreenId, Supplier<Screen>> screens = new EnumMap<>(ScreenId.class);
     private GltfAssetCatalog catalog;
@@ -61,11 +54,9 @@ public final class HedgehogFirewallGame extends Game {
         catalog = new GltfAssetCatalog(loadManifest(), Gdx.files::internal, new PlaceholderFactory(),
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
-        JsonContentSource content = new JsonContentSource("content/waves.json", "content/missions.json");
-        List<WaveDefinition> waves = content.loadWaves();
-        List<Mission> missions = content.loadMissions().stream().map(new MissionFactory()::create).toList();
+        List<WaveDefinition> waves = new JsonContentSource("content/waves.json").loadWaves();
         ScreenFlow flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
-        registerScreens(flow, waves, missions);
+        registerScreens(flow, waves);
         switchTo(ScreenId.HEADQUARTERS);
     }
 
@@ -76,7 +67,7 @@ public final class HedgehogFirewallGame extends Game {
         catalog.dispose();
     }
 
-    private void registerScreens(ScreenFlow flow, List<WaveDefinition> waves, List<Mission> missions) {
+    private void registerScreens(ScreenFlow flow, List<WaveDefinition> waves) {
         MapLayout map = ReleaseOneMap.layout();
         EnemyPath path = ReleaseOneMap.path();
         StartMatchUseCase startMatch = new StartMatchUseCase(map, path, waves);
@@ -84,8 +75,7 @@ public final class HedgehogFirewallGame extends Game {
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
         screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, ReleaseOneMap.NAME, waves.size()));
         screens.put(ScreenId.DEFENSE, () -> new DefenseScreen(map, catalog, styles,
-                events -> new DefensePresenter(startMatch, path, waves, new MissionOffer(schedule(missions)), events),
-                new PlayMissionUseCase(),
+                events -> new DefensePresenter(startMatch, path, waves, events),
                 result -> {
                     lastResult = result;
                     flow.advance();
@@ -101,18 +91,6 @@ public final class HedgehogFirewallGame extends Game {
         if (previous != null) {
             previous.dispose();
         }
-    }
-
-    private static MissionSchedule schedule(List<Mission> missions) {
-        return MissionSchedule.forReleaseOne(missionWithId(missions, INTERCEPT_MISSION),
-                missionWithId(missions, SEAL_MISSION));
-    }
-
-    private static Mission missionWithId(List<Mission> missions, String id) {
-        return missions.stream()
-                .filter(mission -> mission.id().equals(id))
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Mission content is missing " + id));
     }
 
     private static AssetManifest loadManifest() {

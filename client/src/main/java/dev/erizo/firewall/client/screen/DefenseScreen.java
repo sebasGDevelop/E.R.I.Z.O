@@ -7,12 +7,10 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import dev.erizo.firewall.application.PlayMissionUseCase;
 import dev.erizo.firewall.client.assets.AssetCatalog;
 import dev.erizo.firewall.client.defense.DefensePresenter;
 import dev.erizo.firewall.client.hud.HudPresenter;
 import dev.erizo.firewall.client.hud.HudStage;
-import dev.erizo.firewall.client.mission.MissionOverlay;
 import dev.erizo.firewall.client.render.BountyNumbers;
 import dev.erizo.firewall.client.render.DefenseScene;
 import dev.erizo.firewall.client.render.GroundPicker;
@@ -30,7 +28,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-/** The match: the 3D map with its HUD, the tower panel and the spy mission overlay. */
+/** The match: the 3D map with its HUD and the tower panel. */
 public final class DefenseScreen extends ScreenAdapter {
 
     private static final float ZOOM_STEP = 0.1f;
@@ -44,7 +42,6 @@ public final class DefenseScreen extends ScreenAdapter {
     private final HudStage hud;
     private final HudPresenter hudPresenter;
     private final TowerPanel towerPanel;
-    private final MissionOverlay missionOverlay;
     private final EffectQueue effects = new EffectQueue();
     private final BountyNumbers bountyNumbers;
     private final InputMultiplexer playInput;
@@ -56,7 +53,6 @@ public final class DefenseScreen extends ScreenAdapter {
             AssetCatalog catalog,
             UiStyles styles,
             Function<DomainEventPublisher, DefensePresenter> startMatch,
-            PlayMissionUseCase playMission,
             Consumer<MatchResult> onFinished) {
         DomainEventPublisher events = new DomainEventPublisher();
         this.catalog = catalog;
@@ -68,9 +64,6 @@ public final class DefenseScreen extends ScreenAdapter {
         this.hud = new HudStage(new ScreenViewport(), catalog, this::pickTower);
         this.hudPresenter = new HudPresenter(hud, presenter.totalWaves());
         this.towerPanel = new TowerPanel(styles, this::upgradeSelected, this::cycleSelectedTarget, this::sellSelected);
-        this.missionOverlay = new MissionOverlay(
-                new ScreenViewport(), styles.overlayLook(), playMission, presenter::answerMission,
-                result -> resumeAfterMission());
         this.bountyNumbers = new BountyNumbers(presenter.tracks()::lastKnown);
         events.register(new EffectListener(effects, presenter.tracks()::lastKnown));
         events.register(bountyNumbers);
@@ -86,14 +79,12 @@ public final class DefenseScreen extends ScreenAdapter {
     @Override
     public void render(float deltaSeconds) {
         presenter.update(deltaSeconds);
-        openOfferedMission();
         bountyNumbers.update(deltaSeconds);
         playEffects();
         refreshPanels();
         scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), ghost, selection(),
                 bountyNumbers.active());
         hud.render(deltaSeconds);
-        missionOverlay.render(deltaSeconds);
         finishWhenOver();
     }
 
@@ -101,27 +92,12 @@ public final class DefenseScreen extends ScreenAdapter {
     public void resize(int width, int height) {
         scene.resize(width, height);
         hud.stage().getViewport().update(width, height, true);
-        missionOverlay.stage().getViewport().update(width, height, true);
     }
 
     @Override
     public void dispose() {
         scene.dispose();
         hud.dispose();
-        missionOverlay.dispose();
-    }
-
-    private void openOfferedMission() {
-        if (presenter.isPaused() && !missionOverlay.isOpen()) {
-            ghost.clear();
-            presenter.pendingMission().ifPresent(missionOverlay::open);
-            Gdx.input.setInputProcessor(missionOverlay.stage());
-        }
-    }
-
-    private void resumeAfterMission() {
-        presenter.resume();
-        Gdx.input.setInputProcessor(playInput);
     }
 
     private void playEffects() {

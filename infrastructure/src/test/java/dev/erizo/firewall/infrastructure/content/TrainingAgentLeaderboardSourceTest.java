@@ -9,18 +9,12 @@ import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.Bits;
 import dev.erizo.firewall.defense.EnemyKind;
 import dev.erizo.firewall.defense.NodeIntegrity;
-import dev.erizo.firewall.missions.Mission;
-import dev.erizo.firewall.missions.MissionResult;
-import dev.erizo.firewall.missions.MissionSchedule;
 import java.util.List;
-import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class TrainingAgentLeaderboardSourceTest {
 
     private static final List<WaveDefinition> WAVES = new JsonContentSource("content/waves.json").loadWaves();
-    private static final Mission ANY_MISSION = new UnusedMission();
-    private static final MissionSchedule MISSIONS = MissionSchedule.forReleaseOne(ANY_MISSION, ANY_MISSION);
 
     private final TrainingAgentLeaderboardSource source = new TrainingAgentLeaderboardSource();
 
@@ -33,13 +27,7 @@ class TrainingAgentLeaderboardSourceTest {
     private static int bitsAvailableBy(TrainingAgentFileDto row) {
         int wavesFought = Math.min(row.wavesCleared() + 1, WAVES.size());
         int bounty = WAVES.subList(0, wavesFought).stream().mapToInt(TrainingAgentLeaderboardSourceTest::bountyOf).sum();
-        return Bits.STARTING_AMOUNT + row.missionsCompleted() * MissionResult.COMPLETION_BITS + bounty;
-    }
-
-    private static long missionsOfferedBy(int wavesCleared) {
-        return IntStream.rangeClosed(1, wavesCleared)
-                .filter(wave -> MISSIONS.offeredAfterWave(wave).isPresent())
-                .count();
+        return Bits.STARTING_AMOUNT + bounty;
     }
 
     private static boolean isReachable(TrainingAgentFileDto row) {
@@ -50,8 +38,6 @@ class TrainingAgentLeaderboardSourceTest {
         return row.wavesCleared() >= 0
                 && row.wavesCleared() <= WAVES.size()
                 && integrityFits
-                && row.missionsCompleted() >= 0
-                && row.missionsCompleted() <= missionsOfferedBy(row.wavesCleared())
                 && row.bitsLeft() >= 0
                 && row.bitsLeft() <= bitsAvailableBy(row)
                 && row.towersSold() >= 0;
@@ -77,12 +63,12 @@ class TrainingAgentLeaderboardSourceTest {
 
     @Test
     void weekly_scoresAWinWithTheScoreFormula() {
-        assertThat(entryNamed("Agent Spinelock").score()).isEqualTo(8 * 500 + 18 * 100 + 142 + 2 * 300 - 10);
+        assertThat(entryNamed("Agent Spinelock").score()).isEqualTo(8 * 500 + 18 * 100 + 142 - 10);
     }
 
     @Test
     void weekly_scoresALossWithTheScoreFormula() {
-        assertThat(entryNamed("Agent Sudo").score()).isEqualTo(3 * 500 + 12 + 300 - 5 * 10);
+        assertThat(entryNamed("Agent Sudo").score()).isEqualTo(3 * 500 + 12 - 5 * 10);
     }
 
     @Test
@@ -107,28 +93,5 @@ class TrainingAgentLeaderboardSourceTest {
         TrainingAgentLeaderboardSource missing = new TrainingAgentLeaderboardSource("content/missing.json");
 
         assertThatThrownBy(missing::weekly).isInstanceOf(ContentLoadException.class);
-    }
-
-    private static final class UnusedMission implements Mission {
-
-        @Override
-        public String id() {
-            return "unused";
-        }
-
-        @Override
-        public String prompt() {
-            return "";
-        }
-
-        @Override
-        public List<String> options() {
-            return List.of();
-        }
-
-        @Override
-        public MissionResult evaluate(int chosenOption) {
-            return MissionResult.failed("unused", "");
-        }
     }
 }

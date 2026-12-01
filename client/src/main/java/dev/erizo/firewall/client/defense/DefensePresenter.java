@@ -2,7 +2,6 @@ package dev.erizo.firewall.client.defense;
 
 import dev.erizo.firewall.application.AdvanceTickUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
-import dev.erizo.firewall.client.mission.MissionOffer;
 import dev.erizo.firewall.client.render.FixedStepLoop;
 import dev.erizo.firewall.client.render.TowerSelection;
 import dev.erizo.firewall.content.WaveDefinition;
@@ -21,8 +20,6 @@ import dev.erizo.firewall.defense.TargetStrategyKind;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
 import dev.erizo.firewall.defense.UpgradeTowerCommand;
-import dev.erizo.firewall.missions.AnswerMissionCommand;
-import dev.erizo.firewall.missions.Mission;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.HashMap;
 import java.util.List;
@@ -30,61 +27,35 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Runs the live match for the defense screen: advances ticks, pauses for spy missions and records the
- * player's commands only after the match confirms they are allowed, so they never fail on replay.
+ * Runs the live match for the defense screen: advances ticks and records the player's commands only
+ * after the match confirms they are allowed, so they never fail on replay.
  */
 public final class DefensePresenter {
 
     private final MatchTicker ticker;
     private final CommandLog commandLog = new CommandLog();
     private final AdvanceTickUseCase advanceTick;
-    private final MissionOffer missionOffer;
     private final List<WaveDefinition> waves;
     private final FixedStepLoop loop = new FixedStepLoop();
     private final EnemyTracks tracks;
     private final Map<GridPosition, TargetStrategyKind> strategies = new HashMap<>();
-    private Mission pendingMission;
 
     public DefensePresenter(
             StartMatchUseCase startMatch,
             EnemyPath path,
             List<WaveDefinition> waves,
-            MissionOffer missionOffer,
             DomainEventPublisher events) {
-        events.register(missionOffer);
         this.ticker = startMatch.start(commandLog, events);
         this.advanceTick = new AdvanceTickUseCase(ticker);
-        this.missionOffer = missionOffer;
         this.waves = List.copyOf(waves);
         this.tracks = new EnemyTracks(path);
     }
 
-    /** Advances the match by the frame time, unless a spy mission is open or the match is over. */
+    /** Advances the match by the frame time, unless the match is over. */
     public void update(float deltaSeconds) {
-        if (!isPaused() && !ticker.isOver()) {
+        if (!ticker.isOver()) {
             loop.advance(deltaSeconds, this::step);
         }
-    }
-
-    /** Whether a spy mission is open, which pauses the match and its build time. */
-    public boolean isPaused() {
-        return pendingMission != null;
-    }
-
-    public Optional<Mission> pendingMission() {
-        return Optional.ofNullable(pendingMission);
-    }
-
-    /** Records the player's answer to the open mission; the match applies it on the next tick. */
-    public void answerMission(int chosenOption) {
-        if (pendingMission != null) {
-            commandLog.record(new AnswerMissionCommand(ticker.tick(), pendingMission, chosenOption));
-        }
-    }
-
-    /** Closes the open mission and lets the match run again. */
-    public void resume() {
-        pendingMission = null;
     }
 
     /** Whether a tower of the kind could be placed on the tile now. */
@@ -187,12 +158,11 @@ public final class DefensePresenter {
     }
 
     private void step() {
-        if (isPaused() || ticker.isOver()) {
+        if (ticker.isOver()) {
             return;
         }
         advanceTick.advance();
         tracks.capture(ticker.match().activeEnemies());
-        missionOffer.take().ifPresent(mission -> pendingMission = mission);
     }
 
     private boolean recordIf(boolean allowed, MatchCommand command) {

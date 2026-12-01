@@ -3,10 +3,8 @@ package dev.erizo.firewall.defense;
 import dev.erizo.firewall.shared.GridPosition;
 import dev.erizo.firewall.shared.TowerId;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 /** The running match: map, path, economy, node integrity and placed towers. */
 public final class DefenseMatch {
@@ -18,10 +16,8 @@ public final class DefenseMatch {
     private final DomainEventPublisher events;
     private Bits bits;
     private NodeIntegrity nodeIntegrity;
-    private final Set<String> answeredMissions;
     private long nextTowerId;
     private int towersSold;
-    private int missionsCompleted;
 
     private boolean lost;
 
@@ -33,10 +29,8 @@ public final class DefenseMatch {
         this.enemies = new ArrayList<>();
         this.bits = Bits.starting();
         this.nodeIntegrity = NodeIntegrity.full();
-        this.answeredMissions = new HashSet<>();
         this.nextTowerId = 1;
         this.towersSold = 0;
-        this.missionsCompleted = 0;
         this.lost = false;
     }
 
@@ -135,18 +129,6 @@ public final class DefenseMatch {
         bits = bits.add(enemy.bounty());
     }
 
-    /** Applies a finished mission once: a completed one adds its bits, a failed one loses nothing. */
-    public void applyMissionReward(String missionId, boolean success, int bitsReward) {
-        if (!answeredMissions.add(missionId)) {
-            throw new MissionAlreadyAnsweredException("Mission " + missionId + " was already answered");
-        }
-        if (success) {
-            bits = bits.add(bitsReward);
-            missionsCompleted++;
-        }
-        events.publish(new MissionFinished(missionId, success));
-    }
-
     /** Publishes a match event to the registered listeners. */
     public void publish(DomainEvent event) {
         events.publish(event);
@@ -158,10 +140,6 @@ public final class DefenseMatch {
 
     public int towersSold() {
         return towersSold;
-    }
-
-    public int missionsCompleted() {
-        return missionsCompleted;
     }
 
     public List<Enemy> enemies() {

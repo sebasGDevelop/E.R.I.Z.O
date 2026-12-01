@@ -49,7 +49,6 @@ public final class TrainingAgentLeaderboardSource implements LeaderboardSource {
                 row.wavesCleared(),
                 row.nodeIntegrity(),
                 row.bitsLeft(),
-                row.missionsCompleted(),
                 row.towersSold(),
                 NORMAL_DAILY_MODIFIER);
         return LeaderboardEntry.trainingAgent(row.agentName(), score);

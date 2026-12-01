@@ -2,8 +2,6 @@ package dev.erizo.firewall.infrastructure.content;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.erizo.firewall.content.MissionDefinition;
-import dev.erizo.firewall.content.MissionSource;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
 import dev.erizo.firewall.content.WaveSource;
@@ -11,23 +9,15 @@ import java.io.InputStream;
 import java.util.Comparator;
 import java.util.List;
 
-/** Loads wave and mission content from JSON classpath resources. */
-public final class JsonContentSource implements WaveSource, MissionSource {
-
-    private static final String DEFAULT_MISSIONS_PATH = "content/missions.json";
+/** Loads wave content from JSON classpath resources. */
+public final class JsonContentSource implements WaveSource {
 
     private final ObjectMapper objectMapper;
     private final String wavesPath;
-    private final String missionsPath;
 
     public JsonContentSource(String wavesPath) {
-        this(wavesPath, DEFAULT_MISSIONS_PATH);
-    }
-
-    public JsonContentSource(String wavesPath, String missionsPath) {
         this.objectMapper = new ObjectMapper();
         this.wavesPath = wavesPath;
-        this.missionsPath = missionsPath;
     }
 
     @Override
@@ -37,12 +27,6 @@ public final class JsonContentSource implements WaveSource, MissionSource {
                 .sorted(Comparator.comparingInt(WaveFileDto::number))
                 .map(JsonContentSource::toWaveDefinition)
                 .toList();
-    }
-
-    @Override
-    public List<MissionDefinition> loadMissions() {
-        List<MissionFileDto> dtos = readList(missionsPath, new TypeReference<List<MissionFileDto>>() {});
-        return dtos.stream().map(JsonContentSource::toMissionDefinition).toList();
     }
 
     private <T> List<T> readList(String resourcePath, TypeReference<List<T>> type) {
@@ -62,9 +46,5 @@ public final class JsonContentSource implements WaveSource, MissionSource {
                         group.enemyType(), group.count(), group.intervalTicks(), group.delayTicks()))
                 .toList();
         return new WaveDefinition(dto.number(), groups);
-    }
-
-    private static MissionDefinition toMissionDefinition(MissionFileDto dto) {
-        return new MissionDefinition(dto.id(), dto.type(), dto.timeLimitTicks(), dto.items());
     }
 }

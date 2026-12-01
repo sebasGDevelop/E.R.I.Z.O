@@ -55,7 +55,6 @@ public final class MatchTicker {
                 schedule.wavesCleared(),
                 match.nodeIntegrity().value(),
                 match.bits().amount(),
-                match.missionsCompleted(),
                 match.towersSold(),
                 NORMAL_DAILY_MODIFIER);
         return new MatchResult(

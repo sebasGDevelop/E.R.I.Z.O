@@ -1,6 +1,6 @@
 package dev.erizo.firewall.client.screen;
 
-/** The full-screen stops of the game; spy missions are overlays inside the defense screen. */
+/** The full-screen stops of the game. */
 public enum ScreenId {
     HEADQUARTERS,
     MAP_SELECT,

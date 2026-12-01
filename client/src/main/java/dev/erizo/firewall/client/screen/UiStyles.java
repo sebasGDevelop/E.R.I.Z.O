@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import dev.erizo.firewall.client.assets.AssetCatalog;
-import dev.erizo.firewall.client.mission.OverlayLook;
 
 /** The shared text and button looks for every 2D screen, built from the catalog's fonts. */
 public final class UiStyles implements Disposable {
@@ -21,8 +20,6 @@ public final class UiStyles implements Disposable {
     private static final Color BUTTON_DISABLED = new Color(0.25f, 0.25f, 0.25f, 1f);
     private static final Color TRAINING_TAG = new Color(0.65f, 0.75f, 0.85f, 1f);
     private static final float TITLE_SCALE = 1.6f;
-    private static final Color OVERLAY_PANEL = new Color(0.08f, 0.12f, 0.16f, 0.95f);
-    private static final Color OVERLAY_DIM = new Color(0f, 0f, 0f, 0.45f);
 
     private final Texture pixel;
     private final Label.LabelStyle title;
@@ -65,11 +62,6 @@ public final class UiStyles implements Disposable {
     /** The plain fill used for panels behind HUD text. */
     public Drawable panel(Color color) {
         return new TextureRegionDrawable(pixel).tint(color);
-    }
-
-    /** The look of the spy mission overlay: a dark panel over a dimmed match. */
-    public OverlayLook overlayLook() {
-        return new OverlayLook(body, button, panel(OVERLAY_PANEL), panel(OVERLAY_DIM));
     }
 
     private TextButton.TextButtonStyle buttonStyle(BitmapFont font) {

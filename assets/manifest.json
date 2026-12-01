@@ -51,7 +51,6 @@
     "sfx.wave.start": "audio/sfx/wave-start.ogg",
     "sfx.wave.cleared": "audio/sfx/wave-cleared.ogg",
     "music.headquarters": "audio/music/headquarters.ogg",
-    "music.defense": "audio/music/defense.ogg",
-    "music.mission": "audio/music/mission.ogg"
+    "music.defense": "audio/music/defense.ogg"
   }
 }

@@ -14,7 +14,4 @@ public interface DomainEventListener {
 
     default void onNodeDamaged(NodeDamaged event) {
     }
-
-    default void onMissionFinished(MissionFinished event) {
-    }
 }

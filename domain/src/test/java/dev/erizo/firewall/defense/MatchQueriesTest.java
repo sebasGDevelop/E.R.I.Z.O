@@ -2,6 +2,7 @@ package dev.erizo.firewall.defense;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.erizo.firewall.shared.EnemyId;
 import dev.erizo.firewall.shared.GridPosition;
 import org.junit.jupiter.api.Test;
 
@@ -68,11 +69,17 @@ class MatchQueriesTest {
 
     @Test
     void canUpgradeTowerAt_atTheUpgradeLimit_isFalse() {
-        match.applyMissionReward("bonus", true, 200);
+        earnTrojyBounties(4);
         match.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);
         match.upgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE);
         match.upgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE);
 
         assertThat(match.canUpgradeTowerAt(BUILD_TILE, UpgradeKind.EXTENDED_RANGE)).isFalse();
+    }
+
+    private void earnTrojyBounties(int count) {
+        for (int id = 1; id <= count; id++) {
+            match.rewardDisinfect(Enemy.spawn(new EnemyId(id), EnemyKind.TROJY));
+        }
     }
 }
