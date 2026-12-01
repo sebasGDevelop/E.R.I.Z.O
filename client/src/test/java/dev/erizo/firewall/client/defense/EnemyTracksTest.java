@@ -6,14 +6,15 @@ import static org.assertj.core.api.Assertions.offset;
 import dev.erizo.firewall.client.render.WorldPoint;
 import dev.erizo.firewall.defense.Enemy;
 import dev.erizo.firewall.defense.EnemyKind;
-import dev.erizo.firewall.defense.ReleaseOneMap;
+import dev.erizo.firewall.defense.MapTrace;
+import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.shared.EnemyId;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class EnemyTracksTest {
 
-    private final EnemyTracks tracks = new EnemyTracks(ReleaseOneMap.path());
+    private final EnemyTracks tracks = new EnemyTracks(MapTrace.of(new JsonContentSource().map("treehouse-grove")).path());
     private final Enemy wormy = Enemy.spawn(new EnemyId(1), EnemyKind.WORMY);
 
     private void advance(Enemy enemy, int ticks) {

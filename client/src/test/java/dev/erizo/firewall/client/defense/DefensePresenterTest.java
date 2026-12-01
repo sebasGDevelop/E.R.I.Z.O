@@ -7,10 +7,10 @@ import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
 import dev.erizo.firewall.defense.DomainEventPublisher;
 import dev.erizo.firewall.defense.EnemyKind;
-import dev.erizo.firewall.defense.ReleaseOneMap;
 import dev.erizo.firewall.defense.TargetStrategyKind;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
+import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -30,9 +30,10 @@ class DefensePresenterTest {
     }
 
     private DefensePresenter presenter() {
+        StartMatchUseCase startMatch = new StartMatchUseCase(new JsonContentSource().map("treehouse-grove"), waves());
         return new DefensePresenter(
-                new StartMatchUseCase(ReleaseOneMap.layout(), ReleaseOneMap.path(), waves()),
-                ReleaseOneMap.path(),
+                startMatch,
+                startMatch.path(),
                 waves(),
                 new DomainEventPublisher());
     }
@@ -78,7 +79,7 @@ class DefensePresenterTest {
         DefensePresenter presenter = presenter();
         presenter.placeTower(TowerKind.TRAFFIC_VALVE, BUILD_TILE);
 
-        assertThat(presenter.placeTower(TowerKind.SPIKE_WALL, new GridPosition(3, 3))).isFalse();
+        assertThat(presenter.placeTower(TowerKind.SPIKE_WALL, new GridPosition(3, 4))).isFalse();
     }
 
     @Test

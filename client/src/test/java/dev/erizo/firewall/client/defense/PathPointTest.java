@@ -4,12 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.erizo.firewall.client.render.WorldPoint;
 import dev.erizo.firewall.defense.EnemyPath;
-import dev.erizo.firewall.defense.ReleaseOneMap;
+import dev.erizo.firewall.defense.MapTrace;
+import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import org.junit.jupiter.api.Test;
 
 class PathPointTest {
 
-    private final EnemyPath path = ReleaseOneMap.path();
+    private final EnemyPath path = MapTrace.of(new JsonContentSource().map("treehouse-grove")).path();
 
     @Test
     void at_start_isTheSpawnTile() {

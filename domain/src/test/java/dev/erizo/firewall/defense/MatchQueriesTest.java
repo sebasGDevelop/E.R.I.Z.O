@@ -2,8 +2,10 @@ package dev.erizo.firewall.defense;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.shared.EnemyId;
 import dev.erizo.firewall.shared.GridPosition;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class MatchQueriesTest {
@@ -12,7 +14,17 @@ class MatchQueriesTest {
     private static final GridPosition PATH_TILE = new GridPosition(2, 1);
     private static final GridPosition BLOCKED_TILE = new GridPosition(0, 0);
 
-    private final DefenseMatch match = DefenseMatch.start(ReleaseOneMap.layout(), ReleaseOneMap.path());
+    private static final MapTrace MAP = MapTrace.of(new MapDefinition("test-grove", "Test Grove", List.of(
+            "############",
+            "S..........N",
+            "BBBBBBBBBBBB",
+            "BBBBBBBBBBBB",
+            "############",
+            "############",
+            "############",
+            "############")));
+
+    private final DefenseMatch match = DefenseMatch.start(MAP.layout(), MAP.path());
 
     @Test
     void canPlaceTower_freeAffordableBuildTile_isTrue() {
@@ -46,6 +58,14 @@ class MatchQueriesTest {
         match.placeTower(TowerKind.TRAFFIC_VALVE, BUILD_TILE);
 
         assertThat(match.canPlaceTower(TowerKind.TRAFFIC_VALVE, new GridPosition(3, 3))).isFalse();
+    }
+
+    @Test
+    void canPlaceTower_afterTheTowerOnItIsSold_isTrue() {
+        match.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);
+        match.sellTowerAt(BUILD_TILE);
+
+        assertThat(match.canPlaceTower(TowerKind.SPIKE_WALL, BUILD_TILE)).isTrue();
     }
 
     @Test

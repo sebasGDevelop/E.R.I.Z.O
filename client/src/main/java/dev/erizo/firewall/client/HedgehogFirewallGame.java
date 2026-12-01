@@ -21,12 +21,9 @@ import dev.erizo.firewall.client.screen.ScreenFlow;
 import dev.erizo.firewall.client.screen.ScreenId;
 import dev.erizo.firewall.client.screen.UiStyles;
 import dev.erizo.firewall.community.LeaderboardEntry;
+import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
-import dev.erizo.firewall.defense.DomainEventPublisher;
-import dev.erizo.firewall.defense.EnemyPath;
-import dev.erizo.firewall.defense.MapLayout;
 import dev.erizo.firewall.defense.MatchResult;
-import dev.erizo.firewall.defense.ReleaseOneMap;
 import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
 import java.io.IOException;
@@ -43,6 +40,7 @@ public final class HedgehogFirewallGame extends Game {
 
     private static final String PLAYER_NAME = "You";
     private static final String MANIFEST = "manifest.json";
+    private static final String FIRST_MAP_ID = "treehouse-grove";
 
     private final Map<ScreenId, Supplier<Screen>> screens = new EnumMap<>(ScreenId.class);
     private GltfAssetCatalog catalog;
@@ -54,9 +52,10 @@ public final class HedgehogFirewallGame extends Game {
         catalog = new GltfAssetCatalog(loadManifest(), Gdx.files::internal, new PlaceholderFactory(),
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
-        List<WaveDefinition> waves = new JsonContentSource().loadWaves(ReleaseOneMap.ID);
+        JsonContentSource content = new JsonContentSource();
+        MapDefinition map = content.map(FIRST_MAP_ID);
         ScreenFlow flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
-        registerScreens(flow, waves);
+        registerScreens(flow, map, content.loadWaves(map.id()));
         switchTo(ScreenId.HEADQUARTERS);
     }
 
@@ -67,15 +66,13 @@ public final class HedgehogFirewallGame extends Game {
         catalog.dispose();
     }
 
-    private void registerScreens(ScreenFlow flow, List<WaveDefinition> waves) {
-        MapLayout map = ReleaseOneMap.layout();
-        EnemyPath path = ReleaseOneMap.path();
-        StartMatchUseCase startMatch = new StartMatchUseCase(map, path, waves);
+    private void registerScreens(ScreenFlow flow, MapDefinition map, List<WaveDefinition> waves) {
+        StartMatchUseCase startMatch = new StartMatchUseCase(map, waves);
         WeeklyLeaderboardUseCase leaderboard = new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource());
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
-        screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, ReleaseOneMap.NAME, waves.size()));
-        screens.put(ScreenId.DEFENSE, () -> new DefenseScreen(map, catalog, styles,
-                events -> new DefensePresenter(startMatch, path, waves, events),
+        screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, map.name(), waves.size()));
+        screens.put(ScreenId.DEFENSE, () -> new DefenseScreen(startMatch.layout(), catalog, styles,
+                events -> new DefensePresenter(startMatch, startMatch.path(), waves, events),
                 result -> {
                     lastResult = result;
                     flow.advance();
