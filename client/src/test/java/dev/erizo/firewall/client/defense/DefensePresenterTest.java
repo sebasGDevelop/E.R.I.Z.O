@@ -150,6 +150,28 @@ class DefensePresenterTest {
     }
 
     @Test
+    void callOffer_duringBuildTimeBeforeWaveOne_offersTheFirstWave() {
+        assertThat(presenter().callOffer().orElseThrow().waveNumber()).isEqualTo(1);
+    }
+
+    @Test
+    void callWave_duringBuildTimeBeforeWaveOne_isRecorded() {
+        assertThat(presenter().callWave()).isTrue();
+    }
+
+    @Test
+    void callWave_broughtForward_spawnsTheFirstWaveSoon() {
+        DefensePresenter presenter = presenter();
+        presenter.callWave();
+
+        for (int i = 0; i < 5; i++) {
+            presenter.update(ONE_TICK);
+        }
+
+        assertThat(presenter.match().activeEnemies()).isNotEmpty();
+    }
+
+    @Test
     void tracks_onceTheFirstWaveHasSpawned_knowWhereTheEnemyStands() {
         DefensePresenter presenter = presenter();
 

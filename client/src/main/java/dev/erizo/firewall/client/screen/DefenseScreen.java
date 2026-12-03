@@ -60,7 +60,8 @@ public final class DefenseScreen extends ScreenAdapter {
         this.onFinished = onFinished;
         this.scene = new DefenseScene(map, catalog);
         this.picker = new GroundPicker(map);
-        this.hud = new HudStage(new ScreenViewport(), catalog);
+        this.hud = new HudStage(new ScreenViewport(), catalog, styles);
+        this.hud.onCallWave(presenter::callWave);
         this.hudPresenter = new HudPresenter(hud, presenter.totalWaves());
         this.spotMenu = new SpotMenu(styles, catalog,
                 new SpotMenuActions(this::placeOnSpot, this::upgradeOnSpot, this::cycleTargetOnSpot, this::sellOnSpot));
@@ -82,7 +83,7 @@ public final class DefenseScreen extends ScreenAdapter {
         bountyNumbers.update(deltaSeconds);
         playEffects();
         hudPresenter.refresh(presenter.match(), presenter.waveNumber(), presenter.buildTicksRemaining(),
-                presenter.nextWaveEnemies());
+                presenter.nextWaveEnemies(), presenter.callOffer());
         refreshSpotMenu();
         scene.render(presenter.match(), presenter.tracks(), presenter.alpha(), hovered, shownRange(),
                 bountyNumbers.active());

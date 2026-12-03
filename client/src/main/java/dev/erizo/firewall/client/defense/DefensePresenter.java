@@ -2,8 +2,10 @@ package dev.erizo.firewall.client.defense;
 
 import dev.erizo.firewall.application.AdvanceTickUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
+import dev.erizo.firewall.client.hud.CallOffer;
 import dev.erizo.firewall.client.render.FixedStepLoop;
 import dev.erizo.firewall.content.WaveDefinition;
+import dev.erizo.firewall.defense.CallWaveCommand;
 import dev.erizo.firewall.defense.ChangeTargetCommand;
 import dev.erizo.firewall.defense.CommandLog;
 import dev.erizo.firewall.defense.DefenseMatch;
@@ -100,6 +102,21 @@ public final class DefensePresenter {
     /** The targeting strategy chosen for the tower on the tile; towers start on FIRST. */
     public TargetStrategyKind strategyAt(GridPosition tile) {
         return strategies.getOrDefault(tile, TargetStrategyKind.FIRST);
+    }
+
+    /** Calls the next wave early if the match allows it now, returning whether the command was recorded. */
+    public boolean callWave() {
+        boolean allowed = !hasCommandThisTick() && ticker.match().canCallWave(ticker.tick());
+        return recordIf(allowed, new CallWaveCommand(ticker.tick()));
+    }
+
+    /** The call offer to show now: the wave a call would start and the bonus it would pay, when one can be called. */
+    public Optional<CallOffer> callOffer() {
+        int tick = ticker.tick();
+        if (!ticker.match().canCallWave(tick)) {
+            return Optional.empty();
+        }
+        return Optional.of(new CallOffer(ticker.match().nextCallableWaveNumber(tick), ticker.match().callBonus(tick)));
     }
 
     /** The menu for the clicked tile: towers to build on a free build spot, or the menu of the tower on it. */

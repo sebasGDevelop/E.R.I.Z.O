@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.erizo.firewall.defense.EnemyKind;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class HudSnapshotTest {
@@ -39,5 +40,18 @@ class HudSnapshotTest {
 
         assertThat(snapshot.nextWaveIconIds())
                 .containsExactly("icon.enemy.wormy", "icon.enemy.buzz-cloud");
+    }
+
+    @Test
+    void callOffer_withoutAnOffer_isEmpty() {
+        assertThat(withBuildTicks(100).callOffer()).isEmpty();
+    }
+
+    @Test
+    void callOffer_withAnOffer_carriesTheWaveAndBonus() {
+        HudSnapshot snapshot = new HudSnapshot(
+                100, 20, 2, 8, 100, List.of(), Optional.of(new CallOffer(3, 40)));
+
+        assertThat(snapshot.callOffer()).contains(new CallOffer(3, 40));
     }
 }

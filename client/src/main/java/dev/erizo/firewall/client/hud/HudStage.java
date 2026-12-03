@@ -5,9 +5,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import dev.erizo.firewall.client.assets.AssetCatalog;
+import dev.erizo.firewall.client.screen.UiStyles;
 import java.util.List;
 
 /** The scene2d HUD: status bar and next wave preview along the top. */
@@ -23,9 +26,11 @@ public final class HudStage implements HudView, Disposable {
     private final Label integrity;
     private final Label wave;
     private final Label buildTime;
+    private final TextButton callWave;
     private final Table nextWave = new Table();
+    private Runnable onCallWave = () -> { };
 
-    public HudStage(Viewport viewport, AssetCatalog catalog) {
+    public HudStage(Viewport viewport, AssetCatalog catalog, UiStyles styles) {
         this.stage = new Stage(viewport);
         this.catalog = catalog;
         this.labelStyle = new Label.LabelStyle(catalog.font("font.body"), Color.WHITE);
@@ -33,7 +38,19 @@ public final class HudStage implements HudView, Disposable {
         this.integrity = new Label("", labelStyle);
         this.wave = new Label("", labelStyle);
         this.buildTime = new Label("", labelStyle);
+        this.callWave = styles.button("");
+        this.callWave.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, com.badlogic.gdx.scenes.scene2d.Actor actor) {
+                onCallWave.run();
+            }
+        });
         layout();
+    }
+
+    /** Sets what happens when the player presses the call-wave button. */
+    public void onCallWave(Runnable action) {
+        this.onCallWave = action;
     }
 
     @Override
@@ -43,6 +60,12 @@ public final class HudStage implements HudView, Disposable {
         wave.setText(snapshot.waveLabel());
         buildTime.setText("Build " + snapshot.buildSecondsRemaining() + "s");
         buildTime.setVisible(snapshot.isBuilding());
+        snapshot.callOffer().ifPresentOrElse(
+                offer -> {
+                    callWave.setText(offer.label());
+                    callWave.setVisible(true);
+                },
+                () -> callWave.setVisible(false));
         showNextWave(snapshot.nextWaveIconIds());
     }
 
@@ -74,7 +97,8 @@ public final class HudStage implements HudView, Disposable {
         bar.add(integrity).padRight(PAD * 3);
         bar.add(icon(IconIds.WAVE)).size(ICON_SIZE).padRight(PAD);
         bar.add(wave).padRight(PAD * 3);
-        bar.add(buildTime);
+        bar.add(buildTime).padRight(PAD * 3);
+        bar.add(callWave);
         return bar;
     }
 
