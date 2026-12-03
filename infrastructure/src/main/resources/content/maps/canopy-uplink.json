@@ -1,0 +1,21 @@
+{
+  "id": "canopy-uplink",
+  "name": "Canopy Uplink",
+  "difficulty": "hard",
+  "startingBits": 150,
+  "theme": "canopy-uplink",
+  "rows": [
+    "#B#B#B#B####",
+    "S........###",
+    "###B#B#B.###",
+    "##.......###",
+    "##.#########",
+    "##.N########",
+    "##B#########",
+    "############"
+  ],
+  "props": [
+    { "model": "prop.antenna", "x": 9, "y": 0, "quarterTurns": 0 },
+    { "model": "prop.leaf-cluster", "x": 0, "y": 4, "quarterTurns": 2 }
+  ]
+}

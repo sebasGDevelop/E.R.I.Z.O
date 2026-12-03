@@ -24,7 +24,17 @@ public final class MatchReplay {
 
     /** Runs the whole match deterministically through the given publisher. */
     public MatchResult run(Seed seed, CommandLog commandLog, DomainEventPublisher events) {
-        MatchTicker ticker = new MatchTicker(map, path, waveDefinitions, commandLog, events);
+        return run(seed, commandLog, Bits.STARTING_AMOUNT, events);
+    }
+
+    /** Runs the whole match deterministically with the given starting bits, publishing nothing. */
+    public MatchResult run(Seed seed, CommandLog commandLog, int startingBits) {
+        return run(seed, commandLog, startingBits, new DomainEventPublisher());
+    }
+
+    /** Runs the whole match deterministically with the given starting bits through the given publisher. */
+    public MatchResult run(Seed seed, CommandLog commandLog, int startingBits, DomainEventPublisher events) {
+        MatchTicker ticker = new MatchTicker(map, path, waveDefinitions, startingBits, commandLog, events);
         while (!ticker.isOver()) {
             ticker.advance();
         }

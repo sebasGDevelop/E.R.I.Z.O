@@ -92,10 +92,10 @@ class JsonContentSourceTest {
     }
 
     @Test
-    void maps_bundledContent_listsTreehouseGrove() {
+    void maps_bundledContent_listsEveryLevel() {
         List<String> ids = new JsonContentSource().maps().stream().map(MapDefinition::id).toList();
 
-        assertThat(ids).containsExactly("treehouse-grove");
+        assertThat(ids).containsExactly("canopy-uplink", "root-cellar", "treehouse-grove");
     }
 
     @Test

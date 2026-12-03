@@ -1,0 +1,61 @@
+[
+  {
+    "number": 1,
+    "groups": [
+      { "enemyType": "wormy", "count": 8, "intervalTicks": 16, "delayTicks": 0 }
+    ]
+  },
+  {
+    "number": 2,
+    "groups": [
+      { "enemyType": "wormy", "count": 9, "intervalTicks": 14, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 2, "intervalTicks": 60, "delayTicks": 100 }
+    ]
+  },
+  {
+    "number": 3,
+    "groups": [
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 6, "delayTicks": 0 },
+      { "enemyType": "wormy", "count": 10, "intervalTicks": 13, "delayTicks": 100 }
+    ]
+  },
+  {
+    "number": 4,
+    "groups": [
+      { "enemyType": "phisher", "count": 5, "intervalTicks": 32, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 3, "intervalTicks": 60, "delayTicks": 60 }
+    ]
+  },
+  {
+    "number": 5,
+    "groups": [
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 5, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 5, "intervalTicks": 30, "delayTicks": 120 }
+    ]
+  },
+  {
+    "number": 6,
+    "groups": [
+      { "enemyType": "phisher", "count": 7, "intervalTicks": 24, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 4, "intervalTicks": 50, "delayTicks": 60 },
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 5, "delayTicks": 180 }
+    ]
+  },
+  {
+    "number": 7,
+    "groups": [
+      { "enemyType": "trojy", "count": 5, "intervalTicks": 42, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 8, "intervalTicks": 22, "delayTicks": 40 },
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 5, "delayTicks": 160 }
+    ]
+  },
+  {
+    "number": 8,
+    "groups": [
+      { "enemyType": "trojy", "count": 6, "intervalTicks": 38, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 10, "intervalTicks": 20, "delayTicks": 30 },
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 4, "delayTicks": 140 },
+      { "enemyType": "wormy", "count": 14, "intervalTicks": 9, "delayTicks": 200 }
+    ]
+  }
+]

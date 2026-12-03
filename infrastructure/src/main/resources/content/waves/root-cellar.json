@@ -1,0 +1,63 @@
+[
+  {
+    "number": 1,
+    "groups": [
+      { "enemyType": "wormy", "count": 7, "intervalTicks": 18, "delayTicks": 0 }
+    ]
+  },
+  {
+    "number": 2,
+    "groups": [
+      { "enemyType": "wormy", "count": 8, "intervalTicks": 16, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 2, "intervalTicks": 60, "delayTicks": 100 }
+    ]
+  },
+  {
+    "number": 3,
+    "groups": [
+      { "enemyType": "wormy", "count": 10, "intervalTicks": 14, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 2, "intervalTicks": 60, "delayTicks": 80 },
+      { "enemyType": "phisher", "count": 3, "intervalTicks": 40, "delayTicks": 120 }
+    ]
+  },
+  {
+    "number": 4,
+    "groups": [
+      { "enemyType": "phisher", "count": 5, "intervalTicks": 34, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 3, "intervalTicks": 70, "delayTicks": 60 }
+    ]
+  },
+  {
+    "number": 5,
+    "groups": [
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 6, "delayTicks": 0 },
+      { "enemyType": "wormy", "count": 10, "intervalTicks": 14, "delayTicks": 120 },
+      { "enemyType": "phisher", "count": 4, "intervalTicks": 36, "delayTicks": 160 }
+    ]
+  },
+  {
+    "number": 6,
+    "groups": [
+      { "enemyType": "phisher", "count": 7, "intervalTicks": 26, "delayTicks": 0 },
+      { "enemyType": "trojy", "count": 4, "intervalTicks": 55, "delayTicks": 80 },
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 6, "delayTicks": 200 }
+    ]
+  },
+  {
+    "number": 7,
+    "groups": [
+      { "enemyType": "trojy", "count": 5, "intervalTicks": 45, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 7, "intervalTicks": 24, "delayTicks": 40 },
+      { "enemyType": "wormy", "count": 12, "intervalTicks": 11, "delayTicks": 80 }
+    ]
+  },
+  {
+    "number": 8,
+    "groups": [
+      { "enemyType": "trojy", "count": 6, "intervalTicks": 40, "delayTicks": 0 },
+      { "enemyType": "phisher", "count": 9, "intervalTicks": 22, "delayTicks": 30 },
+      { "enemyType": "buzz_cloud", "count": 12, "intervalTicks": 5, "delayTicks": 150 },
+      { "enemyType": "wormy", "count": 14, "intervalTicks": 9, "delayTicks": 200 }
+    ]
+  }
+]

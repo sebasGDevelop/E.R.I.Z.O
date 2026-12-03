@@ -1,0 +1,21 @@
+{
+  "id": "root-cellar",
+  "name": "Root Cellar",
+  "difficulty": "medium",
+  "startingBits": 120,
+  "theme": "root-cellar",
+  "rows": [
+    "S......#####",
+    "#B#B#B.#####",
+    "#......#####",
+    "#.#B#B######",
+    "#.......####",
+    "####B#B.####",
+    "B.......B###",
+    "#N##########"
+  ],
+  "props": [
+    { "model": "prop.server-rack", "x": 8, "y": 0, "quarterTurns": 1 },
+    { "model": "prop.glow-mushroom", "x": 0, "y": 5, "quarterTurns": 0 }
+  ]
+}
