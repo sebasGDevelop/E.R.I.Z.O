@@ -8,8 +8,8 @@ Accepted
 
 ## Context
 
-Hedgehog Firewall is a 3D isometric tower defense. The player builds and upgrades
-towers to stop waves of malware reaching the Central Node, with short spy missions
+Tubérculos vs Plagas is a 3D isometric tower defense. The player plants and upgrades
+tubers to stop waves of bugs reaching the Central Node, with short spy missions
 between waves. The simulation is deterministic and tick-based: the same seed and
 the same command list always produce the same result, and the server re-simulates
 finished matches to validate the scores it puts on the leaderboards.
