@@ -15,7 +15,7 @@ public final class HeadquartersScreen extends StageScreen {
 
     @Override
     void build(Table column) {
-        column.add(styles.title("Hedgehog Firewall")).padBottom(PAD).row();
+        column.add(styles.title("Tubérculos vs Plagas")).padBottom(PAD).row();
         column.add(styles.body("E.R.I.Z.O. Headquarters")).padBottom(PAD * 4).row();
         column.add(button("Play", flow::advance)).width(BUTTON_WIDTH).pad(PAD / 2f).row();
         column.add(button("Quit", Gdx.app::exit)).width(BUTTON_WIDTH).pad(PAD / 2f);

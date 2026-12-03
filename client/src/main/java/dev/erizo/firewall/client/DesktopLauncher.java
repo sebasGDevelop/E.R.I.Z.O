@@ -3,7 +3,7 @@ package dev.erizo.firewall.client;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 
-/** Starts Hedgehog Firewall in a desktop window. */
+/** Starts Tubérculos vs Plagas in a desktop window. */
 public final class DesktopLauncher {
 
     private static final int WIDTH = 1280;
@@ -17,7 +17,7 @@ public final class DesktopLauncher {
     /** Opens the game window. */
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("Hedgehog Firewall");
+        config.setTitle("Tubérculos vs Plagas");
         config.setWindowedMode(WIDTH, HEIGHT);
         config.useVsync(true);
         config.setForegroundFPS(60);
