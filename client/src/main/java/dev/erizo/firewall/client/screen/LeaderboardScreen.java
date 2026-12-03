@@ -14,17 +14,19 @@ public final class LeaderboardScreen extends StageScreen {
     private static final float TAG_WIDTH = 100f;
 
     private final ScreenFlow flow;
+    private final String levelName;
     private final Leaderboard leaderboard;
 
-    public LeaderboardScreen(UiStyles styles, ScreenFlow flow, Leaderboard leaderboard) {
+    public LeaderboardScreen(UiStyles styles, ScreenFlow flow, String levelName, Leaderboard leaderboard) {
         super(styles);
         this.flow = flow;
+        this.levelName = levelName;
         this.leaderboard = leaderboard;
     }
 
     @Override
     void build(Table column) {
-        column.add(styles.title("Weekly leaderboard")).padBottom(PAD * 2).row();
+        column.add(styles.title(levelName + " - weekly leaderboard")).padBottom(PAD * 2).row();
         Table rows = new Table();
         for (RankedEntry ranked : leaderboard.ranked()) {
             addRow(rows, ranked);

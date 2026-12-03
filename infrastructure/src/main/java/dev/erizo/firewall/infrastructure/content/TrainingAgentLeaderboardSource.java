@@ -10,22 +10,18 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/** A weekly leaderboard of built-in training agents, scored with the game's own score rules. */
+/** A weekly leaderboard of one level's built-in training agents, scored with the game's own score rules. */
 public final class TrainingAgentLeaderboardSource implements LeaderboardSource {
 
-    private static final String DEFAULT_PATH = "content/training-agents.json";
     private static final double NORMAL_DAILY_MODIFIER = 1.0;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final ScoreCalculator scoreCalculator = new ScoreCalculator();
     private final String path;
 
-    public TrainingAgentLeaderboardSource() {
-        this(DEFAULT_PATH);
-    }
-
-    public TrainingAgentLeaderboardSource(String path) {
-        this.path = path;
+    /** A leaderboard for the training agents of the given level. */
+    public TrainingAgentLeaderboardSource(String mapId) {
+        this.path = "content/training-agents/" + mapId + ".json";
     }
 
     @Override

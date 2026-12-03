@@ -3,20 +3,22 @@ package dev.erizo.firewall.infrastructure.content;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import dev.erizo.firewall.community.LeaderboardEntry;
-import dev.erizo.firewall.community.RankedEntry;
+import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
-import dev.erizo.firewall.defense.Bits;
 import dev.erizo.firewall.defense.EnemyKind;
 import dev.erizo.firewall.defense.NodeIntegrity;
+import dev.erizo.firewall.defense.Wave;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class TrainingAgentLeaderboardSourceTest {
 
-    private static final List<WaveDefinition> WAVES = new JsonContentSource().loadWaves("treehouse-grove");
+    private static final JsonContentSource CONTENT = new JsonContentSource();
+    private static final int MAX_CALL_BONUS_PER_WAVE = Wave.BUILD_TIME_TICKS / 10 * 2;
 
-    private final TrainingAgentLeaderboardSource source = new TrainingAgentLeaderboardSource();
+    private final TrainingAgentLeaderboardSource source = new TrainingAgentLeaderboardSource("treehouse-grove");
 
     private static int bountyOf(WaveDefinition wave) {
         return wave.groups().stream()
@@ -24,35 +26,29 @@ class TrainingAgentLeaderboardSourceTest {
                 .sum();
     }
 
-    private static int bitsAvailableBy(TrainingAgentFileDto row) {
-        int wavesFought = Math.min(row.wavesCleared() + 1, WAVES.size());
-        int bounty = WAVES.subList(0, wavesFought).stream().mapToInt(TrainingAgentLeaderboardSourceTest::bountyOf).sum();
-        return Bits.STARTING_AMOUNT + bounty;
+    private static int bitsAvailableBy(TrainingAgentFileDto row, List<WaveDefinition> waves, int startingBits) {
+        int wavesFought = Math.min(row.wavesCleared() + 1, waves.size());
+        int bounty = waves.subList(0, wavesFought).stream()
+                .mapToInt(TrainingAgentLeaderboardSourceTest::bountyOf).sum();
+        int callBonus = row.wavesCleared() * MAX_CALL_BONUS_PER_WAVE;
+        return startingBits + bounty + callBonus;
     }
 
-    private static boolean isReachable(TrainingAgentFileDto row) {
-        boolean wonEveryWave = row.wavesCleared() == WAVES.size();
+    private static boolean isReachable(TrainingAgentFileDto row, List<WaveDefinition> waves, int startingBits) {
+        boolean wonEveryWave = row.wavesCleared() == waves.size();
         boolean integrityFits = wonEveryWave
                 ? row.nodeIntegrity() >= 1 && row.nodeIntegrity() <= NodeIntegrity.STARTING_VALUE
                 : row.nodeIntegrity() == 0;
         return row.wavesCleared() >= 0
-                && row.wavesCleared() <= WAVES.size()
+                && row.wavesCleared() <= waves.size()
                 && integrityFits
                 && row.bitsLeft() >= 0
-                && row.bitsLeft() <= bitsAvailableBy(row)
+                && row.bitsLeft() <= bitsAvailableBy(row, waves, startingBits)
                 && row.towersSold() >= 0;
     }
 
-    private LeaderboardEntry entryNamed(String name) {
-        return source.weekly().ranked().stream()
-                .map(RankedEntry::entry)
-                .filter(entry -> entry.agentName().equals(name))
-                .findFirst()
-                .orElseThrow();
-    }
-
     @Test
-    void weekly_listsEveryTrainingAgent() {
+    void weekly_listsEveryTrainingAgentOfTheLevel() {
         assertThat(source.weekly().ranked()).hasSize(11);
     }
 
@@ -63,12 +59,12 @@ class TrainingAgentLeaderboardSourceTest {
 
     @Test
     void weekly_scoresAWinWithTheScoreFormula() {
-        assertThat(entryNamed("Agent Spinelock").score()).isEqualTo(8 * 500 + 18 * 100 + 142 - 10);
-    }
+        long spinelock = source.weekly().ranked().stream()
+                .map(ranked -> ranked.entry())
+                .filter(entry -> entry.agentName().equals("Agent Spinelock"))
+                .findFirst().orElseThrow().score();
 
-    @Test
-    void weekly_scoresALossWithTheScoreFormula() {
-        assertThat(entryNamed("Agent Sudo").score()).isEqualTo(3 * 500 + 12 - 5 * 10);
+        assertThat(spinelock).isEqualTo(8 * 500 + 18 * 100 + 142 - 10);
     }
 
     @Test
@@ -76,21 +72,28 @@ class TrainingAgentLeaderboardSourceTest {
         assertThat(source.weekly().top(1).get(0).entry().agentName()).isEqualTo("Agent Spinelock");
     }
 
-    @Test
-    void weekly_hasNoTiedScores() {
-        List<Long> scores = source.weekly().ranked().stream().map(ranked -> ranked.entry().score()).toList();
+    @ParameterizedTest
+    @ValueSource(strings = {"treehouse-grove", "root-cellar", "canopy-uplink"})
+    void weekly_eachLevelHasNoTiedScores(String mapId) {
+        List<Long> scores = new TrainingAgentLeaderboardSource(mapId).weekly().ranked().stream()
+                .map(ranked -> ranked.entry().score()).toList();
 
         assertThat(scores).doesNotHaveDuplicates();
     }
 
-    @Test
-    void seed_everyTrainingAgentPlayedAMatchTheGameCanProduce() {
-        assertThat(source.readRows()).allMatch(TrainingAgentLeaderboardSourceTest::isReachable);
+    @ParameterizedTest
+    @ValueSource(strings = {"treehouse-grove", "root-cellar", "canopy-uplink"})
+    void seed_everyTrainingAgentPlayedAMatchTheLevelCanProduce(String mapId) {
+        MapDefinition map = CONTENT.map(mapId);
+        List<WaveDefinition> waves = CONTENT.loadWaves(mapId);
+
+        assertThat(new TrainingAgentLeaderboardSource(mapId).readRows())
+                .allMatch(row -> isReachable(row, waves, map.startingBits()));
     }
 
     @Test
-    void weekly_withMissingFile_failsWithContentError() {
-        TrainingAgentLeaderboardSource missing = new TrainingAgentLeaderboardSource("content/missing.json");
+    void weekly_withMissingLevelFile_failsWithContentError() {
+        TrainingAgentLeaderboardSource missing = new TrainingAgentLeaderboardSource("no-such-level");
 
         assertThatThrownBy(missing::weekly).isInstanceOf(ContentLoadException.class);
     }

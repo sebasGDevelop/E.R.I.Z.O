@@ -1,0 +1,12 @@
+[
+  { "agentName": "Agent Taproot", "wavesCleared": 8, "nodeIntegrity": 19, "bitsLeft": 168, "towersSold": 0 },
+  { "agentName": "Agent Mycelium", "wavesCleared": 8, "nodeIntegrity": 17, "bitsLeft": 120, "towersSold": 1 },
+  { "agentName": "Agent Compost", "wavesCleared": 8, "nodeIntegrity": 14, "bitsLeft": 233, "towersSold": 2 },
+  { "agentName": "Agent Trowel", "wavesCleared": 8, "nodeIntegrity": 10, "bitsLeft": 76, "towersSold": 3 },
+  { "agentName": "Agent Loam", "wavesCleared": 8, "nodeIntegrity": 4, "bitsLeft": 141, "towersSold": 0 },
+  { "agentName": "Agent Sprout", "wavesCleared": 7, "nodeIntegrity": 0, "bitsLeft": 102, "towersSold": 1 },
+  { "agentName": "Agent Tuber", "wavesCleared": 6, "nodeIntegrity": 0, "bitsLeft": 57, "towersSold": 0 },
+  { "agentName": "Agent Furrow", "wavesCleared": 5, "nodeIntegrity": 0, "bitsLeft": 149, "towersSold": 2 },
+  { "agentName": "Agent Drizzle", "wavesCleared": 4, "nodeIntegrity": 0, "bitsLeft": 31, "towersSold": 4 },
+  { "agentName": "Agent Mulch", "wavesCleared": 2, "nodeIntegrity": 0, "bitsLeft": 83, "towersSold": 0 }
+]

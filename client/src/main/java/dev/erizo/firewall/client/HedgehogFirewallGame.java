@@ -45,6 +45,7 @@ public final class HedgehogFirewallGame extends Game {
     private final Map<ScreenId, Supplier<Screen>> screens = new EnumMap<>(ScreenId.class);
     private GltfAssetCatalog catalog;
     private UiStyles styles;
+    private ScreenFlow flow;
     private MatchResult lastResult;
     private MapDefinition chosenMap;
     private List<WaveDefinition> chosenWaves;
@@ -54,7 +55,7 @@ public final class HedgehogFirewallGame extends Game {
         catalog = new GltfAssetCatalog(loadManifest(), Gdx.files::internal, new PlaceholderFactory(),
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
-        ScreenFlow flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
+        flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
         registerScreens(flow, new JsonContentSource());
         switchTo(ScreenId.HEADQUARTERS);
     }
@@ -68,14 +69,19 @@ public final class HedgehogFirewallGame extends Game {
 
     private void registerScreens(ScreenFlow flow, JsonContentSource content) {
         ListLevelsUseCase levels = new ListLevelsUseCase(content, content);
-        WeeklyLeaderboardUseCase leaderboard = new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource());
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
         screens.put(ScreenId.MAP_SELECT,
                 () -> new MapSelectScreen(styles, flow, catalog, levels.list(), id -> choose(content, id)));
         screens.put(ScreenId.DEFENSE, () -> defenseScreen(flow));
         screens.put(ScreenId.AGENT_REPORT, () -> new AgentReportScreen(styles, flow, lastResult, chosenWaves.size()));
-        screens.put(ScreenId.LEADERBOARD, () -> new LeaderboardScreen(styles, flow, leaderboard.show(
-                Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score())))));
+        screens.put(ScreenId.LEADERBOARD, this::leaderboardScreen);
+    }
+
+    private Screen leaderboardScreen() {
+        WeeklyLeaderboardUseCase leaderboard =
+                new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource(chosenMap.id()));
+        return new LeaderboardScreen(styles, flow, chosenMap.name(), leaderboard.show(
+                Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score()))));
     }
 
     private void choose(JsonContentSource content, String mapId) {

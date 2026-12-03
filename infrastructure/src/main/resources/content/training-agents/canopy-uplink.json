@@ -1,0 +1,12 @@
+[
+  { "agentName": "Agent Skyhook", "wavesCleared": 8, "nodeIntegrity": 20, "bitsLeft": 194, "towersSold": 0 },
+  { "agentName": "Agent Updraft", "wavesCleared": 8, "nodeIntegrity": 15, "bitsLeft": 151, "towersSold": 1 },
+  { "agentName": "Agent Crosswind", "wavesCleared": 8, "nodeIntegrity": 11, "bitsLeft": 262, "towersSold": 2 },
+  { "agentName": "Agent Dish", "wavesCleared": 8, "nodeIntegrity": 6, "bitsLeft": 88, "towersSold": 3 },
+  { "agentName": "Agent Lofty", "wavesCleared": 8, "nodeIntegrity": 2, "bitsLeft": 173, "towersSold": 0 },
+  { "agentName": "Agent Branch", "wavesCleared": 7, "nodeIntegrity": 0, "bitsLeft": 119, "towersSold": 1 },
+  { "agentName": "Agent Twig", "wavesCleared": 6, "nodeIntegrity": 0, "bitsLeft": 64, "towersSold": 2 },
+  { "agentName": "Agent Leaflet", "wavesCleared": 4, "nodeIntegrity": 0, "bitsLeft": 142, "towersSold": 0 },
+  { "agentName": "Agent Gust", "wavesCleared": 3, "nodeIntegrity": 0, "bitsLeft": 38, "towersSold": 4 },
+  { "agentName": "Agent Nest", "wavesCleared": 1, "nodeIntegrity": 0, "bitsLeft": 95, "towersSold": 0 }
+]
