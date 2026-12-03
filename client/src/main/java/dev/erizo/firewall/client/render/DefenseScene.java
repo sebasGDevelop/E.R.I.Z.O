@@ -11,6 +11,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Disposable;
 import dev.erizo.firewall.client.assets.AssetCatalog;
 import dev.erizo.firewall.client.defense.EnemyTracks;
+import dev.erizo.firewall.content.PropPlacement;
 import dev.erizo.firewall.defense.DefenseMatch;
 import dev.erizo.firewall.defense.Enemy;
 import dev.erizo.firewall.defense.MapLayout;
@@ -46,6 +47,7 @@ public final class DefenseScene implements Disposable {
     private final Environment environment = new Environment();
     private final IsoCamera camera;
     private final MapView mapView;
+    private final PropView propView;
     private final BuildSpotMarkers spotMarkers;
     private final BuzzCloudView buzzCloud;
     private final RangeDecal decal = new RangeDecal();
@@ -54,10 +56,15 @@ public final class DefenseScene implements Disposable {
     private final Map<EnemyId, EnemyView> enemies = new HashMap<>();
 
     public DefenseScene(MapLayout map, AssetCatalog catalog) {
+        this(map, List.of(), "", catalog);
+    }
+
+    public DefenseScene(MapLayout map, List<PropPlacement> props, String theme, AssetCatalog catalog) {
         this.catalog = catalog;
         this.batch = new ModelBatch(PBRShaderProvider.createDefault(shaderConfig()));
         this.camera = new IsoCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), mapCenter(map));
         this.mapView = new MapView(map, catalog);
+        this.propView = new PropView(props, theme, catalog);
         this.spotMarkers = new BuildSpotMarkers(map);
         this.buzzCloud = new BuzzCloudView(catalog);
         this.overlay = new WorldOverlay(catalog.font("font.body"));
@@ -73,6 +80,7 @@ public final class DefenseScene implements Disposable {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
         batch.begin(camera.camera());
         mapView.render(batch, environment);
+        propView.render(batch, environment);
         towers.values().forEach(view -> view.render(batch, environment));
         drawEnemies(tracks, alpha);
         batch.end();

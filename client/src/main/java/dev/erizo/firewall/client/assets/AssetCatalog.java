@@ -13,6 +13,11 @@ public interface AssetCatalog {
     /** The model for the id, or a placeholder primitive when it is missing. */
     Model model(String id);
 
+    /** The model for the id in the given theme, falling back to the base id then a placeholder. */
+    default Model model(String id, String theme) {
+        return model(id);
+    }
+
     /** The icon region for the id, or a placeholder when it is missing. */
     TextureRegion icon(String id);
 

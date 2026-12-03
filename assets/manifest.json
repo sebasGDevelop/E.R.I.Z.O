@@ -14,7 +14,29 @@
     "tile.spawn": "models/tiles/tile-spawn.glb",
     "tile.node": "models/tiles/tile-node.glb",
     "node.central": "models/node/node-central.glb",
-    "agent.mascot": "models/agent/agent-mascot.glb"
+    "agent.mascot": "models/agent/agent-mascot.glb",
+    "tile.path@treehouse-grove": "models/tiles/treehouse-grove/tile-path.glb",
+    "tile.blocked@treehouse-grove": "models/tiles/treehouse-grove/tile-blocked.glb",
+    "tile.spawn@treehouse-grove": "models/tiles/treehouse-grove/tile-spawn.glb",
+    "tile.node@treehouse-grove": "models/tiles/treehouse-grove/tile-node.glb",
+    "tile.path@root-cellar": "models/tiles/root-cellar/tile-path.glb",
+    "tile.blocked@root-cellar": "models/tiles/root-cellar/tile-blocked.glb",
+    "tile.spawn@root-cellar": "models/tiles/root-cellar/tile-spawn.glb",
+    "tile.node@root-cellar": "models/tiles/root-cellar/tile-node.glb",
+    "tile.path@canopy-uplink": "models/tiles/canopy-uplink/tile-path.glb",
+    "tile.blocked@canopy-uplink": "models/tiles/canopy-uplink/tile-blocked.glb",
+    "tile.spawn@canopy-uplink": "models/tiles/canopy-uplink/tile-spawn.glb",
+    "tile.node@canopy-uplink": "models/tiles/canopy-uplink/tile-node.glb",
+    "prop.cable": "models/props/prop-cable.glb",
+    "prop.server-rack": "models/props/prop-server-rack.glb",
+    "prop.fern": "models/props/prop-fern.glb",
+    "prop.stump": "models/props/prop-stump.glb",
+    "prop.mushroom": "models/props/prop-mushroom.glb",
+    "prop.root-arch": "models/props/prop-root-arch.glb",
+    "prop.glow-mushroom": "models/props/prop-glow-mushroom.glb",
+    "prop.antenna": "models/props/prop-antenna.glb",
+    "prop.leaf-cluster": "models/props/prop-leaf-cluster.glb",
+    "prop.branch-knot": "models/props/prop-branch-knot.glb"
   },
   "icons": {
     "icon.tower.spike-wall": "ui/icons/tower-spike-wall.png",
@@ -52,6 +74,9 @@
     "sfx.wave.start": "audio/sfx/wave-start.ogg",
     "sfx.wave.cleared": "audio/sfx/wave-cleared.ogg",
     "music.headquarters": "audio/music/headquarters.ogg",
-    "music.defense": "audio/music/defense.ogg"
+    "music.defense": "audio/music/defense.ogg",
+    "music.defense@treehouse-grove": "audio/music/treehouse-grove.ogg",
+    "music.defense@root-cellar": "audio/music/root-cellar.ogg",
+    "music.defense@canopy-uplink": "audio/music/canopy-uplink.ogg"
   }
 }

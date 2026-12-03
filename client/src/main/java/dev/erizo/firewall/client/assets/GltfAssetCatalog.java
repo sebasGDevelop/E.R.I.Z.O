@@ -57,6 +57,11 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     }
 
     @Override
+    public Model model(String id, String theme) {
+        return model(ThemedModelIds.resolve(id, theme, manifest));
+    }
+
+    @Override
     public TextureRegion icon(String id) {
         return existing(AssetKind.ICON, id)
                 .map(file -> loadedIcons.computeIfAbsent(id, key -> new TextureRegion(new Texture(file))))
