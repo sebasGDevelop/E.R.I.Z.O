@@ -20,6 +20,8 @@ class MatchEventsTest {
         private int towersPlaced;
         private int enemiesDisinfected;
         private int wavesCleared;
+        private int wavesCalled;
+        private int lastCallBonus;
         private int nodeHits;
 
         @Override
@@ -35,6 +37,12 @@ class MatchEventsTest {
         @Override
         public void onWaveCleared(WaveCleared event) {
             wavesCleared++;
+        }
+
+        @Override
+        public void onWaveCalled(WaveCalled event) {
+            wavesCalled++;
+            lastCallBonus = event.bonusBits();
         }
 
         @Override
@@ -107,6 +115,32 @@ class MatchEventsTest {
         runWith(listener, log, waves);
 
         assertThat(listener.wavesCleared).isEqualTo(1);
+    }
+
+    @Test
+    void run_publishesWaveCalledWhenThePlayerCallsAWave() {
+        CountingListener listener = new CountingListener();
+        CommandLog log = new CommandLog();
+        log.record(new CallWaveCommand(0));
+        List<WaveDefinition> waves = List.of(
+                new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0))));
+
+        runWith(listener, log, waves);
+
+        assertThat(listener.wavesCalled).isEqualTo(1);
+    }
+
+    @Test
+    void run_callingWaveOne_paysNoBonus() {
+        CountingListener listener = new CountingListener();
+        CommandLog log = new CommandLog();
+        log.record(new CallWaveCommand(0));
+        List<WaveDefinition> waves = List.of(
+                new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0))));
+
+        runWith(listener, log, waves);
+
+        assertThat(listener.lastCallBonus).isZero();
     }
 
     @Test

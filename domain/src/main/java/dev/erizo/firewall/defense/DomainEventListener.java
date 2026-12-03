@@ -12,6 +12,9 @@ public interface DomainEventListener {
     default void onWaveCleared(WaveCleared event) {
     }
 
+    default void onWaveCalled(WaveCalled event) {
+    }
+
     default void onNodeDamaged(NodeDamaged event) {
     }
 }

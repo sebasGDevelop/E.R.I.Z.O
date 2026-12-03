@@ -1,12 +1,13 @@
 package dev.erizo.firewall.defense;
 
+import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.shared.GridPosition;
 import dev.erizo.firewall.shared.TowerId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** The running match: map, path, economy, node integrity and placed towers. */
+/** The running match: map, path, economy, node integrity, placed towers and the wave schedule. */
 public final class DefenseMatch {
 
     private final MapLayout map;
@@ -14,6 +15,8 @@ public final class DefenseMatch {
     private final List<Tower> towers;
     private final List<Enemy> enemies;
     private final DomainEventPublisher events;
+    private final WaveSchedule schedule;
+    private final EnemyFactory enemyFactory;
     private Bits bits;
     private NodeIntegrity nodeIntegrity;
     private long nextTowerId;
@@ -21,27 +24,95 @@ public final class DefenseMatch {
 
     private boolean lost;
 
-    private DefenseMatch(MapLayout map, EnemyPath path, DomainEventPublisher events) {
+    private DefenseMatch(
+            MapLayout map,
+            EnemyPath path,
+            List<WaveDefinition> waves,
+            int startingBits,
+            DomainEventPublisher events) {
         this.map = map;
         this.path = path;
         this.events = events;
+        this.schedule = new WaveSchedule(List.copyOf(waves), new WaveBuilder());
+        this.enemyFactory = new EnemyFactory();
         this.towers = new ArrayList<>();
         this.enemies = new ArrayList<>();
-        this.bits = Bits.starting();
+        this.bits = new Bits(startingBits);
         this.nodeIntegrity = NodeIntegrity.full();
         this.nextTowerId = 1;
         this.towersSold = 0;
         this.lost = false;
     }
 
-    /** Starts a match that publishes its events nowhere. */
+    /** Starts a wave-less match that publishes its events nowhere, for setup and unit tests. */
     public static DefenseMatch start(MapLayout map, EnemyPath path) {
-        return new DefenseMatch(map, path, new DomainEventPublisher());
+        return start(map, path, new DomainEventPublisher());
     }
 
-    /** Starts a match that publishes its events through the given publisher. */
+    /** Starts a wave-less match that publishes its events through the given publisher. */
     public static DefenseMatch start(MapLayout map, EnemyPath path, DomainEventPublisher events) {
-        return new DefenseMatch(map, path, events);
+        return new DefenseMatch(map, path, List.of(), Bits.STARTING_AMOUNT, events);
+    }
+
+    /** Starts a full match with its waves and starting bits, publishing through the given publisher. */
+    public static DefenseMatch start(
+            MapLayout map,
+            EnemyPath path,
+            List<WaveDefinition> waves,
+            int startingBits,
+            DomainEventPublisher events) {
+        return new DefenseMatch(map, path, waves, startingBits, events);
+    }
+
+    /** Spawns whatever the wave now arriving releases at this tick. */
+    public void spawnDueEnemies(int tick) {
+        schedule.spawnDue(this, enemyFactory, tick);
+    }
+
+    /** Moves the wave schedule on at this tick: next-wave progress and per-wave clearing. */
+    public void advanceWaves(int tick) {
+        schedule.advance(this, tick);
+    }
+
+    /** Calls the next wave at the tick, paying its bonus and publishing a {@link WaveCalled} event. */
+    public void callWave(int tick) {
+        int calledNumber = schedule.nextCallableWaveNumber(tick);
+        int bonus = schedule.callNext(tick);
+        bits = bits.add(bonus);
+        events.publish(new WaveCalled(calledNumber, bonus));
+    }
+
+    /** Whether a wave can be called now. */
+    public boolean canCallWave(int tick) {
+        return schedule.canCallNext(tick);
+    }
+
+    /** The number of the wave a call would start now, or zero when none can. */
+    public int nextCallableWaveNumber(int tick) {
+        return schedule.nextCallableWaveNumber(tick);
+    }
+
+    /** The bonus bits a call would pay now. */
+    public int callBonus(int tick) {
+        return schedule.callBonus(tick);
+    }
+
+    /** The number of the wave being fought or built for. */
+    public int currentWaveNumber() {
+        return schedule.currentWaveNumber();
+    }
+
+    /** The build ticks left before the wave now arriving starts. */
+    public int buildTicksRemaining(int tick) {
+        return schedule.buildTicksRemaining(tick);
+    }
+
+    public int wavesCleared() {
+        return schedule.wavesCleared();
+    }
+
+    public boolean allWavesCleared() {
+        return schedule.allWavesCleared();
     }
 
     /** Places a tower of the given kind, rejecting an illegal tile or insufficient bits. */

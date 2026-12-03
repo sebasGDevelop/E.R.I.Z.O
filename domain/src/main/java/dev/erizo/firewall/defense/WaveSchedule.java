@@ -7,6 +7,7 @@ import java.util.List;
 final class WaveSchedule {
 
     private static final int NOT_STARTED = Integer.MIN_VALUE;
+    private static final int COMBAT_CALL_BONUS = 60;
 
     private final List<Wave> waves;
     private final int[] startTick;
@@ -40,6 +41,44 @@ final class WaveSchedule {
     void advance(DefenseMatch match, int tick) {
         progressSpawning(tick, match);
         clearFinishedWaves(match, tick);
+    }
+
+    /** Whether a wave can be called now: a wave is waiting and the one before it has fully spawned. */
+    boolean canCallNext(int tick) {
+        int pending = pendingIndex();
+        if (pending >= waves.size()) {
+            return false;
+        }
+        return pending == 0 || predecessorFullySpawned(pending, tick);
+    }
+
+    /** The number of the wave a call would start now, or zero when no wave can be called. */
+    int nextCallableWaveNumber(int tick) {
+        return canCallNext(tick) ? waves.get(pendingIndex()).number() : 0;
+    }
+
+    /** The bonus bits a call would pay now: none for wave one, build time saved otherwise, or a flat 60 while enemies linger. */
+    int callBonus(int tick) {
+        int pending = pendingIndex();
+        if (pending == 0) {
+            return 0;
+        }
+        if (spawnIndex == pending) {
+            return Math.floorDiv(Math.max(0, currentStartTick - tick), 10) * 2;
+        }
+        return COMBAT_CALL_BONUS;
+    }
+
+    /** Starts the waiting wave on the next tick, rejecting a call the rules do not allow. */
+    int callNext(int tick) {
+        if (!canCallNext(tick)) {
+            throw new WaveCallNotAllowedException("No wave can be called at tick " + tick);
+        }
+        int pending = pendingIndex();
+        int bonus = callBonus(tick);
+        spawnIndex = pending;
+        currentStartTick = tick + 1;
+        return bonus;
     }
 
     boolean allWavesCleared() {
@@ -96,6 +135,20 @@ final class WaveSchedule {
             wavesCleared++;
             match.publish(new WaveCleared(wave.number()));
         }
+    }
+
+    private int pendingIndex() {
+        for (int index = 0; index < waves.size(); index++) {
+            if (!hasStarted(index)) {
+                return index;
+            }
+        }
+        return waves.size();
+    }
+
+    private boolean predecessorFullySpawned(int pending, int tick) {
+        int before = pending - 1;
+        return hasStarted(before) && waves.get(before).fullySpawned(tick - startTick[before]);
     }
 
     private boolean isSpawning() {

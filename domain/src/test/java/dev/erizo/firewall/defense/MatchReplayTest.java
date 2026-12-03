@@ -115,4 +115,13 @@ class MatchReplayTest {
 
         assertThatThrownBy(() -> replay.run(SEED, log)).isInstanceOf(InvalidPlacementException.class);
     }
+
+    @Test
+    void run_commandCallingAWaveWhenNoneCanBeCalled_isRejected() {
+        CommandLog log = new CommandLog();
+        log.record(new CallWaveCommand(500));
+        MatchReplay replay = new MatchReplay(map, path, oneWormyWave());
+
+        assertThatThrownBy(() -> replay.run(SEED, log)).isInstanceOf(WaveCallNotAllowedException.class);
+    }
 }

@@ -155,4 +155,41 @@ class MatchTickerTest {
 
         assertThat(ticker.buildTicksRemaining()).isZero();
     }
+
+    @Test
+    void callWaveAtTheStart_bringsTheFirstWaveForwardWithNoBonus() {
+        CommandLog log = new CommandLog();
+        log.record(new CallWaveCommand(0));
+        MatchTicker ticker = ticker(MatchReplayGoldenTest.twoMixedWaves(), log);
+
+        ticker.advance();
+        ticker.advance();
+
+        assertThat(ticker.match().enemies()).isNotEmpty();
+    }
+
+    @Test
+    void callWaveAtTheStart_keepsTheStartingBits() {
+        CommandLog log = new CommandLog();
+        log.record(new CallWaveCommand(0));
+        MatchTicker ticker = ticker(MatchReplayGoldenTest.twoMixedWaves(), log);
+
+        ticker.advance();
+
+        assertThat(ticker.match().bits().amount()).isEqualTo(Bits.STARTING_AMOUNT);
+    }
+
+    @Test
+    void callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay() {
+        CommandLog recorded = new CommandLog();
+        recorded.record(new CallWaveCommand(0));
+        recorded.record(new PlaceTowerCommand(0, TowerKind.SPIKE_WALL, new GridPosition(2, 1)));
+
+        MatchResult live = playLive(MatchReplayGoldenTest.twoMixedWaves(), recorded);
+        MatchResult replayed = new MatchReplay(
+                MatchReplayGoldenTest.map(), MatchReplayGoldenTest.path(), MatchReplayGoldenTest.twoMixedWaves())
+                .run(new Seed(7), recorded);
+
+        assertThat(live).isEqualTo(replayed);
+    }
 }
