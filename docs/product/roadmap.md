@@ -1,9 +1,10 @@
 ﻿# Product Roadmap
 
-Hedgehog Firewall is a 3D isometric tower defense. E.R.I.Z.O. agents defend the
-Central Node from waves of friendly malware by building and upgrading security
-towers on the build spots each level provides. It is pure play: between waves you
-build, there are no quizzes or question breaks.
+Tubérculos vs Plagas is a 3D isometric tower defense. E.R.I.Z.O. agents run a server
+farm that is a real farm and defend the Central Node from waves of friendly bugs by
+planting and upgrading tubers fitted with gadgets on the build spots each level
+provides. It is pure play: between waves you build, there are no quizzes or question
+breaks.
 
 This roadmap holds the product backlog (epics and user stories) and the story
 map (backbone, releases and estimates).
