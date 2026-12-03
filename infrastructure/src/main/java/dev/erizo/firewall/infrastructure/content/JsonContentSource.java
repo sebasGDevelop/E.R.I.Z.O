@@ -2,13 +2,16 @@ package dev.erizo.firewall.infrastructure.content;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.erizo.firewall.content.Difficulty;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.MapSource;
+import dev.erizo.firewall.content.PropPlacement;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
 import dev.erizo.firewall.content.WaveSource;
 import dev.erizo.firewall.defense.InvalidMapException;
 import dev.erizo.firewall.defense.MapTrace;
+import dev.erizo.firewall.shared.GridPosition;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Comparator;
@@ -90,12 +93,39 @@ public final class JsonContentSource implements MapSource, WaveSource {
 
     private static MapDefinition checked(MapFileDto dto) {
         try {
-            MapDefinition definition = new MapDefinition(dto.id(), dto.name(), dto.rows());
+            MapDefinition definition = new MapDefinition(
+                    dto.id(),
+                    dto.name(),
+                    difficultyOf(dto.difficulty()),
+                    startingBitsOf(dto.startingBits()),
+                    dto.theme(),
+                    dto.rows(),
+                    propsOf(dto.props()));
             MapTrace.of(definition);
             return definition;
         } catch (IllegalArgumentException | InvalidMapException problem) {
             throw new ContentLoadException(problem.getMessage(), problem);
         }
+    }
+
+    private static Difficulty difficultyOf(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return Difficulty.EASY;
+        }
+        return Difficulty.valueOf(raw.trim().toUpperCase());
+    }
+
+    private static int startingBitsOf(Integer raw) {
+        return raw == null ? MapDefinition.DEFAULT_STARTING_BITS : raw;
+    }
+
+    private static List<PropPlacement> propsOf(List<PropFileDto> props) {
+        if (props == null) {
+            return List.of();
+        }
+        return props.stream()
+                .map(prop -> new PropPlacement(prop.model(), new GridPosition(prop.x(), prop.y()), prop.quarterTurns()))
+                .toList();
     }
 
     private static WaveDefinition toWaveDefinition(WaveFileDto dto) {

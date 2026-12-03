@@ -1,6 +1,7 @@
 package dev.erizo.firewall.defense;
 
 import dev.erizo.firewall.content.MapDefinition;
+import dev.erizo.firewall.content.PropPlacement;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ public final class MapTrace {
             'N', TileType.NODE);
     private static final List<GridPosition> NEIGHBOR_OFFSETS = List.of(
             new GridPosition(1, 0), new GridPosition(-1, 0), new GridPosition(0, 1), new GridPosition(0, -1));
+    private static final double BUILD_SPOT_MAX_PATH_DISTANCE = 2.0;
 
     private final String mapId;
     private final MapLayout layout;
@@ -30,6 +32,9 @@ public final class MapTrace {
         onlyTile(TileType.NODE);
         List<GridPosition> steps = traceFrom(spawn);
         requireEveryPathTileOn(steps);
+        requireBuildSpotsNearPath(steps);
+        requireStartingBits(definition.startingBits());
+        requirePropsOnScenery(definition.props());
         this.path = EnemyPath.over(layout, steps);
     }
 
@@ -80,6 +85,40 @@ public final class MapTrace {
         if (tilesOfType(TileType.BUILD).isEmpty()) {
             throw invalid("has no build spots");
         }
+    }
+
+    private void requireBuildSpotsNearPath(List<GridPosition> steps) {
+        tilesOfType(TileType.BUILD).stream()
+                .filter(spot -> distanceToNearest(spot, steps) > BUILD_SPOT_MAX_PATH_DISTANCE)
+                .findFirst()
+                .ifPresent(spot -> {
+                    throw invalid("build spot at " + format(spot) + " is more than 2 tiles from the path");
+                });
+    }
+
+    private void requireStartingBits(int startingBits) {
+        int cheapest = TowerKind.SPIKE_WALL.cost();
+        if (startingBits < cheapest) {
+            throw invalid("starting bits " + startingBits + " cannot afford the cheapest tower (" + cheapest + ")");
+        }
+    }
+
+    private void requirePropsOnScenery(List<PropPlacement> props) {
+        props.stream()
+                .filter(prop -> !isScenery(prop.position()))
+                .findFirst()
+                .ifPresent(prop -> {
+                    throw invalid("prop " + prop.modelId() + " at " + format(prop.position())
+                            + " must sit on a scenery tile");
+                });
+    }
+
+    private boolean isScenery(GridPosition position) {
+        return layout.contains(position) && layout.tileAt(position) == TileType.BLOCKED;
+    }
+
+    private static double distanceToNearest(GridPosition spot, List<GridPosition> steps) {
+        return steps.stream().mapToDouble(spot::distanceTo).min().orElse(Double.MAX_VALUE);
     }
 
     private GridPosition onlyTile(TileType type) {

@@ -9,5 +9,9 @@ import java.util.List;
 record MapFileDto(
         @JsonProperty("id") String id,
         @JsonProperty("name") String name,
-        @JsonProperty("rows") List<String> rows) {
+        @JsonProperty("difficulty") String difficulty,
+        @JsonProperty("startingBits") Integer startingBits,
+        @JsonProperty("theme") String theme,
+        @JsonProperty("rows") List<String> rows,
+        @JsonProperty("props") List<PropFileDto> props) {
 }

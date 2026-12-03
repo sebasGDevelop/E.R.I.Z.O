@@ -3,6 +3,7 @@ package dev.erizo.firewall.infrastructure.content;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import dev.erizo.firewall.content.Difficulty;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.InvalidMapException;
@@ -108,8 +109,38 @@ class JsonContentSourceTest {
     }
 
     @Test
-    void map_withFieldsItDoesNotKnowYet_ignoresThem() {
-        assertThat(source.map("test-grove").name()).isEqualTo("Test Grove");
+    void map_readsTheDifficulty() {
+        assertThat(source.map("test-grove").difficulty()).isEqualTo(Difficulty.EASY);
+    }
+
+    @Test
+    void map_readsTheTheme() {
+        assertThat(source.map("test-grove").theme()).isEqualTo("grove");
+    }
+
+    @Test
+    void map_readsTheStartingBits() {
+        assertThat(source.map("test-hollow").startingBits()).isEqualTo(130);
+    }
+
+    @Test
+    void map_readsTheProps() {
+        assertThat(source.map("test-hollow").props())
+                .extracting(prop -> prop.modelId())
+                .containsExactly("prop.fern");
+    }
+
+    @Test
+    void map_withoutDifficulty_defaultsToEasy() {
+        assertThat(new JsonContentSource().map("treehouse-grove").difficulty()).isEqualTo(Difficulty.EASY);
+    }
+
+    @Test
+    void map_propOffScenery_isRejectedNamingTheProblem() {
+        assertThatThrownBy(() -> badSource.map("prop-on-path"))
+                .isInstanceOf(ContentLoadException.class)
+                .hasMessageContaining("must sit on a scenery tile")
+                .hasCauseInstanceOf(InvalidMapException.class);
     }
 
     @Test

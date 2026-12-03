@@ -1,0 +1,20 @@
+{
+  "id": "prop-on-path",
+  "name": "Prop On Path",
+  "difficulty": "easy",
+  "startingBits": 100,
+  "theme": "prop-on-path",
+  "rows": [
+    "############",
+    "S..........N",
+    "BBBBBBBBBBBB",
+    "############",
+    "############",
+    "############",
+    "############",
+    "############"
+  ],
+  "props": [
+    { "model": "prop.fern", "x": 4, "y": 1, "quarterTurns": 0 }
+  ]
+}

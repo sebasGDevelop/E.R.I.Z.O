@@ -3,7 +3,9 @@ package dev.erizo.firewall.defense;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import dev.erizo.firewall.content.Difficulty;
 import dev.erizo.firewall.content.MapDefinition;
+import dev.erizo.firewall.content.PropPlacement;
 import dev.erizo.firewall.shared.GridPosition;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,9 +27,9 @@ class MapTraceTest {
     private static final List<String> WINDING_CABLE = List.of(
             "############",
             "S...########",
-            "###.########",
+            "BB#.########",
             "###.....####",
-            "BBBBBBB.####",
+            "###BBBB.####",
             "#######...N#",
             "############",
             "############");
@@ -155,5 +157,47 @@ class MapTraceTest {
         assertThatThrownBy(() -> MapTrace.of(map(withRow(2, "############"))))
                 .isInstanceOf(InvalidMapException.class)
                 .hasMessage("Map test-grove: has no build spots");
+    }
+
+    @Test
+    void of_buildSpotFarFromPath_isRejectedNamingTheSpot() {
+        List<String> rows = new ArrayList<>(STRAIGHT_CABLE);
+        rows.set(2, "############");
+        rows.set(5, "B###########");
+
+        assertThatThrownBy(() -> MapTrace.of(map(rows)))
+                .isInstanceOf(InvalidMapException.class)
+                .hasMessage("Map test-grove: build spot at (0, 5) is more than 2 tiles from the path");
+    }
+
+    @Test
+    void of_startingBitsBelowCheapestTower_isRejected() {
+        MapDefinition definition = new MapDefinition(
+                "test-grove", "Test Grove", Difficulty.EASY, 39, "test-grove", STRAIGHT_CABLE, List.of());
+
+        assertThatThrownBy(() -> MapTrace.of(definition))
+                .isInstanceOf(InvalidMapException.class)
+                .hasMessage("Map test-grove: starting bits 39 cannot afford the cheapest tower (40)");
+    }
+
+    @Test
+    void of_propOffSceneryTile_isRejectedNamingTheProp() {
+        MapDefinition definition = new MapDefinition(
+                "test-grove", "Test Grove", Difficulty.EASY, 100, "test-grove", STRAIGHT_CABLE,
+                List.of(new PropPlacement("prop.fern", new GridPosition(4, 1), 0)));
+
+        assertThatThrownBy(() -> MapTrace.of(definition))
+                .isInstanceOf(InvalidMapException.class)
+                .hasMessage("Map test-grove: prop prop.fern at (4, 1) must sit on a scenery tile");
+    }
+
+    @Test
+    void of_propOnSceneryTile_isAccepted() {
+        MapDefinition definition = new MapDefinition(
+                "test-grove", "Test Grove", Difficulty.EASY, 100, "test-grove", STRAIGHT_CABLE,
+                List.of(new PropPlacement("prop.fern", new GridPosition(0, 3), 0)));
+
+        assertThat(MapTrace.of(definition).layout().tileAt(new GridPosition(0, 3)))
+                .isEqualTo(TileType.BLOCKED);
     }
 }
