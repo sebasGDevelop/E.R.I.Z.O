@@ -6,7 +6,7 @@ Hedgehog agents of the E.R.I.Z.O. agency run a server farm that is a real farm. 
 tubers fitted with gadgets to defend the Central Node, a tree house full of servers, from
 bugs that arrive in waves along a dirt furrow with the network cable running through it.
 Each level marks its build spots: click one to plant a tuber, then click it to upgrade it,
-change its target or dig it up. The bugs are friendly; they are never destroyed, only
+change its target or sell it. The bugs are friendly; they are never destroyed, only
 sprayed clean and sent off. Between waves there is build time, and nothing else interrupts
 the game.
 
@@ -16,7 +16,7 @@ commands always produce the same result.
 ## Features
 
 - Treehouse Grove, the garden at the foot of the server tree house, with ten build spots along the furrow and eight waves of bugs.
-- Four tubers: Spike Wall (a spiked potato), Scanner Lens (a potato with a magnifying lens), Honeypot (a cassava in a pot of honey) and Traffic Valve (a sweet potato with an irrigation valve), each with upgrades and digging up.
+- Four tubers: Spike Wall (a spiked potato), Scanner Lens (a potato with a magnifying lens), Honeypot (a cassava in a pot of honey) and Traffic Valve (a sweet potato with an irrigation valve), each with upgrades and selling.
 - Four bugs: Wormy (a worm), Trojy (a beetle in a wooden-horse shell), Phisher (a moth with a fishing rod) and Buzz Cloud (a buzzing cloud of mosquitoes), each with its own behavior.
 - A daily challenge shared by everyone, with score, weekly and group leaderboards.
 - A player profile with active playtime and achievements.

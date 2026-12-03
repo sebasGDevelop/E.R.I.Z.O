@@ -161,42 +161,44 @@ A tuber the player cannot afford is shown with its icon greyed out and the word 
 
 ### Bug type icons (next-wave preview)
 
-| id | File |
-|----|------|
-| `icon.enemy.wormy` | `ui/icons/enemy-wormy.png` |
-| `icon.enemy.trojy` | `ui/icons/enemy-trojy.png` |
-| `icon.enemy.phisher` | `ui/icons/enemy-phisher.png` |
-| `icon.enemy.buzz-cloud` | `ui/icons/enemy-buzz-cloud.png` |
+Draw each bug by its most recognizable shape, so the four never look alike.
+
+| id | File | What to draw |
+|----|------|--------------|
+| `icon.enemy.wormy` | `ui/icons/enemy-wormy.png` | The worm's smiling head and curled body |
+| `icon.enemy.trojy` | `ui/icons/enemy-trojy.png` | The beetle's wooden-horse shell, seen from the side |
+| `icon.enemy.phisher` | `ui/icons/enemy-phisher.png` | A leaf with a tiny fishing rod and hook poking out of it |
+| `icon.enemy.buzz-cloud` | `ui/icons/enemy-buzz-cloud.png` | Three mosquitoes inside a small round cloud |
 
 ### Upgrade icons
 
-| id | File |
-|----|------|
-| `icon.upgrade.extended-range` | `ui/icons/upgrade-extended-range.png` |
-| `icon.upgrade.double-shot` | `ui/icons/upgrade-double-shot.png` |
+Upgrades apply to any tuber, so draw the effect, not a specific tuber.
+
+| id | File | What to draw |
+|----|------|--------------|
+| `icon.upgrade.extended-range` | `ui/icons/upgrade-extended-range.png` | A sprout with rings spreading out around it: the tuber reaches farther |
+| `icon.upgrade.double-shot` | `ui/icons/upgrade-double-shot.png` | Two identical sprouts side by side: the tuber acts twice |
 
 ### HUD icons
 
-The bits icon is a seed engraved with a 1 or a 0.
-
-| id | File |
-|----|------|
-| `icon.hud.bits` | `ui/icons/hud-bits.png` |
-| `icon.hud.node-integrity` | `ui/icons/hud-node-integrity.png` |
-| `icon.hud.wave` | `ui/icons/hud-wave.png` |
-| `icon.hud.sell` | `ui/icons/hud-sell.png` |
-| `icon.hud.target` | `ui/icons/hud-target.png` (tower menu: change target strategy) |
-| `icon.hud.call-wave` | `ui/icons/hud-call-wave.png` (call the next wave early) |
+| id | File | What to draw |
+|----|------|--------------|
+| `icon.hud.bits` | `ui/icons/hud-bits.png` | A seed engraved with a 1 or a 0 |
+| `icon.hud.node-integrity` | `ui/icons/hud-node-integrity.png` | The server tree house with a leaf on its roof: how healthy the Central Node is |
+| `icon.hud.wave` | `ui/icons/hud-wave.png` | Three small bug silhouettes in a row |
+| `icon.hud.sell` | `ui/icons/hud-sell.png` | A tuber popping out of the ground with a seed beside it: sell it and get bits back |
+| `icon.hud.target` | `ui/icons/hud-target.png` | A ring of leaves around a small bug (tower menu: change target strategy) |
+| `icon.hud.call-wave` | `ui/icons/hud-call-wave.png` | A farm bell with a forward arrow (call the next wave early) |
 
 ### Level thumbnails (map select)
 
-PNG 512x256, no transparency needed. One per level, shown on its card in map select.
+PNG 512x256, no transparency needed. One per level, shown on its card in map select. Each one shows the level's look from "Levels and their themes".
 
-| id | File |
-|----|------|
-| `icon.map.treehouse-grove` | `ui/maps/treehouse-grove.png` |
-| `icon.map.root-cellar` | `ui/maps/root-cellar.png` |
-| `icon.map.canopy-uplink` | `ui/maps/canopy-uplink.png` |
+| id | File | What to draw |
+|----|------|--------------|
+| `icon.map.treehouse-grove` | `ui/maps/treehouse-grove.png` | The sunny garden at the foot of the server tree house, with the furrow winding between planting beds |
+| `icon.map.root-cellar` | `ui/maps/root-cellar.png` | The dark cellar among the roots, lit by glowing mushrooms, with server racks wired into the roots |
+| `icon.map.canopy-uplink` | `ui/maps/canopy-uplink.png` | The treetops: thick branches, leaves and antenna dishes against open sky |
 
 ---
 
@@ -224,7 +226,7 @@ OGG Vorbis only. Music 44.1 kHz stereo; SFX mono. Keep SFX short (under ~1 s). K
 | `sfx.tower.place` | `audio/sfx/tower-place.ogg` | Tuber planted |
 | `sfx.tower.fire` | `audio/sfx/tower-fire.ogg` | Tuber acts |
 | `sfx.tower.upgrade` | `audio/sfx/tower-upgrade.ogg` | Tuber upgraded |
-| `sfx.tower.sell` | `audio/sfx/tower-sell.ogg` | Tuber dug up |
+| `sfx.tower.sell` | `audio/sfx/tower-sell.ogg` | Tuber sold: it pops out of the ground |
 | `sfx.enemy.hit` | `audio/sfx/enemy-hit.ogg` | Bug sprayed |
 | `sfx.enemy.disinfected` | `audio/sfx/enemy-disinfected.ogg` | Bug disinfected and leaves |
 | `sfx.enemy.trojy-open` | `audio/sfx/enemy-trojy-open.ogg` | Trojy's shell opens |
