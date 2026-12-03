@@ -1,6 +1,6 @@
 # Architecture
 
-Hedgehog Firewall keeps its game rules in a pure core and treats everything around
+Tubérculos vs Plagas keeps its game rules in a pure core and treats everything around
 them, the screen, the files, the network, as replaceable edges. The rules run the
 same way inside the desktop client and inside the server that re-checks a finished
 match, which is what lets the server trust a score. See the decision records in
