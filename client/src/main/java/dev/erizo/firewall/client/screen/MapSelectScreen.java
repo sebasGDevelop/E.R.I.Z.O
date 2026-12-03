@@ -1,36 +1,61 @@
 package dev.erizo.firewall.client.screen;
 
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import dev.erizo.firewall.content.MapDefinition;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import dev.erizo.firewall.application.LevelSummary;
+import dev.erizo.firewall.client.assets.AssetCatalog;
+import dev.erizo.firewall.client.hud.IconIds;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Picks the map to defend from every map the content provides. */
+/** Picks the level to defend: one card per level, in difficulty order, each playable from the start. */
 public final class MapSelectScreen extends StageScreen {
 
-    private final ScreenFlow flow;
-    private final List<MapDefinition> maps;
-    private final Consumer<MapDefinition> onChoose;
+    private static final float THUMBNAIL_WIDTH = 256f;
+    private static final float THUMBNAIL_HEIGHT = 128f;
+    private static final float CARD_WIDTH = 300f;
 
-    public MapSelectScreen(UiStyles styles, ScreenFlow flow, List<MapDefinition> maps,
-            Consumer<MapDefinition> onChoose) {
+    private final ScreenFlow flow;
+    private final AssetCatalog catalog;
+    private final List<LevelSummary> levels;
+    private final Consumer<String> onChoose;
+
+    public MapSelectScreen(UiStyles styles, ScreenFlow flow, AssetCatalog catalog, List<LevelSummary> levels,
+            Consumer<String> onChoose) {
         super(styles);
         this.flow = flow;
-        this.maps = List.copyOf(maps);
+        this.catalog = catalog;
+        this.levels = List.copyOf(levels);
         this.onChoose = onChoose;
     }
 
     @Override
     void build(Table column) {
-        column.add(styles.title("Choose a map")).padBottom(PAD * 3).row();
-        for (MapDefinition map : maps) {
-            column.add(button(map.name(), () -> deploy(map))).width(BUTTON_WIDTH).pad(PAD / 2f).row();
+        column.add(styles.title("Choose a level")).padBottom(PAD * 3).row();
+        for (LevelSummary level : levels) {
+            column.add(card(level)).width(CARD_WIDTH).pad(PAD / 2f).row();
         }
         column.add(button("Back", flow::returnToHeadquarters)).width(BUTTON_WIDTH).padTop(PAD * 2);
     }
 
-    private void deploy(MapDefinition map) {
-        onChoose.accept(map);
+    private TextButton card(LevelSummary level) {
+        TextButton button = button("", () -> deploy(level));
+        button.clearChildren();
+        button.add(new Image(catalog.icon(IconIds.mapThumbnail(level.id()))))
+                .size(THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT).padBottom(PAD / 2f).row();
+        button.add(styles.body(level.name())).row();
+        button.add(styles.muted(difficultyLabel(level) + "  -  " + level.waveCount() + " waves"));
+        return button;
+    }
+
+    private static String difficultyLabel(LevelSummary level) {
+        String name = level.difficulty().name();
+        return name.charAt(0) + name.substring(1).toLowerCase();
+    }
+
+    private void deploy(LevelSummary level) {
+        onChoose.accept(level.id());
         flow.advance();
     }
 }

@@ -53,7 +53,10 @@
     "icon.hud.node-integrity": "ui/icons/hud-node-integrity.png",
     "icon.hud.sell": "ui/icons/hud-sell.png",
     "icon.hud.target": "ui/icons/hud-target.png",
-    "icon.hud.wave": "ui/icons/hud-wave.png"
+    "icon.hud.wave": "ui/icons/hud-wave.png",
+    "icon.map.treehouse-grove": "ui/maps/treehouse-grove.png",
+    "icon.map.root-cellar": "ui/maps/root-cellar.png",
+    "icon.map.canopy-uplink": "ui/maps/canopy-uplink.png"
   },
   "fonts": {
     "font.title": "ui/fonts/title.ttf",

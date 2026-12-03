@@ -47,4 +47,9 @@ public final class IconIds {
     public static String enemyIcon(EnemyKind kind) {
         return ENEMY_ICONS.get(kind);
     }
+
+    /** The thumbnail icon id for a level, shown on its map select card. */
+    public static String mapThumbnail(String mapId) {
+        return "icon.map." + mapId;
+    }
 }

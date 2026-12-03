@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.files.FileHandle;
+import dev.erizo.firewall.application.ListLevelsUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
 import dev.erizo.firewall.application.WeeklyLeaderboardUseCase;
 import dev.erizo.firewall.client.assets.AssetManifest;
@@ -23,7 +24,6 @@ import dev.erizo.firewall.client.screen.UiStyles;
 import dev.erizo.firewall.community.LeaderboardEntry;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
-import dev.erizo.firewall.content.WaveSource;
 import dev.erizo.firewall.defense.MatchResult;
 import dev.erizo.firewall.infrastructure.content.JsonContentSource;
 import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
@@ -67,19 +67,20 @@ public final class HedgehogFirewallGame extends Game {
     }
 
     private void registerScreens(ScreenFlow flow, JsonContentSource content) {
-        List<MapDefinition> maps = content.maps();
+        ListLevelsUseCase levels = new ListLevelsUseCase(content, content);
         WeeklyLeaderboardUseCase leaderboard = new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource());
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
-        screens.put(ScreenId.MAP_SELECT, () -> new MapSelectScreen(styles, flow, maps, map -> choose(content, map)));
+        screens.put(ScreenId.MAP_SELECT,
+                () -> new MapSelectScreen(styles, flow, catalog, levels.list(), id -> choose(content, id)));
         screens.put(ScreenId.DEFENSE, () -> defenseScreen(flow));
         screens.put(ScreenId.AGENT_REPORT, () -> new AgentReportScreen(styles, flow, lastResult, chosenWaves.size()));
         screens.put(ScreenId.LEADERBOARD, () -> new LeaderboardScreen(styles, flow, leaderboard.show(
                 Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score())))));
     }
 
-    private void choose(WaveSource waves, MapDefinition map) {
-        chosenMap = map;
-        chosenWaves = waves.loadWaves(map.id());
+    private void choose(JsonContentSource content, String mapId) {
+        chosenMap = content.map(mapId);
+        chosenWaves = content.loadWaves(mapId);
     }
 
     private Screen defenseScreen(ScreenFlow flow) {
