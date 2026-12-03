@@ -150,10 +150,12 @@ class DefensePresenterTest {
     }
 
     @Test
-    void tracks_afterATick_knowWhereTheSpawnedEnemyStands() {
+    void tracks_onceTheFirstWaveHasSpawned_knowWhereTheEnemyStands() {
         DefensePresenter presenter = presenter();
 
-        presenter.update(ONE_TICK);
+        while (presenter.tracks().active().isEmpty() && presenter.tick() < TICK_LIMIT) {
+            presenter.update(ONE_TICK);
+        }
 
         assertThat(presenter.tracks().active()).hasSize(1);
     }

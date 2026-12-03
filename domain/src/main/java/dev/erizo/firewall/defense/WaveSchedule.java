@@ -14,7 +14,7 @@ final class WaveSchedule {
     WaveSchedule(List<WaveDefinition> definitions, WaveBuilder builder) {
         this.waves = definitions.stream().map(builder::build).toList();
         this.currentIndex = 0;
-        this.currentStartTick = 0;
+        this.currentStartTick = Wave.BUILD_TIME_TICKS;
         this.wavesCleared = 0;
     }
 

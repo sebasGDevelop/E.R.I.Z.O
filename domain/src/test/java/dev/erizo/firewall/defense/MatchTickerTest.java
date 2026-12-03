@@ -130,10 +130,28 @@ class MatchTickerTest {
     }
 
     @Test
-    void buildTicksRemaining_duringTheFirstWave_isZero() {
+    void buildTicksRemaining_atTheStart_isTheBuildTimeBeforeWaveOne() {
+        MatchTicker ticker = ticker(MatchReplayGoldenTest.twoMixedWaves(), new CommandLog());
+
+        assertThat(ticker.buildTicksRemaining()).isEqualTo(Wave.BUILD_TIME_TICKS);
+    }
+
+    @Test
+    void buildTicksRemaining_afterOneTick_countsDownFromTheBuildTime() {
         MatchTicker ticker = ticker(MatchReplayGoldenTest.twoMixedWaves(), new CommandLog());
 
         ticker.advance();
+
+        assertThat(ticker.buildTicksRemaining()).isEqualTo(Wave.BUILD_TIME_TICKS - 1);
+    }
+
+    @Test
+    void buildTicksRemaining_onceTheFirstWaveHasSpawned_isZero() {
+        MatchTicker ticker = ticker(MatchReplayGoldenTest.twoMixedWaves(), new CommandLog());
+
+        while (ticker.buildTicksRemaining() > 0 && ticker.tick() < TICK_LIMIT) {
+            ticker.advance();
+        }
 
         assertThat(ticker.buildTicksRemaining()).isZero();
     }
