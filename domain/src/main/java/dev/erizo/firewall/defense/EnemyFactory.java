@@ -11,9 +11,14 @@ public final class EnemyFactory {
         this.nextId = 1;
     }
 
-    /** Creates an enemy for the given content type id, rejecting an unknown type. */
+    /** Creates an enemy for the given content type id in the first wave, rejecting an unknown type. */
     public Enemy create(String enemyType) {
+        return create(enemyType, 1);
+    }
+
+    /** Creates an enemy for the given content type id belonging to the given wave. */
+    public Enemy create(String enemyType, int waveNumber) {
         EnemyKind kind = EnemyKind.fromContentId(enemyType);
-        return Enemy.spawn(new EnemyId(nextId++), kind);
+        return Enemy.spawn(new EnemyId(nextId++), kind, waveNumber);
     }
 }

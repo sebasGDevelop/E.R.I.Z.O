@@ -17,7 +17,7 @@ public final class Wave {
 
     /** Creates the enemies due to spawn at the given tick through the factory. */
     public List<Enemy> spawnAt(int tick, EnemyFactory factory) {
-        return root.spawnsAt(tick).stream().map(factory::create).toList();
+        return root.spawnsAt(tick).stream().map(type -> factory.create(type, number)).toList();
     }
 
     /** Whether every enemy of this wave has been released by the given tick. */

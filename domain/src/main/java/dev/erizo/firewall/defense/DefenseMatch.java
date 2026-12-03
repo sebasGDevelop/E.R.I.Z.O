@@ -150,6 +150,13 @@ public final class DefenseMatch {
         return enemies.stream().filter(enemy -> !enemy.isResolved()).toList();
     }
 
+    /** Whether the given wave has released at least one enemy that is still on the field. */
+    public boolean hasActiveEnemiesOfWave(int waveNumber) {
+        return enemies.stream()
+                .filter(enemy -> !enemy.isResolved())
+                .anyMatch(enemy -> enemy.waveNumber() == waveNumber);
+    }
+
     public Optional<Tower> towerAt(GridPosition position) {
         return towers.stream().filter(tower -> tower.position().equals(position)).findFirst();
     }

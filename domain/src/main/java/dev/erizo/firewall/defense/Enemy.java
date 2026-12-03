@@ -8,24 +8,31 @@ public final class Enemy {
 
     private final EnemyId id;
     private final EnemyKind kind;
+    private final int waveNumber;
     private int health;
     private double progress;
     private EnemyState state;
     private boolean resolved;
 
-    private Enemy(EnemyId id, EnemyKind kind, int health, EnemyState state) {
+    private Enemy(EnemyId id, EnemyKind kind, int waveNumber, int health, EnemyState state) {
         this.id = id;
         this.kind = kind;
+        this.waveNumber = waveNumber;
         this.health = health;
         this.progress = 0.0;
         this.state = state;
         this.resolved = false;
     }
 
-    /** Creates an enemy of the given kind at the start of the path with full health. */
-    public static Enemy spawn(EnemyId id, EnemyKind kind) {
+    /** Creates an enemy of the given kind for the given wave, at the path start with full health. */
+    public static Enemy spawn(EnemyId id, EnemyKind kind, int waveNumber) {
         EnemyState initial = kind.startsDisguised() ? new DisguisedState() : new NormalState();
-        return new Enemy(id, kind, kind.stats().health(), initial);
+        return new Enemy(id, kind, waveNumber, kind.stats().health(), initial);
+    }
+
+    /** Creates an enemy of the given kind belonging to the first wave, for tests and setup. */
+    public static Enemy spawn(EnemyId id, EnemyKind kind) {
+        return spawn(id, kind, 1);
     }
 
     /** Advances one tick: moves along the path if still moving, then ages the state. */
@@ -97,6 +104,10 @@ public final class Enemy {
 
     public EnemyKind kind() {
         return kind;
+    }
+
+    public int waveNumber() {
+        return waveNumber;
     }
 
     public int health() {
