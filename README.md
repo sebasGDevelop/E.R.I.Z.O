@@ -15,23 +15,39 @@ commands always produce the same result.
 
 ## Features
 
-- Treehouse Grove, the garden at the foot of the server tree house, with ten build spots along the furrow and eight waves of bugs.
+- Three levels of rising difficulty, all playable from the start: Treehouse Grove (easy), Root Cellar (medium) and Canopy Uplink (hard), each with its own furrow, build spots, starting bits, look and eight waves of bugs.
+- Build time before every wave, including the first; when you are ready you can call the next wave early for bonus bits.
 - Four tubers: Spike Wall (a spiked potato), Scanner Lens (a potato with a magnifying lens), Honeypot (a cassava in a pot of honey) and Traffic Valve (a sweet potato with an irrigation valve), each with upgrades and selling.
 - Four bugs: Wormy (a worm), Trojy (a beetle in a wooden-horse shell), Phisher (a moth with a fishing rod) and Buzz Cloud (a buzzing cloud of mosquitoes), each with its own behavior.
-- A daily challenge shared by everyone, with score, weekly and group leaderboards.
+- A daily challenge shared by everyone, with score and a weekly leaderboard per level.
 - A player profile with active playtime and achievements.
 - Levels and their waves are data files, so new levels need no code changes.
+
+## Levels and waves
+
+Pick a level from the map select screen: each card shows the level's name, difficulty and
+how many waves it holds, and every level is open from the start. The three levels are
+Treehouse Grove, Root Cellar and Canopy Uplink, ordered easiest to hardest.
+
+Every wave is preceded by build time, wave 1 included, so you always have a moment to plant
+and upgrade before the bugs arrive. Once the current wave has finished arriving you can call
+the next one early: calling during build time pays two bits for each whole second you skip,
+and calling while bugs are still on the furrow starts the next wave on top of them for a flat
+bonus. Calling the first wave brings it forward with no bonus, and there is nothing left to
+call once the last wave has started.
 
 ## Adding a level
 
 A level is two files in `infrastructure/src/main/resources/content/`:
 
-- `maps/<mapId>.json`: the id, display name and 8 rows of 12 tiles. Tiles are `.` path,
-  `B` build spot, `#` scenery, `S` spawn and `N` the Central Node.
+- `maps/<mapId>.json`: the id, display name, difficulty, starting bits, visual theme, 8 rows
+  of 12 tiles and any scenery props. Tiles are `.` path, `B` build spot, `#` scenery, `S` spawn
+  and `N` the Central Node.
 - `waves/<mapId>.json`: the level's eight waves.
 
 The path is traced from the tiles. A map with the wrong size, a path that branches or breaks,
-or no build spots is rejected when it loads, with a message naming the problem.
+no build spots, a build spot more than two tiles from the path, starting bits too low to afford
+a tuber, or a prop off a scenery tile is rejected when it loads, with a message naming the problem.
 
 ## Modules
 
