@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: tuberculos-vs-plagas-api
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  error:
+    include-stacktrace: never
+    include-exception: false
+
+erizo:
+  daily-challenge:
+    secret: ${DAILY_CHALLENGE_SECRET:}
