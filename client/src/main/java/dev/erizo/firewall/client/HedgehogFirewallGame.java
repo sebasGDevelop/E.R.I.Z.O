@@ -81,7 +81,12 @@ public final class HedgehogFirewallGame extends Game {
         WeeklyLeaderboardUseCase leaderboard =
                 new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource(chosenMap.id()));
         return new LeaderboardScreen(styles, flow, chosenMap.name(), leaderboard.show(
-                Optional.ofNullable(lastResult).map(result -> LeaderboardEntry.player(PLAYER_NAME, result.score()))));
+                Optional.ofNullable(lastResult).map(this::playerEntry)));
+    }
+
+    private LeaderboardEntry playerEntry(MatchResult result) {
+        return LeaderboardEntry.player(PLAYER_NAME, null, chosenMap.id(),
+                result.wavesCleared(), result.nodeIntegrity(), result.score());
     }
 
     private void choose(JsonContentSource content, String mapId) {

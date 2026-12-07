@@ -11,9 +11,12 @@ import org.junit.jupiter.api.Test;
 
 class WeeklyLeaderboardUseCaseTest {
 
-    private final WeeklyLeaderboardUseCase useCase = new WeeklyLeaderboardUseCase(() -> Leaderboard.of(List.of(
-            LeaderboardEntry.trainingAgent("Agent Top", 6000),
-            LeaderboardEntry.trainingAgent("Agent Low", 1000))));
+    private static final String MAP = "treehouse-grove";
+
+
+    private final WeeklyLeaderboardUseCase useCase = new WeeklyLeaderboardUseCase(() -> Leaderboard.forMap(MAP, List.of(
+            LeaderboardEntry.trainingAgent("Agent Top", MAP, 8, 18, 6000),
+            LeaderboardEntry.trainingAgent("Agent Low", MAP, 2, 0, 1000))));
 
     private static List<String> names(Leaderboard board) {
         return board.ranked().stream().map(RankedEntry::entry).map(LeaderboardEntry::agentName).toList();
@@ -26,7 +29,7 @@ class WeeklyLeaderboardUseCaseTest {
 
     @Test
     void show_withAPlayerScore_ranksThePlayerAmongTheOthers() {
-        Leaderboard board = useCase.show(Optional.of(LeaderboardEntry.player("You", 3500)));
+        Leaderboard board = useCase.show(Optional.of(LeaderboardEntry.player("You", null, MAP, 7, 0, 3500)));
 
         assertThat(names(board)).containsExactly("Agent Top", "You", "Agent Low");
     }

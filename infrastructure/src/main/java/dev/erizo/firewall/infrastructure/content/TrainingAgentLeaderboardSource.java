@@ -17,16 +17,18 @@ public final class TrainingAgentLeaderboardSource implements LeaderboardSource {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final ScoreCalculator scoreCalculator = new ScoreCalculator();
+    private final String mapId;
     private final String path;
 
     /** A leaderboard for the training agents of the given level. */
     public TrainingAgentLeaderboardSource(String mapId) {
+        this.mapId = mapId;
         this.path = "content/training-agents/" + mapId + ".json";
     }
 
     @Override
     public Leaderboard weekly() {
-        return Leaderboard.of(readRows().stream().map(this::toEntry).toList());
+        return Leaderboard.forMap(mapId, readRows().stream().map(this::toEntry).toList());
     }
 
     List<TrainingAgentFileDto> readRows() {
@@ -47,6 +49,7 @@ public final class TrainingAgentLeaderboardSource implements LeaderboardSource {
                 row.bitsLeft(),
                 row.towersSold(),
                 NORMAL_DAILY_MODIFIER);
-        return LeaderboardEntry.trainingAgent(row.agentName(), score);
+        return LeaderboardEntry.trainingAgent(
+                row.agentName(), mapId, row.wavesCleared(), row.nodeIntegrity(), score);
     }
 }
