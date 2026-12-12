@@ -1,14 +1,13 @@
 package dev.erizo.firewall.infrastructure.persistence;
 
 import dev.erizo.firewall.community.LeaderboardEntry;
-import dev.erizo.firewall.community.RankedEntry;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.EnemyKind;
 import dev.erizo.firewall.defense.UnknownEnemyTypeException;
 import dev.erizo.firewall.infrastructure.content.ContentLoadException;
 import dev.erizo.firewall.infrastructure.content.JsonContentSource;
-import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
+import dev.erizo.firewall.infrastructure.content.BundledTrainingAgents;
 import java.lang.System.Logger.Level;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,20 +56,13 @@ public final class ContentSeeder {
             MapDefinition map = content.map(mapId);
             List<WaveDefinition> levelWaves = content.loadWaves(mapId);
             levelWaves.forEach(ContentSeeder::requireKnownEnemies);
-            return Optional.of(new SeedLevel(map, levelWaves, trainingAgentsOf(mapId)));
+            return Optional.of(new SeedLevel(map, levelWaves, new BundledTrainingAgents(root).findByMap(mapId)));
         } catch (ContentLoadException | UnknownEnemyTypeException | IllegalArgumentException refused) {
             LOG.log(Level.WARNING, "Level {0} was not seeded: {1}", mapId, refused.getMessage());
             return Optional.empty();
         }
     }
 
-    private List<LeaderboardEntry> trainingAgentsOf(String mapId) {
-        TrainingAgentLeaderboardSource source = new TrainingAgentLeaderboardSource(root, mapId);
-        if (!source.hasSeedFile()) {
-            return List.of();
-        }
-        return source.weekly().ranked().stream().map(RankedEntry::entry).toList();
-    }
 
     private static void requireKnownEnemies(WaveDefinition wave) {
         wave.groups().forEach(group -> EnemyKind.fromContentId(group.enemyType()));

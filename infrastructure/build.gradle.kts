@@ -11,5 +11,6 @@ dependencies {
     testImplementation(platform(libs.spring.boot.dependencies))
     testImplementation(libs.spring.boot.starter.data.jpa)
     testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.okhttp.mockwebserver)
     testRuntimeOnly(libs.h2)
 }

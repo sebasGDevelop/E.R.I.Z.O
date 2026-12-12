@@ -4,6 +4,7 @@ import dev.erizo.firewall.application.AdvanceTickUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
 import dev.erizo.firewall.client.hud.CallOffer;
 import dev.erizo.firewall.client.render.FixedStepLoop;
+import dev.erizo.firewall.community.RecordedCommand;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.CallWaveCommand;
 import dev.erizo.firewall.defense.ChangeTargetCommand;
@@ -23,6 +24,7 @@ import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
 import dev.erizo.firewall.defense.UpgradeTowerCommand;
 import dev.erizo.firewall.shared.GridPosition;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +39,7 @@ public final class DefensePresenter {
     private final MatchTicker ticker;
     private final MapLayout map;
     private final CommandLog commandLog = new CommandLog();
+    private final List<RecordedCommand> recorded = new ArrayList<>();
     private final AdvanceTickUseCase advanceTick;
     private final List<WaveDefinition> waves;
     private final FixedStepLoop loop = new FixedStepLoop();
@@ -68,7 +71,8 @@ public final class DefensePresenter {
 
     /** Places a tower if allowed, returning whether the command was recorded. */
     public boolean placeTower(TowerKind kind, GridPosition tile) {
-        return recordIf(canPlace(kind, tile), new PlaceTowerCommand(ticker.tick(), kind, tile));
+        return recordIf(canPlace(kind, tile), new PlaceTowerCommand(ticker.tick(), kind, tile),
+                RecordedCommand.placeTower(ticker.tick(), kind, tile));
     }
 
     private boolean canUpgrade(GridPosition tile, UpgradeKind upgrade) {
@@ -77,12 +81,14 @@ public final class DefensePresenter {
 
     /** Upgrades the tower on the tile if allowed, returning whether the command was recorded. */
     public boolean upgrade(GridPosition tile, UpgradeKind upgrade) {
-        return recordIf(canUpgrade(tile, upgrade), new UpgradeTowerCommand(ticker.tick(), tile, upgrade));
+        return recordIf(canUpgrade(tile, upgrade), new UpgradeTowerCommand(ticker.tick(), tile, upgrade),
+                RecordedCommand.upgradeTower(ticker.tick(), tile, upgrade));
     }
 
     /** Sells the tower on the tile if there is one, returning whether the command was recorded. */
     public boolean sell(GridPosition tile) {
-        boolean recorded = recordIf(hasTowerAt(tile), new SellTowerCommand(ticker.tick(), tile));
+        boolean recorded = recordIf(hasTowerAt(tile), new SellTowerCommand(ticker.tick(), tile),
+                RecordedCommand.sellTower(ticker.tick(), tile));
         if (recorded) {
             strategies.remove(tile);
         }
@@ -92,7 +98,8 @@ public final class DefensePresenter {
     /** Switches the tower on the tile to the next targeting strategy, returning whether it was recorded. */
     public boolean cycleStrategy(GridPosition tile) {
         TargetStrategyKind next = nextStrategy(strategyAt(tile));
-        boolean recorded = recordIf(hasTowerAt(tile), new ChangeTargetCommand(ticker.tick(), tile, next));
+        boolean recorded = recordIf(hasTowerAt(tile), new ChangeTargetCommand(ticker.tick(), tile, next),
+                RecordedCommand.changeTarget(ticker.tick(), tile, next));
         if (recorded) {
             strategies.put(tile, next);
         }
@@ -107,7 +114,7 @@ public final class DefensePresenter {
     /** Calls the next wave early if the match allows it now, returning whether the command was recorded. */
     public boolean callWave() {
         boolean allowed = !hasCommandThisTick() && ticker.match().canCallWave(ticker.tick());
-        return recordIf(allowed, new CallWaveCommand(ticker.tick()));
+        return recordIf(allowed, new CallWaveCommand(ticker.tick()), RecordedCommand.callWave(ticker.tick()));
     }
 
     /** The call offer to show now: the wave a call would start and the bonus it would pay, when one can be called. */
@@ -143,6 +150,11 @@ public final class DefensePresenter {
 
     public MatchResult result() {
         return ticker.result();
+    }
+
+    /** The commands the player issued so far, in the form a submitted match carries them. */
+    public List<RecordedCommand> recordedCommands() {
+        return List.copyOf(recorded);
     }
 
     public DefenseMatch match() {
@@ -182,9 +194,10 @@ public final class DefensePresenter {
         tracks.capture(ticker.match().activeEnemies());
     }
 
-    private boolean recordIf(boolean allowed, MatchCommand command) {
+    private boolean recordIf(boolean allowed, MatchCommand command, RecordedCommand submitted) {
         if (allowed) {
             commandLog.record(command);
+            recorded.add(submitted);
         }
         return allowed;
     }

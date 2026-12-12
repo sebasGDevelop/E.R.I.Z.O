@@ -3,6 +3,7 @@ package dev.erizo.firewall.client.defense;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.erizo.firewall.application.StartMatchUseCase;
+import dev.erizo.firewall.community.RecordedCommand;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.content.WaveGroupDefinition;
 import dev.erizo.firewall.defense.DomainEventPublisher;
@@ -69,6 +70,26 @@ class DefensePresenterTest {
         assertThat(presenter.match().towerAt(BUILD_TILE)).isPresent();
     }
 
+    @Test
+    void recordedCommands_holdEveryAcceptedCommandForSubmission() {
+        DefensePresenter presenter = withSpikeWall(presenter());
+        presenter.cycleStrategy(BUILD_TILE);
+        presenter.update(ONE_TICK);
+        presenter.sell(BUILD_TILE);
+
+        assertThat(presenter.recordedCommands()).containsExactly(
+                RecordedCommand.placeTower(0, TowerKind.SPIKE_WALL, BUILD_TILE),
+                RecordedCommand.changeTarget(1, BUILD_TILE, TargetStrategyKind.STRONGEST),
+                RecordedCommand.sellTower(2, BUILD_TILE));
+    }
+
+    @Test
+    void recordedCommands_leaveOutRefusedCommands() {
+        DefensePresenter presenter = presenter();
+        presenter.placeTower(TowerKind.SPIKE_WALL, PATH_TILE);
+
+        assertThat(presenter.recordedCommands()).isEmpty();
+    }
     @Test
     void placeTower_onAPathTile_isRefused() {
         assertThat(presenter().placeTower(TowerKind.SPIKE_WALL, PATH_TILE)).isFalse();

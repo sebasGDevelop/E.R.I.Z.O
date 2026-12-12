@@ -6,7 +6,6 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.files.FileHandle;
 import dev.erizo.firewall.application.ListLevelsUseCase;
 import dev.erizo.firewall.application.StartMatchUseCase;
-import dev.erizo.firewall.application.WeeklyLeaderboardUseCase;
 import dev.erizo.firewall.client.assets.AssetManifest;
 import dev.erizo.firewall.client.assets.AssetManifestLoader;
 import dev.erizo.firewall.client.assets.GltfAssetCatalog;
@@ -21,31 +20,31 @@ import dev.erizo.firewall.client.screen.MapSelectScreen;
 import dev.erizo.firewall.client.screen.ScreenFlow;
 import dev.erizo.firewall.client.screen.ScreenId;
 import dev.erizo.firewall.client.screen.UiStyles;
-import dev.erizo.firewall.community.LeaderboardEntry;
 import dev.erizo.firewall.content.MapDefinition;
 import dev.erizo.firewall.content.WaveDefinition;
 import dev.erizo.firewall.defense.MatchResult;
-import dev.erizo.firewall.infrastructure.content.JsonContentSource;
-import dev.erizo.firewall.infrastructure.content.TrainingAgentLeaderboardSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.time.Clock;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 /** Wires the game together and moves between its screens. */
 public final class HedgehogFirewallGame extends Game {
 
-    private static final String PLAYER_NAME = "You";
     private static final String MANIFEST = "manifest.json";
 
     private final Map<ScreenId, Supplier<Screen>> screens = new EnumMap<>(ScreenId.class);
     private GltfAssetCatalog catalog;
     private UiStyles styles;
     private ScreenFlow flow;
+    private CommunityWiring community;
+    private DefensePresenter livePresenter;
     private MatchResult lastResult;
     private MapDefinition chosenMap;
     private List<WaveDefinition> chosenWaves;
@@ -56,7 +55,8 @@ public final class HedgehogFirewallGame extends Game {
                 new MissingAssetLog(message -> Gdx.app.log("assets", message)));
         styles = new UiStyles(catalog);
         flow = new ScreenFlow(id -> Gdx.app.postRunnable(() -> switchTo(id)));
-        registerScreens(flow, new JsonContentSource());
+        community = new CommunityWiring(ApiSettings.fromSystem(), Clock.systemUTC());
+        registerScreens(flow);
         switchTo(ScreenId.HEADQUARTERS);
     }
 
@@ -67,39 +67,38 @@ public final class HedgehogFirewallGame extends Game {
         catalog.dispose();
     }
 
-    private void registerScreens(ScreenFlow flow, JsonContentSource content) {
-        ListLevelsUseCase levels = new ListLevelsUseCase(content, content);
+    private void registerScreens(ScreenFlow flow) {
+        ListLevelsUseCase levels = new ListLevelsUseCase(community.maps(), community.waves());
         screens.put(ScreenId.HEADQUARTERS, () -> new HeadquartersScreen(styles, flow));
         screens.put(ScreenId.MAP_SELECT,
-                () -> new MapSelectScreen(styles, flow, catalog, levels.list(), id -> choose(content, id)));
+                () -> new MapSelectScreen(styles, flow, catalog, levels.list(), this::choose));
         screens.put(ScreenId.DEFENSE, () -> defenseScreen(flow));
         screens.put(ScreenId.AGENT_REPORT, () -> new AgentReportScreen(styles, flow, lastResult, chosenWaves.size()));
         screens.put(ScreenId.LEADERBOARD, this::leaderboardScreen);
     }
 
     private Screen leaderboardScreen() {
-        WeeklyLeaderboardUseCase leaderboard =
-                new WeeklyLeaderboardUseCase(new TrainingAgentLeaderboardSource(chosenMap.id()));
-        return new LeaderboardScreen(styles, flow, chosenMap.name(), leaderboard.show(
-                Optional.ofNullable(lastResult).map(this::playerEntry)));
+        return new LeaderboardScreen(styles, flow, chosenMap.name(),
+                community.leaderboard().weekly(chosenMap.id(), community.agentId()));
     }
 
-    private LeaderboardEntry playerEntry(MatchResult result) {
-        return LeaderboardEntry.player(PLAYER_NAME, null, chosenMap.id(),
-                result.wavesCleared(), result.nodeIntegrity(), result.score());
+    private void choose(String mapId) {
+        chosenMap = community.maps().map(mapId);
+        chosenWaves = community.waves().loadWaves(mapId);
     }
 
-    private void choose(JsonContentSource content, String mapId) {
-        chosenMap = content.map(mapId);
-        chosenWaves = content.loadWaves(mapId);
+    private void finish(DefensePresenter presenter, MatchResult result) {
+        lastResult = result;
+        community.recordMatch().record(community.agentId(), chosenMap.id(), result, presenter.recordedCommands(),
+                UUID.randomUUID().toString());
     }
 
     private Screen defenseScreen(ScreenFlow flow) {
         StartMatchUseCase startMatch = new StartMatchUseCase(chosenMap, chosenWaves);
         return new DefenseScreen(startMatch.layout(), catalog, styles,
-                events -> new DefensePresenter(startMatch, startMatch.path(), chosenWaves, events),
+                events -> livePresenter = new DefensePresenter(startMatch, startMatch.path(), chosenWaves, events),
                 result -> {
-                    lastResult = result;
+                    finish(livePresenter, result);
                     flow.advance();
                 });
     }
