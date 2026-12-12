@@ -1,0 +1,1569 @@
+{
+  "info": {
+    "name": "Tubérculos vs Plagas API",
+    "description": "Tests every operation of the Tubérculos vs Plagas content and community API.\n\nHedgehog agents of the E.R.I.Z.O. agency plant tubers fitted with gadgets on the build spots of each level\nto protect the Central Node from friendly bugs that are disinfected and sent off. This collection registers\nan agent, reads the levels, waves and tubers, submits a standard match and the daily challenge, ranks the\nboards and reads the achievements, checking every status and Problem Details answer of the contract.\n\nRun the folders in order against a running API: `baseUrl` defaults to http://localhost:8080/api/v1.\nThe contract is api/src/main/resources/openapi.yaml.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Content",
+      "description": "The levels with their tiles and build spots, their waves and the tubers that can be planted.",
+      "item": [
+        {
+          "name": "List the levels",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "",
+                  "pm.test(\"is a page with totalElements\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"content\", \"page\", \"size\", \"totalElements\", \"totalPages\");",
+                  "});",
+                  "pm.test(\"lists the three levels easiest first\", function () {",
+                  "    const ids = pm.response.json().content.map(function (level) { return level.id; });",
+                  "    pm.expect(ids).to.eql([\"treehouse-grove\", \"root-cellar\", \"canopy-uplink\"]);",
+                  "});",
+                  "pm.test(\"gives each level a difficulty and eight waves\", function () {",
+                  "    pm.response.json().content.forEach(function (level) {",
+                  "        pm.expect([\"easy\", \"medium\", \"hard\"]).to.include(level.difficulty);",
+                  "        pm.expect(level.waves).to.eql(8);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List the levels one per page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with the second level only\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.content.length).to.eql(1);",
+                  "    pm.expect(body.content[0].id).to.eql(\"root-cellar\");",
+                  "    pm.expect(body.totalElements).to.eql(3);",
+                  "    pm.expect(body.totalPages).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps?page=1&size=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject a page that is too large",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps?size=500",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "500"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Read a level",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"has 8 rows of 12 tiles with build spots, one spawn and the Central Node\", function () {",
+                  "    const level = pm.response.json();",
+                  "    pm.expect(level.rows.length).to.eql(8);",
+                  "    level.rows.forEach(function (row) { pm.expect(row).to.match(/^[.B#SN]{12}$/); });",
+                  "    const tiles = level.rows.join(\"\");",
+                  "    pm.expect(tiles).to.include(\"B\");",
+                  "    pm.expect(tiles.split(\"S\").length - 1).to.eql(1);",
+                  "    pm.expect(tiles.split(\"N\").length - 1).to.eql(1);",
+                  "});",
+                  "pm.test(\"starts with 100 bits\", function () { pm.expect(pm.response.json().startingBits).to.eql(100); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps/treehouse-grove",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps",
+                "treehouse-grove"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject an unknown level",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/not-found\");",
+                  "    pm.expect(problem.status).to.eql(404);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps/sunflower-field",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps",
+                "sunflower-field"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List the waves of a level",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "",
+                  "pm.test(\"is a page with totalElements\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"content\", \"page\", \"size\", \"totalElements\", \"totalPages\");",
+                  "});",
+                  "pm.test(\"lists eight waves in order, each with bug groups\", function () {",
+                  "    const waves = pm.response.json().content;",
+                  "    pm.expect(waves.map(function (wave) { return wave.number; })).to.eql([1, 2, 3, 4, 5, 6, 7, 8]);",
+                  "    waves.forEach(function (wave) {",
+                  "        pm.expect(wave.groups.length).to.be.above(0);",
+                  "        wave.groups.forEach(function (group) {",
+                  "            pm.expect([\"wormy\", \"trojy\", \"phisher\", \"buzz_cloud\"]).to.include(group.enemyType);",
+                  "        });",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maps/treehouse-grove/waves",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "maps",
+                "treehouse-grove",
+                "waves"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List the tubers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "",
+                  "pm.test(\"is a page with totalElements\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"content\", \"page\", \"size\", \"totalElements\", \"totalPages\");",
+                  "});",
+                  "pm.test(\"lists the four tubers with their costs\", function () {",
+                  "    const costs = {};",
+                  "    pm.response.json().content.forEach(function (tower) { costs[tower.id] = tower.cost; });",
+                  "    pm.expect(costs).to.eql({ \"spike-wall\": 40, \"scanner-lens\": 60, \"honeypot\": 50, \"traffic-valve\": 70 });",
+                  "});",
+                  "pm.test(\"offers both upgrades\", function () {",
+                  "    const upgrades = pm.response.json().content[0].upgrades.map(function (upgrade) { return upgrade.id; });",
+                  "    pm.expect(upgrades).to.eql([\"extended-range\", \"double-shot\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/towers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "towers"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "description": "Hedgehog agents, their profile and active playtime.",
+      "item": [
+        {
+          "name": "Register an agent",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"alias\", \"Agent Yam \" + Math.floor(Math.random() * 1000000000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201 with a Location\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.headers.get(\"Location\")).to.match(/\\/api\\/v1\\/agents\\/[^/]+$/);",
+                  "});",
+                  "pm.test(\"returns the agent with its alias and group\", function () {",
+                  "    const agent = pm.response.json();",
+                  "    pm.expect(agent.alias).to.eql(pm.collectionVariables.get(\"alias\"));",
+                  "    pm.expect(agent.group).to.eql(\"potato-patch\");",
+                  "    pm.collectionVariables.set(\"agentId\", agent.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"{{alias}}\",\n  \"group\": \"potato-patch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject an alias already taken",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 409 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/alias-taken\");",
+                  "    pm.expect(problem.status).to.eql(409);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"alias\": \"{{alias}}\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject an invalid alias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"<script>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read an agent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with the agent\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"agentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject an unknown agent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/not-found\");",
+                  "    pm.expect(problem.status).to.eql(404);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/no-such-agent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "no-such-agent"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Read a new agent profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with an empty profile\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({ activeMinutes: 0, matches: 0, wins: 0, bestScore: 0, dailyStreak: 0 });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Record a heartbeat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 204 with no body\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/heartbeats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "heartbeats"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daily challenges",
+      "description": "The challenge of the day: the same level, seed and wave modifier for everyone.",
+      "item": [
+        {
+          "name": "Read today's challenge",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"today\", new Date().toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"names a level, a seed and a wave modifier\", function () {",
+                  "    const challenge = pm.response.json();",
+                  "    pm.expect(challenge.date).to.eql(pm.collectionVariables.get(\"today\"));",
+                  "    pm.expect([\"treehouse-grove\", \"root-cellar\", \"canopy-uplink\"]).to.include(challenge.mapId);",
+                  "    pm.expect(challenge.seed).to.be.a(\"number\");",
+                  "    pm.expect(challenge.modifier.scoreMultiplier).to.be.at.least(1);",
+                  "    pm.collectionVariables.set(\"dailyMapId\", challenge.mapId);",
+                  "    pm.collectionVariables.set(\"dailySeed\", String(challenge.seed));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/daily-challenges/{{today}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "daily-challenges",
+                "{{today}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Read the same challenge again",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"gives everyone the same seed\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(String(pm.response.json().seed)).to.eql(pm.collectionVariables.get(\"dailySeed\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/daily-challenges/{{today}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "daily-challenges",
+                "{{today}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject a challenge not published yet",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/not-found\");",
+                  "    pm.expect(problem.status).to.eql(404);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/daily-challenges/2999-01-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "daily-challenges",
+                "2999-01-01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject a date that is not a date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/daily-challenges/tomorrow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "daily-challenges",
+                "tomorrow"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "description": "Finished matches, stored pending validation.",
+      "item": [
+        {
+          "name": "Submit a match",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"matchKey\", \"run-\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201 with a Location\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.headers.get(\"Location\")).to.match(/\\/api\\/v1\\/matches\\/[^/]+$/);",
+                  "});",
+                  "pm.test(\"stores the match pending validation\", function () {",
+                  "    const match = pm.response.json();",
+                  "    pm.expect(match.status).to.eql(\"pending-validation\");",
+                  "    pm.expect(match.score).to.eql(5732);",
+                  "    pm.collectionVariables.set(\"matchId\", match.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{matchKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": \"{{agentId}}\",\n  \"mapId\": \"treehouse-grove\",\n  \"seed\": 0,\n  \"mode\": \"standard\",\n  \"wavesCleared\": 8,\n  \"nodeIntegrity\": 16,\n  \"clientScore\": 5732,\n  \"commands\": [\n    {\n      \"tick\": 5,\n      \"type\": \"placeTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"tower\": \"spike-wall\"\n      }\n    },\n    {\n      \"tick\": 40,\n      \"type\": \"callWave\"\n    },\n    {\n      \"tick\": 900,\n      \"type\": \"upgradeTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"upgrade\": \"extended-range\"\n      }\n    },\n    {\n      \"tick\": 1500,\n      \"type\": \"changeTarget\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"strategy\": \"strongest\"\n      }\n    },\n    {\n      \"tick\": 2100,\n      \"type\": \"sellTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit the same match again",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"returns the match already stored instead of a copy\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"matchId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{matchKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": \"{{agentId}}\",\n  \"mapId\": \"treehouse-grove\",\n  \"seed\": 0,\n  \"mode\": \"standard\",\n  \"wavesCleared\": 8,\n  \"nodeIntegrity\": 16,\n  \"clientScore\": 5732,\n  \"commands\": [\n    {\n      \"tick\": 5,\n      \"type\": \"placeTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"tower\": \"spike-wall\"\n      }\n    },\n    {\n      \"tick\": 40,\n      \"type\": \"callWave\"\n    },\n    {\n      \"tick\": 900,\n      \"type\": \"upgradeTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"upgrade\": \"extended-range\"\n      }\n    },\n    {\n      \"tick\": 1500,\n      \"type\": \"changeTarget\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0,\n        \"strategy\": \"strongest\"\n      }\n    },\n    {\n      \"tick\": 2100,\n      \"type\": \"sellTower\",\n      \"payload\": {\n        \"x\": 2,\n        \"y\": 0\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read a match",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with the match\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const match = pm.response.json();",
+                  "    pm.expect(match.id).to.eql(pm.collectionVariables.get(\"matchId\"));",
+                  "    pm.expect(match.mode).to.eql(\"standard\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matches/{{matchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches",
+                "{{matchId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit the daily challenge",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"stores a daily match\", function () { pm.expect(pm.response.json().mode).to.eql(\"daily\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": \"{{agentId}}\",\n  \"mapId\": \"{{dailyMapId}}\",\n  \"seed\": {{dailySeed}},\n  \"mode\": \"daily\",\n  \"wavesCleared\": 8,\n  \"nodeIntegrity\": 11,\n  \"clientScore\": 6400,\n  \"commands\": [\n    { \"tick\": 3, \"type\": \"callWave\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject a second daily match today",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 409 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/duplicate-daily-match\");",
+                  "    pm.expect(problem.status).to.eql(409);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": \"{{agentId}}\",\n  \"mapId\": \"{{dailyMapId}}\",\n  \"seed\": {{dailySeed}},\n  \"mode\": \"daily\",\n  \"wavesCleared\": 8,\n  \"nodeIntegrity\": 11,\n  \"clientScore\": 6400,\n  \"commands\": [\n    { \"tick\": 3, \"type\": \"callWave\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject a match without a seed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"agentId\": \"{{agentId}}\", \"mapId\": \"treehouse-grove\", \"mode\": \"standard\", \"wavesCleared\": 1, \"nodeIntegrity\": 0, \"clientScore\": 500, \"commands\": [] }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reject an unknown command",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"agentId\": \"{{agentId}}\", \"mapId\": \"treehouse-grove\", \"seed\": 0, \"mode\": \"standard\", \"wavesCleared\": 1, \"nodeIntegrity\": 0, \"clientScore\": 500, \"commands\": [ { \"tick\": 1, \"type\": \"plantCarrot\" } ] }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leaderboards",
+      "description": "Rankings of one level at a time.",
+      "item": [
+        {
+          "name": "Rank the weekly board of a level",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "",
+                  "pm.test(\"is a page with totalElements\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"content\", \"page\", \"size\", \"totalElements\", \"totalPages\");",
+                  "});",
+                  "pm.test(\"ranks one level with aliases only, training agents tagged\", function () {",
+                  "    const body = pm.response.json();",
+                  "    body.content.forEach(function (entry) {",
+                  "        pm.expect(entry.mapId).to.eql(\"treehouse-grove\");",
+                  "        pm.expect(entry).to.have.all.keys(entry.trainingAgent",
+                  "            ? [\"rank\", \"alias\", \"mapId\", \"wavesCleared\", \"nodeIntegrity\", \"score\", \"trainingAgent\"]",
+                  "            : [\"rank\", \"alias\", \"group\", \"mapId\", \"wavesCleared\", \"nodeIntegrity\", \"score\", \"trainingAgent\"]);",
+                  "    });",
+                  "    pm.expect(body.content.some(function (entry) { return entry.trainingAgent; })).to.be.true;",
+                  "});",
+                  "pm.test(\"returns the asking agent's own entry and rank\", function () {",
+                  "    const requester = pm.response.json().requester;",
+                  "    pm.expect(requester.alias).to.eql(pm.collectionVariables.get(\"alias\"));",
+                  "    pm.expect(requester.rank).to.be.at.least(1);",
+                  "    pm.expect(requester.score).to.eql(5732);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/weekly/entries?map=treehouse-grove&agent={{agentId}}&size=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leaderboards",
+                "weekly",
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "map",
+                  "value": "treehouse-grove"
+                },
+                {
+                  "key": "agent",
+                  "value": "{{agentId}}"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rank today's daily board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with the daily match and no training agents\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const entries = pm.response.json().content;",
+                  "    pm.expect(entries.some(function (entry) { return entry.alias === pm.collectionVariables.get(\"alias\"); })).to.be.true;",
+                  "    pm.expect(entries.some(function (entry) { return entry.trainingAgent; })).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/daily/entries?map={{dailyMapId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leaderboards",
+                "daily",
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "map",
+                  "value": "{{dailyMapId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rank a group on the all-time board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200 with that group only\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const entries = pm.response.json().content;",
+                  "    pm.expect(entries.length).to.be.above(0);",
+                  "    entries.forEach(function (entry) { pm.expect(entry.group).to.eql(\"potato-patch\"); });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/all-time/entries?map=treehouse-grove&group=potato-patch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leaderboards",
+                "all-time",
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "map",
+                  "value": "treehouse-grove"
+                },
+                {
+                  "key": "group",
+                  "value": "potato-patch"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject a board without a level",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/weekly/entries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leaderboards",
+                "weekly",
+                "entries"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject an unknown board",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 400 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/invalid-request\");",
+                  "    pm.expect(problem.status).to.eql(400);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/monthly/entries?map=treehouse-grove",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leaderboards",
+                "monthly",
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "map",
+                  "value": "treehouse-grove"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Achievements",
+      "description": "Achievements an agent can unlock.",
+      "item": [
+        {
+          "name": "List every achievement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "",
+                  "pm.test(\"is a page with totalElements\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.include.keys(\"content\", \"page\", \"size\", \"totalElements\", \"totalPages\");",
+                  "});",
+                  "pm.test(\"gives each achievement a title and a condition\", function () {",
+                  "    pm.response.json().content.forEach(function (achievement) {",
+                  "        pm.expect(achievement).to.have.all.keys(\"id\", \"title\", \"condition\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/achievements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "achievements"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List the achievements an agent unlocked",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"includes First Sprout after the first match\", function () {",
+                  "    const ids = pm.response.json().content.map(function (unlocked) { return unlocked.achievementId; });",
+                  "    pm.expect(ids).to.include(\"first-sprout\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/achievements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "achievements"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdraw a draft",
+      "description": "Runs last: deleting the draft match removes it from the boards.",
+      "item": [
+        {
+          "name": "Delete a draft match",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 204 with no body\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matches/{{matchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches",
+                "{{matchId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject deleting it twice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/not-found\");",
+                  "    pm.expect(problem.status).to.eql(404);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matches/{{matchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matches",
+                "{{matchId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject an unknown route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 404 as Problem Details\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+                  "});",
+                  "pm.test(\"names the problem type and leaks no internals\", function () {",
+                  "    const problem = pm.response.json();",
+                  "    pm.expect(problem.type).to.eql(\"/problems/not-found\");",
+                  "    pm.expect(problem.status).to.eql(404);",
+                  "    pm.expect(problem).to.have.all.keys(\"type\", \"title\", \"status\", \"detail\", \"instance\");",
+                  "    pm.expect(pm.response.text()).to.not.match(/Exception|\\tat |java\\./);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carrots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carrots"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "alias",
+      "value": ""
+    },
+    {
+      "key": "agentId",
+      "value": ""
+    },
+    {
+      "key": "today",
+      "value": ""
+    },
+    {
+      "key": "dailyMapId",
+      "value": ""
+    },
+    {
+      "key": "dailySeed",
+      "value": "0"
+    },
+    {
+      "key": "matchKey",
+      "value": ""
+    },
+    {
+      "key": "matchId",
+      "value": ""
+    }
+  ]
+}

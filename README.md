@@ -87,6 +87,34 @@ Run the API:
 ./gradlew :api:bootRun
 ```
 
+## API
+
+The REST contract is `api/src/main/resources/openapi.yaml`. The API serves the three levels,
+their waves and the tubers, and keeps agents, matches, the daily challenge, per-level
+leaderboards and achievements. It stores data in an in-memory H2 database and reloads the
+levels and training agents from the bundled content files on every start, so a restart
+clears agents and matches. Set `DAILY_CHALLENGE_SECRET` to keep the same daily challenges
+across restarts; without it each run picks a random secret.
+
+The desktop client reads levels and waves from the API at `ERIZO_API_URL` (default
+`http://localhost:8080/api/v1`) and uses the bundled levels when the API cannot be reached.
+Set `ERIZO_AGENT_ID` to the id of a registered agent to send finished matches to the API and
+show its leaderboards; without it the game keeps matches and the leaderboard on the device.
+
+`api/postman/tuberculos-vs-plagas.postman_collection.json` tests every operation against a
+running API. Run its folders in order, in Postman or with Newman:
+
+```
+npx newman run api/postman/tuberculos-vs-plagas.postman_collection.json
+```
+
+To try the contract without the API, start a mock server from it, for example with Prism
+(it serves the contract paths without the `/api/v1` prefix):
+
+```
+npx @stoplight/prism-cli mock api/src/main/resources/openapi.yaml
+```
+
 ## License
 
 See the repository for license details.
