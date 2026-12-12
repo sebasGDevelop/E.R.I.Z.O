@@ -1,0 +1,9 @@
+package dev.erizo.firewall.infrastructure.persistence;
+
+import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+
+@SpringBootConfiguration
+@EnableAutoConfiguration
+class PersistenceTestApplication {
+}

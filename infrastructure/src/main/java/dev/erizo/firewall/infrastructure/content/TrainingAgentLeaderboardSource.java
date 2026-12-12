@@ -20,10 +20,20 @@ public final class TrainingAgentLeaderboardSource implements LeaderboardSource {
     private final String mapId;
     private final String path;
 
-    /** A leaderboard for the training agents of the given level. */
+    /** A leaderboard for the training agents of the given level in the bundled content. */
     public TrainingAgentLeaderboardSource(String mapId) {
+        this("content", mapId);
+    }
+
+    /** A leaderboard for the training agents of the given level under a content root. */
+    public TrainingAgentLeaderboardSource(String root, String mapId) {
         this.mapId = mapId;
-        this.path = "content/training-agents/" + mapId + ".json";
+        this.path = root + "/training-agents/" + mapId + ".json";
+    }
+
+    /** Whether the level has a training agent file at all. */
+    public boolean hasSeedFile() {
+        return getClass().getClassLoader().getResource(path) != null;
     }
 
     @Override

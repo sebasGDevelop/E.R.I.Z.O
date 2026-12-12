@@ -46,10 +46,14 @@ public final class JsonContentSource implements MapSource, WaveSource {
 
     @Override
     public List<MapDefinition> maps() {
+        return mapIds().stream().map(this::map).toList();
+    }
+
+    /** The ids of every map file, sorted, without reading or checking the files. */
+    public List<String> mapIds() {
         return folder.fileNames(root + "/maps").stream()
                 .filter(name -> name.endsWith(JSON))
                 .map(name -> name.substring(0, name.length() - JSON.length()))
-                .map(this::map)
                 .toList();
     }
 

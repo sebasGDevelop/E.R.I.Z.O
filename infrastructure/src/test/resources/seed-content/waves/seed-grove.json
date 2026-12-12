@@ -1,0 +1,4 @@
+[
+  { "number": 2, "groups": [ { "enemyType": "trojy", "count": 1, "intervalTicks": 0, "delayTicks": 0 } ] },
+  { "number": 1, "groups": [ { "enemyType": "wormy", "count": 3, "intervalTicks": 20, "delayTicks": 0 } ] }
+]

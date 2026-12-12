@@ -6,8 +6,11 @@ plugins {
 dependencies {
     implementation(project(":application"))
     implementation(project(":domain"))
+    implementation(project(":infrastructure"))
     implementation(platform(libs.spring.boot.dependencies))
     implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.starter.data.jpa)
+    runtimeOnly(libs.h2)
     testImplementation(platform(libs.spring.boot.dependencies))
     testImplementation(libs.spring.boot.starter.test)
     testImplementation(testFixtures(project(":application")))

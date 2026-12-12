@@ -3,6 +3,14 @@ spring:
     name: tuberculos-vs-plagas-api
   jackson:
     default-property-inclusion: non_null
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:tuberculos;DB_CLOSE_DELAY=-1}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DATABASE_SCHEMA_MODE:create-drop}
 
 server:
   error:
@@ -10,5 +18,7 @@ server:
     include-exception: false
 
 erizo:
+  content:
+    root: content
   daily-challenge:
     secret: ${DAILY_CHALLENGE_SECRET:}

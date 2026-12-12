@@ -1,0 +1,20 @@
+{
+  "id": "seed-grove",
+  "name": "Seed Grove",
+  "difficulty": "easy",
+  "startingBits": 110,
+  "theme": "grove",
+  "rows": [
+    "############",
+    "S..........N",
+    "BBBBBBBBBBBB",
+    "############",
+    "############",
+    "############",
+    "############",
+    "############"
+  ],
+  "props": [
+    { "model": "prop.fern", "x": 0, "y": 0, "quarterTurns": 1 }
+  ]
+}
