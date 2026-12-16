@@ -10,4 +10,5 @@ dependencies {
     implementation(libs.spring.boot.starter.web)
     testImplementation(platform(libs.spring.boot.dependencies))
     testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.okhttp.tls)
 }

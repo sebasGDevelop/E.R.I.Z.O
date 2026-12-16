@@ -3,7 +3,8 @@
 $ErrorActionPreference = 'Stop'
 
 $certs = Join-Path $PSScriptRoot '..\certs'
-$required = @('API_KEYSTORE_PASSWORD', 'ERIZO_TRUSTSTORE_PASSWORD')
+$required = @('API_KEYSTORE_PASSWORD', 'VALIDATOR_KEYSTORE_PASSWORD', 'VALIDATOR_CLIENT_KEYSTORE_PASSWORD',
+    'ERIZO_TRUSTSTORE_PASSWORD')
 
 foreach ($tool in @('mkcert', 'keytool')) {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
@@ -36,6 +37,8 @@ function New-Keystore([string] $file, [string] $passwordVariable, [string[]] $mk
 if ($LASTEXITCODE -ne 0) { throw 'mkcert could not install its local CA' }
 
 New-Keystore 'api-server.p12' 'API_KEYSTORE_PASSWORD' @('localhost', '127.0.0.1', '::1')
+New-Keystore 'validator-server.p12' 'VALIDATOR_KEYSTORE_PASSWORD' @('localhost', '127.0.0.1', '::1')
+New-Keystore 'api-client.p12' 'VALIDATOR_CLIENT_KEYSTORE_PASSWORD' @('-client', 'tuberculos-vs-plagas-api')
 
 $trustStore = Join-Path $certs 'truststore.p12'
 Remove-Item -Force -ErrorAction SilentlyContinue $trustStore

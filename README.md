@@ -89,24 +89,44 @@ Run the API:
 
 ## Development certificates
 
-The API serves only HTTPS. Create the local certificates once with
+The API serves only HTTPS, and the match validator accepts only callers that present the API's
+client certificate (mutual TLS). Create the local certificates once with
 [mkcert](https://github.com/FiloSottile/mkcert) and the JDK's `keytool` (PowerShell 7 runs the
 script on Windows, macOS and Linux). Choose the store passwords yourself and keep them in
 environment variables or in a `.env` file; `certs/`, `.env` and every keystore are ignored by git.
 
 ```
 $env:API_KEYSTORE_PASSWORD = '<choose one>'
+$env:VALIDATOR_KEYSTORE_PASSWORD = '<choose one>'
+$env:VALIDATOR_CLIENT_KEYSTORE_PASSWORD = '<choose one>'
 $env:ERIZO_TRUSTSTORE_PASSWORD = '<choose one>'
 pwsh scripts/dev-certificates.ps1
 ```
 
-Point the API at its certificate before starting it. It listens on `https://localhost:8443`
-(`API_PORT` changes the port):
+Start the match validator on `https://localhost:9443` (`VALIDATOR_PORT` changes the port):
+
+```
+$env:VALIDATOR_KEYSTORE = "$PWD/certs/validator-server.p12"
+$env:ERIZO_TRUSTSTORE = "$PWD/certs/truststore.p12"
+./gradlew :match-validator:bootRun
+```
+
+Then start the API with its server certificate and the client certificate it shows the
+validator. It listens on `https://localhost:8443` (`API_PORT` changes the port) and finds the
+validator at `VALIDATOR_URL` (default `https://localhost:9443`):
 
 ```
 $env:API_KEYSTORE = "$PWD/certs/api-server.p12"
+$env:VALIDATOR_CLIENT_KEYSTORE = "$PWD/certs/api-client.p12"
+$env:ERIZO_TRUSTSTORE = "$PWD/certs/truststore.p12"
 ./gradlew :api:bootRun
 ```
+
+Every submitted match is replayed by the validator on the level's own tiles, build spots and
+waves. A match whose replay reaches the claimed score is `validated`; a different score or an
+illegal command (a tuber off a build spot, a wave called too early) is rejected with 422. While
+the validator cannot be reached, or when the API has no client certificate, matches stay
+`pending-validation`.
 
 ## API
 

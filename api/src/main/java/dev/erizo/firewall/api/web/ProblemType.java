@@ -14,6 +14,7 @@ public enum ProblemType {
     ALIAS_TAKEN("alias-taken", "Alias taken", HttpStatus.CONFLICT),
     DUPLICATE_DAILY_MATCH("duplicate-daily-match", "Daily match already submitted", HttpStatus.CONFLICT),
     MATCH_NOT_DRAFT("match-not-draft", "Match is not a draft", HttpStatus.CONFLICT),
+    MATCH_REJECTED("match-rejected", "Match rejected", HttpStatus.UNPROCESSABLE_ENTITY),
     INTERNAL_ERROR("internal-error", "Internal error", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private static final String BASE = "/problems/";

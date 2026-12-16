@@ -5,6 +5,7 @@ import dev.erizo.firewall.community.AliasTakenException;
 import dev.erizo.firewall.community.DailyChallengeNotPublishedException;
 import dev.erizo.firewall.community.DuplicateDailyMatchException;
 import dev.erizo.firewall.community.MatchNotDraftException;
+import dev.erizo.firewall.community.MatchRejectedException;
 import dev.erizo.firewall.community.UnknownAgentException;
 import dev.erizo.firewall.community.UnknownMatchException;
 import dev.erizo.firewall.content.UnknownMapException;
@@ -73,6 +74,12 @@ public class ProblemDetailsHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(MatchNotDraftException.class)
     public ResponseEntity<ProblemDetail> notDraft(MatchNotDraftException notDraft, HttpServletRequest request) {
         return respond(ProblemType.MATCH_NOT_DRAFT, notDraft.getMessage(), request);
+    }
+
+    /** A match whose replay did not reach its score or that holds an illegal command. */
+    @ExceptionHandler(MatchRejectedException.class)
+    public ResponseEntity<ProblemDetail> rejected(MatchRejectedException rejected, HttpServletRequest request) {
+        return respond(ProblemType.MATCH_REJECTED, rejected.getMessage(), request);
     }
 
     /** Anything unexpected: logged on the server, reported without details. */

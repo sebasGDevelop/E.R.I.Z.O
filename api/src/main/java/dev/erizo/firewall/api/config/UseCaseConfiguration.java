@@ -10,6 +10,7 @@ import dev.erizo.firewall.application.GetMatchUseCase;
 import dev.erizo.firewall.application.GetProfileUseCase;
 import dev.erizo.firewall.application.IdGenerator;
 import dev.erizo.firewall.application.MatchRecordRepository;
+import dev.erizo.firewall.application.MatchValidator;
 import dev.erizo.firewall.application.PlaytimeRepository;
 import dev.erizo.firewall.application.RecordHeartbeatUseCase;
 import dev.erizo.firewall.application.RegisterAgentUseCase;
@@ -62,8 +63,9 @@ public class UseCaseConfiguration {
     @Bean
     SubmitMatchUseCase submitMatch(MatchRecordRepository matches, GetProfileUseCase profiles, MapSource maps,
             WaveSource waves, GetDailyChallengeUseCase dailyChallenges, AchievementsUseCase achievements,
-            IdGenerator ids, Clock clock) {
-        return new SubmitMatchUseCase(matches, profiles, maps, waves, dailyChallenges, achievements, ids, clock);
+            MatchValidator validator, IdGenerator ids, Clock clock) {
+        return new SubmitMatchUseCase(matches, profiles, maps, waves, dailyChallenges, achievements, validator, ids,
+                clock);
     }
 
     @Bean

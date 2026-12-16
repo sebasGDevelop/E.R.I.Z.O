@@ -30,3 +30,9 @@ erizo:
     secret: ${DAILY_CHALLENGE_SECRET:}
   jwt:
     secret: ${JWT_SECRET:}
+  validator:
+    url: ${VALIDATOR_URL:https://localhost:9443}
+    key-store: ${VALIDATOR_CLIENT_KEYSTORE:}
+    key-store-password: ${VALIDATOR_CLIENT_KEYSTORE_PASSWORD:}
+    trust-store: ${ERIZO_TRUSTSTORE:}
+    trust-store-password: ${ERIZO_TRUSTSTORE_PASSWORD:}

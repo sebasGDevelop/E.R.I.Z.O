@@ -380,7 +380,10 @@ paths:
         - bearerAuth: []
       summary: Submit a finished match
       description: |
-        Stores a finished match with its seed and command list as `pending-validation`. A daily
+        Replays the match on the match validator before storing it: `validated` when the replay reaches
+        the claimed score, rejected with 422 when it does not or a command is illegal (a tower off a build
+        spot, a wave called when the rules do not allow it), and `pending-validation` while the validator
+        cannot be reached. A daily
         match must use the level and seed of today's challenge, and an agent submits at most one
         daily match per day. Retrying with the same `Idempotency-Key` returns the match already
         stored instead of a second copy.
@@ -430,7 +433,7 @@ paths:
                     strategy: strongest
       responses:
         '201':
-          description: The match was stored and waits for validation.
+          description: The match was stored, validated or still pending validation.
           headers:
             Location:
               $ref: '#/components/headers/Location'
@@ -448,6 +451,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/DuplicateDailyMatch'
+        '422':
+          $ref: '#/components/responses/MatchRejected'
   /matches/{matchId}:
     get:
       tags: [matches]
@@ -733,6 +738,18 @@ components:
             status: 409
             detail: Only a match pending validation can be deleted
             instance: /api/v1/matches/9c1d2e3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f
+    MatchRejected:
+      description: The replay did not reach the claimed score, or a command breaks the rules of the level.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/match-rejected
+            title: Match rejected
+            status: 422
+            detail: The replay scored 5100, not the claimed 5932
+            instance: /api/v1/matches
   schemas:
     Problem:
       type: object

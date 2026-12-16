@@ -17,6 +17,7 @@ public final class CommunityTestKit {
     public final FakePlaytimes playtimes = new FakePlaytimes();
     public final FakeUnlockedAchievements unlocked = new FakeUnlockedAchievements();
     public final FakeTrainingAgents trainingAgents = new FakeTrainingAgents();
+    public final FakeMatchValidator validator = new FakeMatchValidator();
 
     public final RegisterAgentUseCase registerAgent = new RegisterAgentUseCase(agents, ids, clock);
     public final GetProfileUseCase profiles = new GetProfileUseCase(agents, matches, playtimes, clock);
@@ -26,7 +27,7 @@ public final class CommunityTestKit {
     public final GetDailyChallengeUseCase dailyChallenges =
             new GetDailyChallengeUseCase(new DailyChallengeProvider(SECRET), content, clock);
     public final SubmitMatchUseCase submitMatch = new SubmitMatchUseCase(
-            matches, profiles, content, content, dailyChallenges, achievements, ids, clock);
+            matches, profiles, content, content, dailyChallenges, achievements, validator, ids, clock);
     public final GetMatchUseCase getMatch = new GetMatchUseCase(matches);
     public final DeleteDraftMatchUseCase deleteDraftMatch = new DeleteDraftMatchUseCase(getMatch, matches);
     public final GetLeaderboardPageUseCase leaderboards =

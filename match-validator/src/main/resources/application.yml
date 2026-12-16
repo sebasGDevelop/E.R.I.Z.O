@@ -4,6 +4,15 @@ spring:
 
 server:
   port: ${VALIDATOR_PORT:9443}
+  ssl:
+    enabled: true
+    key-store: ${VALIDATOR_KEYSTORE:}
+    key-store-password: ${VALIDATOR_KEYSTORE_PASSWORD:}
+    key-store-type: PKCS12
+    trust-store: ${ERIZO_TRUSTSTORE:}
+    trust-store-password: ${ERIZO_TRUSTSTORE_PASSWORD:}
+    trust-store-type: PKCS12
+    client-auth: need
   error:
     include-stacktrace: never
     include-exception: false

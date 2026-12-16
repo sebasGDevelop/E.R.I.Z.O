@@ -39,6 +39,12 @@ public record MatchRecord(
         commands = commands == null ? List.of() : List.copyOf(commands);
     }
 
+    /** The same match with another validation status. */
+    public MatchRecord withStatus(MatchStatus newStatus) {
+        return new MatchRecord(id, agentId, mapId, seed, mode, date, wavesCleared, nodeIntegrity, score, newStatus,
+                commands);
+    }
+
     /** Whether the Central Node still stood when the match ended, which is how a finished match is won. */
     public boolean won() {
         return nodeIntegrity > 0;
