@@ -169,6 +169,10 @@ To try the contract without the API, start a mock server from it, for example wi
 npx @stoplight/prism-cli mock api/src/main/resources/openapi.yaml
 ```
 
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
 ## License
 
 See the repository for license details.
