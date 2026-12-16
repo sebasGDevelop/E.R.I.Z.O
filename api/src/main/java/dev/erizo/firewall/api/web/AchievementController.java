@@ -1,10 +1,13 @@
 package dev.erizo.firewall.api.web;
 
+import dev.erizo.firewall.api.security.OwnershipGuard;
 import dev.erizo.firewall.api.web.dto.AchievementDto;
 import dev.erizo.firewall.api.web.dto.PageDto;
 import dev.erizo.firewall.api.web.dto.UnlockedAchievementDto;
 import dev.erizo.firewall.application.AchievementsUseCase;
 import dev.erizo.firewall.application.PageQuery;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,8 +34,9 @@ public class AchievementController {
 
     /** One page of the achievements the agent unlocked. */
     @GetMapping("/agents/{agentId}/achievements")
-    public PageDto<UnlockedAchievementDto> unlocked(@PathVariable String agentId,
+    public PageDto<UnlockedAchievementDto> unlocked(@PathVariable String agentId, @AuthenticationPrincipal Jwt token,
             @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
+        OwnershipGuard.requireOwner(token, agentId);
         return PageDto.from(achievements.unlockedBy(agentId, new PageQuery(page, size)), UnlockedAchievementDto::from);
     }
 }

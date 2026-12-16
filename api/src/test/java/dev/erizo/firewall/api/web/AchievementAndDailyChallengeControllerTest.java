@@ -77,4 +77,10 @@ class AchievementAndDailyChallengeControllerTest {
                 .andExpect(jsonPath("$.modifier.id").value("swarm-season"))
                 .andExpect(jsonPath("$.modifier.scoreMultiplier").value(1.25));
     }
+
+    @Test
+    void unlocked_ofAnotherAgent_isForbidden() throws Exception {
+        mvc.perform(get("/api/v1/agents/agent-1/achievements").with(jwt().jwt(token -> token.subject("agent-2"))))
+                .andExpect(status().isForbidden());
+    }
 }

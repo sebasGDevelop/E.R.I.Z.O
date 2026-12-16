@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import dev.erizo.firewall.api.security.OwnershipGuard;
 import dev.erizo.firewall.api.web.dto.MatchDto;
 import dev.erizo.firewall.api.web.dto.MatchSubmissionDto;
 import dev.erizo.firewall.application.DeleteDraftMatchUseCase;
@@ -9,6 +10,8 @@ import dev.erizo.firewall.community.MatchRecord;
 import java.net.URI;
 import java.util.Optional;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,7 +43,9 @@ public class MatchController {
     /** Stores a finished match and points to it. */
     @PostMapping
     public ResponseEntity<MatchDto> submit(@RequestBody MatchSubmissionDto submission,
-            @RequestHeader(name = "Idempotency-Key", required = false) String idempotencyKey) {
+            @RequestHeader(name = "Idempotency-Key", required = false) String idempotencyKey,
+            @AuthenticationPrincipal Jwt token) {
+        OwnershipGuard.requireOwner(token, submission.agentId());
         MatchRecord match = submitMatch.submit(submission.toSubmission(), keyOf(idempotencyKey));
         URI location = ServletUriComponentsBuilder.fromCurrentRequestUri()
                 .path("/{matchId}").buildAndExpand(match.id()).toUri();
@@ -49,15 +54,22 @@ public class MatchController {
 
     /** Reads a match. */
     @GetMapping("/{matchId}")
-    public MatchDto match(@PathVariable String matchId) {
-        return MatchDto.from(getMatch.find(matchId));
+    public MatchDto match(@PathVariable String matchId, @AuthenticationPrincipal Jwt token) {
+        return MatchDto.from(ownMatch(matchId, token));
     }
 
     /** Withdraws a match still pending validation. */
     @DeleteMapping("/{matchId}")
-    public ResponseEntity<Void> delete(@PathVariable String matchId) {
+    public ResponseEntity<Void> delete(@PathVariable String matchId, @AuthenticationPrincipal Jwt token) {
+        ownMatch(matchId, token);
         deleteDraftMatch.delete(matchId);
         return ResponseEntity.noContent().build();
+    }
+
+    private MatchRecord ownMatch(String matchId, Jwt token) {
+        MatchRecord match = getMatch.find(matchId);
+        OwnershipGuard.requireOwner(token, match.agentId());
+        return match;
     }
 
     private static Optional<String> keyOf(String idempotencyKey) {

@@ -3,6 +3,8 @@ package dev.erizo.firewall.api.web;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -132,5 +134,19 @@ class AgentControllerTest {
     void profile_withGarbledToken_isUnauthorized() throws Exception {
         mvc.perform(get("/api/v1/agents/agent-1/profile").header("Authorization", "Bearer not.a.token"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void profile_ofAnotherAgent_isForbiddenProblem() throws Exception {
+        mvc.perform(get("/api/v1/agents/agent-1/profile").with(jwt().jwt(token -> token.subject("agent-2"))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.type").value("/problems/forbidden"));
+    }
+
+    @Test
+    void heartbeat_forAnotherAgent_isForbiddenAndNotRecorded() throws Exception {
+        mvc.perform(post("/api/v1/agents/agent-1/heartbeats").with(jwt().jwt(token -> token.subject("agent-2"))));
+
+        verify(heartbeats, never()).record(any());
     }
 }

@@ -16,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.ServletWebRequest;
@@ -47,6 +48,12 @@ public class ProblemDetailsHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ProblemDetail> invalidCredentials(
             InvalidCredentialsException rejected, HttpServletRequest request) {
         return respond(ProblemType.UNAUTHORIZED, rejected.getMessage(), request);
+    }
+
+    /** A private resource of another agent. */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ProblemDetail> forbidden(AccessDeniedException denied, HttpServletRequest request) {
+        return respond(ProblemType.FORBIDDEN, denied.getMessage(), request);
     }
 
     /** An alias another agent already uses. */

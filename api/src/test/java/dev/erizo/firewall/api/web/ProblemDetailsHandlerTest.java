@@ -26,8 +26,14 @@ import dev.erizo.firewall.application.RegisterAgentUseCase;
 import dev.erizo.firewall.application.SubmitMatchUseCase;
 import dev.erizo.firewall.community.AliasTakenException;
 import dev.erizo.firewall.community.DuplicateDailyMatchException;
+import dev.erizo.firewall.community.MatchMode;
 import dev.erizo.firewall.community.MatchNotDraftException;
+import dev.erizo.firewall.community.MatchRecord;
+import dev.erizo.firewall.community.MatchStatus;
 import dev.erizo.firewall.community.UnknownAgentException;
+import dev.erizo.firewall.shared.Seed;
+import java.time.LocalDate;
+import java.util.List;
 import dev.erizo.firewall.content.UnknownMapException;
 import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
@@ -208,6 +214,8 @@ class ProblemDetailsHandlerTest {
 
     @Test
     void deletingAValidatedMatch_isAConflict() throws Exception {
+        given(getMatch.find("match-1")).willReturn(new MatchRecord("match-1", "agent-1", "root-cellar", new Seed(7),
+                MatchMode.STANDARD, LocalDate.parse("2026-12-09"), 8, 18, 5932, MatchStatus.VALIDATED, List.of()));
         willThrow(new MatchNotDraftException("Only a match pending validation can be deleted"))
                 .given(deleteDraftMatch).delete("match-1");
 

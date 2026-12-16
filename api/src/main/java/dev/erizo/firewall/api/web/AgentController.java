@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import dev.erizo.firewall.api.security.OwnershipGuard;
 import dev.erizo.firewall.api.security.SessionService;
 import dev.erizo.firewall.api.web.dto.AgentDto;
 import dev.erizo.firewall.api.web.dto.AgentRegistrationDto;
@@ -10,6 +11,8 @@ import dev.erizo.firewall.application.RegisterAgentUseCase;
 import dev.erizo.firewall.community.AgentProfile;
 import java.net.URI;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -55,13 +58,15 @@ public class AgentController {
 
     /** Reads an agent's profile. */
     @GetMapping("/{agentId}/profile")
-    public ProfileDto profile(@PathVariable String agentId) {
+    public ProfileDto profile(@PathVariable String agentId, @AuthenticationPrincipal Jwt token) {
+        OwnershipGuard.requireOwner(token, agentId);
         return ProfileDto.from(profiles.profile(agentId));
     }
 
     /** Records that the agent is playing. */
     @PostMapping("/{agentId}/heartbeats")
-    public ResponseEntity<Void> heartbeat(@PathVariable String agentId) {
+    public ResponseEntity<Void> heartbeat(@PathVariable String agentId, @AuthenticationPrincipal Jwt token) {
+        OwnershipGuard.requireOwner(token, agentId);
         heartbeats.record(agentId);
         return ResponseEntity.noContent().build();
     }

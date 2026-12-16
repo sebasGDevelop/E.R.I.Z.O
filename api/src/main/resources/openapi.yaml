@@ -19,7 +19,7 @@ info:
     - Enumerated values on the wire are lowercase words joined by dashes, such as `spike-wall`.
     - The API is served only over HTTPS. Private operations need a bearer access token from
       `POST /sessions`; it lasts 15 minutes and `POST /sessions/refresh` trades the refresh token
-      (valid 7 days, single use) for a new pair.
+      (valid 7 days, single use) for a new pair. A private resource of another agent answers 403.
     - Errors are Problem Details (RFC 9457) served as `application/problem+json`, with a `type`
       under `/problems/`. They never carry stack traces or class names.
 servers:
@@ -117,6 +117,8 @@ paths:
                 dailyStreak: 2
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
   /agents/{agentId}/heartbeats:
@@ -137,6 +139,8 @@ paths:
           description: The heartbeat was recorded.
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
   /agents/{agentId}/achievements:
@@ -161,6 +165,8 @@ paths:
           $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
   /sessions:
@@ -436,6 +442,8 @@ paths:
           $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -458,6 +466,8 @@ paths:
                 $ref: '#/components/schemas/Match'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
     delete:
@@ -474,6 +484,8 @@ paths:
           description: The draft match was deleted.
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -672,6 +684,18 @@ components:
             title: Unauthorized
             status: 401
             detail: A valid access token is required
+            instance: /api/v1/agents/3f2b6c1e-8a4d-4a63-9b7e-2d1c0f5e9a10/profile
+    Forbidden:
+      description: The resource belongs to another agent.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/forbidden
+            title: Forbidden
+            status: 403
+            detail: This resource belongs to another agent
             instance: /api/v1/agents/3f2b6c1e-8a4d-4a63-9b7e-2d1c0f5e9a10/profile
     AliasTaken:
       description: Another agent already uses the alias.

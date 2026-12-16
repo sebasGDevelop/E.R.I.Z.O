@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -40,6 +41,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 @WebMvcTest(MatchController.class)
 @Import({SecurityConfig.class, JwtConfiguration.class})
@@ -59,6 +61,8 @@ class MatchControllerTest {
     private static final MatchRecord STORED = new MatchRecord("match-1", "agent-1", "treehouse-grove", new Seed(42),
             MatchMode.STANDARD, LocalDate.parse("2026-12-09"), 8, 18, 5932, MatchStatus.PENDING_VALIDATION, List.of());
 
+    private static final RequestPostProcessor AGENT_1 = jwt().jwt(token -> token.subject("agent-1"));
+
     @Autowired
     private MockMvc mvc;
 
@@ -74,7 +78,7 @@ class MatchControllerTest {
     private ResultActions submit(String idempotencyKey) throws Exception {
         given(submitMatch.submit(any(), any())).willReturn(STORED);
         var request = post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(SUBMISSION)
-                .with(jwt().jwt(token -> token.subject("agent-1")));
+                .with(AGENT_1);
         return mvc.perform(idempotencyKey == null ? request : request.header("Idempotency-Key", idempotencyKey));
     }
 
@@ -123,7 +127,7 @@ class MatchControllerTest {
     void match_returnsTheMatch() throws Exception {
         given(getMatch.find("match-1")).willReturn(STORED);
 
-        mvc.perform(get("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1"))))
+        mvc.perform(get("/api/v1/matches/match-1").with(AGENT_1))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mode").value("standard"))
                 .andExpect(jsonPath("$.date").value("2026-12-09"));
@@ -131,13 +135,42 @@ class MatchControllerTest {
 
     @Test
     void delete_returnsNoContent() throws Exception {
-        mvc.perform(delete("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1")))).andExpect(status().isNoContent());
+        given(getMatch.find("match-1")).willReturn(STORED);
+
+        mvc.perform(delete("/api/v1/matches/match-1").with(AGENT_1)).andExpect(status().isNoContent());
     }
 
     @Test
     void delete_withdrawsTheDraft() throws Exception {
-        mvc.perform(delete("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1"))));
+        given(getMatch.find("match-1")).willReturn(STORED);
+
+        mvc.perform(delete("/api/v1/matches/match-1").with(AGENT_1));
 
         verify(deleteDraftMatch).delete("match-1");
+    }
+
+    @Test
+    void match_ofAnotherAgent_isForbidden() throws Exception {
+        given(getMatch.find("match-1")).willReturn(STORED);
+
+        mvc.perform(get("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-2"))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.type").value("/problems/forbidden"));
+    }
+
+    @Test
+    void delete_ofAnotherAgent_isForbiddenAndKeepsTheMatch() throws Exception {
+        given(getMatch.find("match-1")).willReturn(STORED);
+
+        mvc.perform(delete("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-2"))));
+
+        verify(deleteDraftMatch, never()).delete(any());
+    }
+
+    @Test
+    void submit_forAnotherAgent_isForbidden() throws Exception {
+        mvc.perform(post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(SUBMISSION)
+                        .with(jwt().jwt(token -> token.subject("agent-2"))))
+                .andExpect(status().isForbidden());
     }
 }

@@ -9,6 +9,7 @@ import org.springframework.http.ProblemDetail;
 public enum ProblemType {
     INVALID_REQUEST("invalid-request", "Invalid request", HttpStatus.BAD_REQUEST),
     UNAUTHORIZED("unauthorized", "Unauthorized", HttpStatus.UNAUTHORIZED),
+    FORBIDDEN("forbidden", "Forbidden", HttpStatus.FORBIDDEN),
     NOT_FOUND("not-found", "Not found", HttpStatus.NOT_FOUND),
     ALIAS_TAKEN("alias-taken", "Alias taken", HttpStatus.CONFLICT),
     DUPLICATE_DAILY_MATCH("duplicate-daily-match", "Daily match already submitted", HttpStatus.CONFLICT),
