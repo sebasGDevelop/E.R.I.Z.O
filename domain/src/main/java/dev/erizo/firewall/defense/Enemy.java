@@ -70,6 +70,11 @@ public final class Enemy {
         }
     }
 
+    /** Marks a disguised enemy as spotted so it turns targetable from the next tick on. */
+    public void spot() {
+        state = state.spotted();
+    }
+
     /** Slows the enemy for a number of ticks unless it has left play. */
     public void slow(double multiplier, int ticks) {
         if (!state.isDisinfected()) {

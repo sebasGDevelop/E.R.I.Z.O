@@ -17,4 +17,9 @@ public interface EnemyState {
 
     /** The state after one tick elapses, which may be this same state. */
     EnemyState afterTick();
+
+    /** The state once a scanner has spotted the enemy; only a disguise reacts to it. */
+    default EnemyState spotted() {
+        return this;
+    }
 }
