@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: tuberculos-vs-plagas-match-validator
+
+server:
+  port: ${VALIDATOR_PORT:9443}
+  error:
+    include-stacktrace: never
+    include-exception: false

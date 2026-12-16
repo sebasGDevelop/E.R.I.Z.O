@@ -3,10 +3,16 @@ package dev.erizo.firewall.community;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import dev.erizo.firewall.defense.CallWaveCommand;
+import dev.erizo.firewall.defense.ChangeTargetCommand;
+import dev.erizo.firewall.defense.PlaceTowerCommand;
+import dev.erizo.firewall.defense.SellTowerCommand;
 import dev.erizo.firewall.defense.TargetStrategyKind;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
+import dev.erizo.firewall.defense.UpgradeTowerCommand;
 import dev.erizo.firewall.shared.GridPosition;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class RecordedCommandTest {
@@ -69,5 +75,21 @@ class RecordedCommandTest {
     void changeTarget_keepsTheStrategy() {
         assertThat(RecordedCommand.changeTarget(3, SPOT, TargetStrategyKind.STRONGEST).strategy())
                 .isEqualTo(TargetStrategyKind.STRONGEST);
+    }
+
+    @Test
+    void toMatchCommand_eachType_replaysAsTheMatchingDomainCommand() {
+        assertThat(List.of(
+                RecordedCommand.placeTower(5, TowerKind.SPIKE_WALL, SPOT).toMatchCommand(),
+                RecordedCommand.upgradeTower(6, SPOT, UpgradeKind.DOUBLE_SHOT).toMatchCommand(),
+                RecordedCommand.changeTarget(7, SPOT, TargetStrategyKind.CLOSEST).toMatchCommand(),
+                RecordedCommand.sellTower(8, SPOT).toMatchCommand(),
+                RecordedCommand.callWave(9).toMatchCommand()))
+                .containsExactly(
+                        new PlaceTowerCommand(5, TowerKind.SPIKE_WALL, SPOT),
+                        new UpgradeTowerCommand(6, SPOT, UpgradeKind.DOUBLE_SHOT),
+                        new ChangeTargetCommand(7, SPOT, TargetStrategyKind.CLOSEST),
+                        new SellTowerCommand(8, SPOT),
+                        new CallWaveCommand(9));
     }
 }

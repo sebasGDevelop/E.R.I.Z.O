@@ -1,6 +1,7 @@
 package dev.erizo.firewall.community;
 
 import dev.erizo.firewall.defense.MapLayout;
+import dev.erizo.firewall.defense.MatchCommand;
 import dev.erizo.firewall.defense.TargetStrategyKind;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
@@ -30,6 +31,11 @@ public record RecordedCommand(
             throw new IllegalArgumentException("Command at tick " + tick + ": position (" + position.x() + ", "
                     + position.y() + ") is off the " + MapLayout.WIDTH + "x" + MapLayout.HEIGHT + " grid");
         }
+    }
+
+    /** The domain command this record replays as. */
+    public MatchCommand toMatchCommand() {
+        return type.replayed(this);
     }
 
     /** Plants a tower of the given kind on a tile. */
