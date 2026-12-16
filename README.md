@@ -118,7 +118,10 @@ clears agents and matches. Set `DAILY_CHALLENGE_SECRET` to keep the same daily c
 across restarts; without it each run picks a random secret.
 
 The desktop client reads levels and waves from the API at `ERIZO_API_URL` (default
-`http://localhost:8080/api/v1`) and uses the bundled levels when the API cannot be reached.
+`https://localhost:8443/api/v1`) and uses the bundled levels when the API cannot be reached.
+It checks the API's certificate against the truststore at `ERIZO_TRUSTSTORE` (for example
+`certs/truststore.p12`, opened with `ERIZO_TRUSTSTORE_PASSWORD`), or against the Java
+installation's certificates when no truststore is set.
 Set `ERIZO_AGENT_ID` to the id of a registered agent to send finished matches to the API and
 show its leaderboards; without it the game keeps matches and the leaderboard on the device.
 

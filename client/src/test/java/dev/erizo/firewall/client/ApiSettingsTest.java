@@ -2,6 +2,7 @@ package dev.erizo.firewall.client;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
@@ -18,7 +19,7 @@ class ApiSettingsTest {
     @Test
     void from_nothingSet_usesTheLocalApiAndNoAgent() {
         assertThat(ApiSettings.from(new Properties(), Map.of()))
-                .isEqualTo(new ApiSettings(ApiSettings.DEFAULT_API_URL, Optional.empty()));
+                .isEqualTo(new ApiSettings(ApiSettings.DEFAULT_API_URL, Optional.empty(), Optional.empty(), Optional.empty()));
     }
 
     @Test
@@ -38,5 +39,21 @@ class ApiSettingsTest {
     @Test
     void from_blankAgentId_meansNoAgent() {
         assertThat(ApiSettings.from(new Properties(), Map.of("ERIZO_AGENT_ID", "  ")).agentId()).isEmpty();
+    }
+
+    @Test
+    void from_truststoreInTheEnvironment_readsItsPathAndPassword() {
+        ApiSettings settings = ApiSettings.from(new Properties(),
+                Map.of("ERIZO_TRUSTSTORE", "certs/truststore.p12", "ERIZO_TRUSTSTORE_PASSWORD", "from-env"));
+
+        assertThat(settings).extracting(ApiSettings::trustStore, ApiSettings::trustStorePassword)
+                .containsExactly(Optional.of(Path.of("certs/truststore.p12")), Optional.of("from-env"));
+    }
+
+    @Test
+    void from_truststorePasswordAsSystemProperty_isIgnored() {
+        Properties properties = properties("ERIZO_TRUSTSTORE_PASSWORD", "not-from-env");
+
+        assertThat(ApiSettings.from(properties, Map.of()).trustStorePassword()).isEmpty();
     }
 }

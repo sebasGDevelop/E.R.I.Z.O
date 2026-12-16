@@ -19,7 +19,9 @@ import dev.erizo.firewall.infrastructure.remote.HttpLeaderboardRepository;
 import dev.erizo.firewall.infrastructure.remote.HttpMapSource;
 import dev.erizo.firewall.infrastructure.remote.HttpMatchRepository;
 import dev.erizo.firewall.infrastructure.remote.HttpWaveSource;
+import dev.erizo.firewall.infrastructure.remote.TrustStores;
 import java.time.Clock;
+import javax.net.ssl.SSLContext;
 
 /**
  * Builds the content and community adapters the game uses: levels from the API with the bundled ones as
@@ -37,7 +39,7 @@ public final class CommunityWiring {
 
     /** The adapters for the given settings. */
     public CommunityWiring(ApiSettings settings, Clock clock) {
-        ApiClient api = new ApiClient(settings.apiUrl());
+        ApiClient api = new ApiClient(settings.apiUrl(), tls(settings));
         JsonContentSource bundled = new JsonContentSource();
         this.content = new FallbackContentSource(new HttpMapSource(api), new HttpWaveSource(api), bundled, bundled);
         this.agentId = settings.agentId().orElse(LOCAL_PLAYER_ID);
@@ -53,6 +55,12 @@ public final class CommunityWiring {
                 : localBoard;
         this.recordMatch = new RecordFinishedMatchUseCase(matches);
         this.leaderboard = new LevelLeaderboardUseCase(boards);
+    }
+
+    private static SSLContext tls(ApiSettings settings) {
+        return settings.trustStore()
+                .map(store -> TrustStores.trusting(store, settings.trustStorePassword().orElse("").toCharArray()))
+                .orElseGet(TrustStores::systemDefault);
     }
 
     public MapSource maps() {

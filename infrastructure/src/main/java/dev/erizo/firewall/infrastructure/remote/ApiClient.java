@@ -14,6 +14,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import javax.net.ssl.SSLContext;
 
 /** Sends JSON requests to the API and turns its answers into JSON trees or typed problems. */
 public final class ApiClient {
@@ -29,12 +30,18 @@ public final class ApiClient {
     private final HttpClient http;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    /** A client for the API rooted at the given base URL, such as http://localhost:8080/api/v1. */
+    /** A client for the API rooted at the given base URL that trusts the JVM's default certificates. */
     public ApiClient(String baseUrl) {
+        this(baseUrl, TrustStores.systemDefault());
+    }
+
+    /** A client for the API rooted at the given base URL, such as https://localhost:8443/api/v1. */
+    public ApiClient(String baseUrl, SSLContext tls) {
         this.baseUri = URI.create(baseUrl.endsWith("/") ? baseUrl : baseUrl + "/");
         this.http = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(CONNECT_TIMEOUT)
+                .sslContext(tls)
                 .build();
     }
 
