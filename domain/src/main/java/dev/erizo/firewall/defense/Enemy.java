@@ -81,6 +81,11 @@ public final class Enemy {
         return path.positionAt(progress);
     }
 
+    /** How far along the path the enemy is, from 0.0 at the spawn to 1.0 at the node. */
+    public double pathProgress(EnemyPath path) {
+        return Math.min(1.0, progress / path.length());
+    }
+
     public boolean hasReachedNode(EnemyPath path) {
         return path.reachesNode(progress);
     }

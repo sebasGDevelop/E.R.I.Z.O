@@ -293,6 +293,9 @@ public final class DefenseMatch {
     }
 
     private List<Enemy> release(Enemy source, SpawnTrigger trigger) {
+        if (trigger.removesSource()) {
+            source.markResolved();
+        }
         return trigger.releasedFrom(source).stream()
                 .map(kind -> enemyFactory.releaseFrom(source, kind))
                 .toList();

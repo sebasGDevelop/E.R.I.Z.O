@@ -10,4 +10,7 @@ public interface SpawnTrigger {
 
     /** The kinds of the enemies released from the source when the condition holds. */
     List<EnemyKind> releasedFrom(Enemy source);
+
+    /** Whether the source leaves the field, with no bounty and no leak, when it releases. */
+    boolean removesSource();
 }

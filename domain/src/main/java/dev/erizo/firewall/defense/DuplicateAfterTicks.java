@@ -24,4 +24,9 @@ public record DuplicateAfterTicks(int ticks, int maxCopies) implements SpawnTrig
     public List<EnemyKind> releasedFrom(Enemy source) {
         return Collections.nCopies(maxCopies, source.kind());
     }
+
+    @Override
+    public boolean removesSource() {
+        return false;
+    }
 }

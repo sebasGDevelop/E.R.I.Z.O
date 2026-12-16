@@ -6,7 +6,7 @@ import java.util.Optional;
 public enum EnemyKind {
 
     WORMY("wormy", new EnemyStats(6, 0.10, 5, 1), false, false, new DuplicateAfterTicks(60, 1)),
-    TROJY("trojy", new EnemyStats(10, 0.08, 10, 2), false, false, null),
+    TROJY("trojy", new EnemyStats(10, 0.08, 10, 2), false, false, new OpenAtPathFraction(0.5, WORMY, 2)),
     PHISHER("phisher", new EnemyStats(8, 0.12, 12, 2), true, false, null),
     BUZZ_CLOUD_MEMBER("buzz_cloud", new EnemyStats(1, 0.15, 1, 1), false, true, null);
 
