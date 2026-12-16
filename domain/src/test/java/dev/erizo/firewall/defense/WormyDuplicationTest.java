@@ -2,6 +2,8 @@ package dev.erizo.firewall.defense;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import static dev.erizo.firewall.defense.MatchFixture.advanceEnemies;
+
 import dev.erizo.firewall.shared.EnemyId;
 import org.junit.jupiter.api.Test;
 
@@ -17,17 +19,11 @@ class WormyDuplicationTest {
         return wormy;
     }
 
-    private void advanceEnemies(int ticks) {
-        for (int tick = 0; tick < ticks; tick++) {
-            match.advanceEnemies();
-        }
-    }
-
     @Test
     void advanceEnemies_whenWormyAged60Ticks_addsOneWormy() {
         wormyOfWave(1);
 
-        advanceEnemies(DUPLICATION_AGE);
+        advanceEnemies(match, DUPLICATION_AGE);
 
         assertThat(match.activeEnemies()).extracting(Enemy::kind).containsExactly(EnemyKind.WORMY, EnemyKind.WORMY);
     }
@@ -36,7 +32,7 @@ class WormyDuplicationTest {
     void advanceEnemies_whenWormyAged59Ticks_addsNothing() {
         wormyOfWave(1);
 
-        advanceEnemies(DUPLICATION_AGE - 1);
+        advanceEnemies(match, DUPLICATION_AGE - 1);
 
         assertThat(match.activeEnemies()).hasSize(1);
     }
@@ -45,7 +41,7 @@ class WormyDuplicationTest {
     void advanceEnemies_whenWormyDuplicates_placesTheCopyAtItsPosition() {
         Enemy original = wormyOfWave(1);
 
-        advanceEnemies(DUPLICATION_AGE);
+        advanceEnemies(match, DUPLICATION_AGE);
 
         assertThat(match.activeEnemies().get(1).progress()).isEqualTo(original.progress());
     }
@@ -54,7 +50,7 @@ class WormyDuplicationTest {
     void advanceEnemies_whenWormyDuplicates_keepsTheCopyInTheSameWave() {
         wormyOfWave(3);
 
-        advanceEnemies(DUPLICATION_AGE);
+        advanceEnemies(match, DUPLICATION_AGE);
 
         assertThat(match.activeEnemies().get(1).waveNumber()).isEqualTo(3);
     }
@@ -63,7 +59,7 @@ class WormyDuplicationTest {
     void advanceEnemies_whenWormyDuplicates_givesTheCopyItsOwnId() {
         Enemy original = wormyOfWave(1);
 
-        advanceEnemies(DUPLICATION_AGE);
+        advanceEnemies(match, DUPLICATION_AGE);
 
         assertThat(match.activeEnemies().get(1).id()).isNotEqualTo(original.id());
     }
@@ -72,7 +68,7 @@ class WormyDuplicationTest {
     void advanceEnemies_longAfterDuplicating_keepsOneCopyPerOriginalWormy() {
         wormyOfWave(1);
 
-        advanceEnemies(DUPLICATION_AGE * 2);
+        advanceEnemies(match, DUPLICATION_AGE * 2);
 
         assertThat(match.activeEnemies()).hasSize(2);
     }
@@ -80,10 +76,10 @@ class WormyDuplicationTest {
     @Test
     void advanceEnemies_whenWormyDisinfectedBefore60Ticks_addsNothing() {
         Enemy wormy = wormyOfWave(1);
-        advanceEnemies(DUPLICATION_AGE - 10);
+        advanceEnemies(match, DUPLICATION_AGE - 10);
         wormy.takeDamage(wormy.health());
 
-        advanceEnemies(20);
+        advanceEnemies(match, 20);
 
         assertThat(match.enemies()).hasSize(1);
     }

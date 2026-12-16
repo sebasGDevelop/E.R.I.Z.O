@@ -86,6 +86,13 @@ final class MatchFixture {
         return enemy;
     }
 
+    /** Moves the match's enemies the given number of ticks, with no towers acting. */
+    static void advanceEnemies(DefenseMatch match, int ticks) {
+        for (int tick = 0; tick < ticks; tick++) {
+            match.advanceEnemies();
+        }
+    }
+
     MapTrace trace() {
         return MapTrace.of(new MapDefinition("fixture-grove", "Fixture Grove", rows));
     }

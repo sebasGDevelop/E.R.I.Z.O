@@ -283,19 +283,18 @@ public final class DefenseMatch {
     }
 
     private List<Enemy> releasedBy(Enemy enemy) {
-        if (enemy.isResolved()) {
-            return List.of();
-        }
-        return enemy.kind().spawnTrigger()
-                .filter(trigger -> trigger.holdsFor(enemy, path))
-                .map(trigger -> release(enemy, trigger))
-                .orElse(List.of());
+        Optional<SpawnTrigger> due = dueTrigger(enemy);
+        List<Enemy> cargo = due.map(trigger -> cargoOf(enemy, trigger)).orElse(List.of());
+        due.filter(SpawnTrigger::removesSource).ifPresent(trigger -> enemy.markResolved());
+        return cargo;
     }
 
-    private List<Enemy> release(Enemy source, SpawnTrigger trigger) {
-        if (trigger.removesSource()) {
-            source.markResolved();
-        }
+    private Optional<SpawnTrigger> dueTrigger(Enemy enemy) {
+        return enemy.kind().spawnTrigger()
+                .filter(trigger -> !enemy.isResolved() && trigger.holdsFor(enemy, path));
+    }
+
+    private List<Enemy> cargoOf(Enemy source, SpawnTrigger trigger) {
         return trigger.releasedFrom(source).stream()
                 .map(kind -> enemyFactory.releaseFrom(source, kind))
                 .toList();
