@@ -63,13 +63,6 @@ public final class Enemy {
         }
     }
 
-    /** Reveals a disguised enemy so towers can target it. */
-    public void reveal() {
-        if (!state.canBeTargeted() && !state.isDisinfected()) {
-            state = new NormalState();
-        }
-    }
-
     /** Marks a disguised enemy as spotted so it turns targetable from the next tick on. */
     public void spot() {
         state = state.spotted();

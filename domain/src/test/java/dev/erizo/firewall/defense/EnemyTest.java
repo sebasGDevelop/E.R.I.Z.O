@@ -49,10 +49,11 @@ class EnemyTest {
     }
 
     @Test
-    void reveal_whenDisguised_makesEnemyTargetable() {
+    void spot_whenDisguised_makesEnemyTargetableAfterTheTick() {
         Enemy phisher = Enemy.spawn(ID, EnemyKind.PHISHER);
+        phisher.spot();
 
-        phisher.reveal();
+        phisher.advance();
 
         assertThat(phisher.canBeTargeted()).isTrue();
     }
@@ -140,10 +141,10 @@ class EnemyTest {
     }
 
     @Test
-    void reveal_whenAlreadyNormal_leavesEnemyTargetable() {
+    void spot_whenAlreadyNormal_leavesEnemyTargetable() {
         Enemy wormy = Enemy.spawn(ID, EnemyKind.WORMY);
 
-        wormy.reveal();
+        wormy.spot();
 
         assertThat(wormy.canBeTargeted()).isTrue();
     }
@@ -159,11 +160,12 @@ class EnemyTest {
     }
 
     @Test
-    void reveal_whenDisinfected_doesNotMakeTargetable() {
+    void spot_whenDisinfected_doesNotMakeTargetable() {
         Enemy phisher = Enemy.spawn(ID, EnemyKind.PHISHER);
         phisher.takeDamage(8);
+        phisher.spot();
 
-        phisher.reveal();
+        phisher.advance();
 
         assertThat(phisher.canBeTargeted()).isFalse();
     }
