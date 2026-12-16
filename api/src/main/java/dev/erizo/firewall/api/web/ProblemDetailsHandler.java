@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import dev.erizo.firewall.api.security.InvalidCredentialsException;
 import dev.erizo.firewall.community.AliasTakenException;
 import dev.erizo.firewall.community.DailyChallengeNotPublishedException;
 import dev.erizo.firewall.community.DuplicateDailyMatchException;
@@ -39,6 +40,13 @@ public class ProblemDetailsHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ProblemDetail> invalid(IllegalArgumentException invalid, HttpServletRequest request) {
         return respond(ProblemType.INVALID_REQUEST, invalid.getMessage(), request);
+    }
+
+    /** A login or refresh that does not prove who the agent is. */
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ProblemDetail> invalidCredentials(
+            InvalidCredentialsException rejected, HttpServletRequest request) {
+        return respond(ProblemType.UNAUTHORIZED, rejected.getMessage(), request);
     }
 
     /** An alias another agent already uses. */

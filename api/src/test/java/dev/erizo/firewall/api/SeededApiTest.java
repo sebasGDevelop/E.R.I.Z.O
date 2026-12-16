@@ -22,6 +22,8 @@ import org.springframework.test.web.servlet.MockMvc;
 @DirtiesContext
 class SeededApiTest {
 
+    private static final String PASSWORD = "seeded-test-password";
+
     @Autowired
     private MockMvc mvc;
 
@@ -34,9 +36,16 @@ class SeededApiTest {
 
     private String registerAgent(String alias) throws Exception {
         String body = mvc.perform(post("/api/v1/agents").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"alias\":\"" + alias + "\",\"group\":\"potato-patch\"}"))
+                        .content("{\"alias\":\"" + alias + "\",\"group\":\"potato-patch\",\"password\":\"" + PASSWORD + "\"}"))
                 .andReturn().getResponse().getContentAsString();
         return json.readTree(body).get("id").asText();
+    }
+
+    private String accessToken(String alias) throws Exception {
+        String body = mvc.perform(post("/api/v1/sessions").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"alias\":\"" + alias + "\",\"password\":\"" + PASSWORD + "\"}"))
+                .andReturn().getResponse().getContentAsString();
+        return "Bearer " + json.readTree(body).get("accessToken").asText();
     }
 
     private String todaysDailyMatch(String agentId) throws Exception {
@@ -84,10 +93,11 @@ class SeededApiTest {
     void dailyMatch_secondOnTheSameDay_isAConflictFromTheDatabase() throws Exception {
         String agentId = registerAgent("Agent Daily Yam");
         String daily = todaysDailyMatch(agentId);
-        mvc.perform(post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(daily))
+        String token = accessToken("Agent Daily Yam");
+        mvc.perform(post("/api/v1/matches").header("Authorization", token).contentType(MediaType.APPLICATION_JSON).content(daily))
                 .andExpect(status().isCreated());
 
-        mvc.perform(post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(daily))
+        mvc.perform(post("/api/v1/matches").header("Authorization", token).contentType(MediaType.APPLICATION_JSON).content(daily))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.type").value("/problems/duplicate-daily-match"));
     }
@@ -96,7 +106,7 @@ class SeededApiTest {
     void agent_registeredAgent_isServedWithItsProfile() throws Exception {
         String agentId = registerAgent("Agent Profile Taro");
 
-        mvc.perform(get("/api/v1/agents/" + agentId + "/profile"))
+        mvc.perform(get("/api/v1/agents/" + agentId + "/profile").header("Authorization", accessToken("Agent Profile Taro")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.matches").value(0));
     }

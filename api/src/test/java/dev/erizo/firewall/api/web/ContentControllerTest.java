@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import dev.erizo.firewall.application.FakeContent;
 import dev.erizo.firewall.application.GetContentUseCase;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
@@ -16,7 +17,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(ContentController.class)
-@Import({SecurityConfig.class, ContentControllerTest.Content.class})
+@Import({SecurityConfig.class, JwtConfiguration.class, ContentControllerTest.Content.class})
 class ContentControllerTest {
 
     @TestConfiguration

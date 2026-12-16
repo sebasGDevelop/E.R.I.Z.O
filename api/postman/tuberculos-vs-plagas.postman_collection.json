@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Tubérculos vs Plagas API",
-    "description": "Tests every operation of the Tubérculos vs Plagas content and community API.\n\nHedgehog agents of the E.R.I.Z.O. agency plant tubers fitted with gadgets on the build spots of each level\nto protect the Central Node from friendly bugs that are disinfected and sent off. This collection registers\nan agent, reads the levels, waves and tubers, submits a standard match and the daily challenge, ranks the\nboards and reads the achievements, checking every status and Problem Details answer of the contract.\n\nRun the folders in order against a running API: `baseUrl` defaults to http://localhost:8080/api/v1.\nThe contract is api/src/main/resources/openapi.yaml.",
+    "description": "Tests every operation of the Tubérculos vs Plagas content and community API.\n\nHedgehog agents of the E.R.I.Z.O. agency plant tubers fitted with gadgets on the build spots of each level\nto protect the Central Node from friendly bugs that are disinfected and sent off. This collection registers\nan agent, reads the levels, waves and tubers, submits a standard match and the daily challenge, ranks the\nboards and reads the achievements, checking every status and Problem Details answer of the contract.\n\nRun the folders in order against a running API: `baseUrl` defaults to https://localhost:8443/api/v1.\nThe collection logs the new agent in and sends its access token as a bearer token; trust the development\ncertificate authority (mkcert) in Postman or pass Newman `--ssl-extra-ca-certs` with its rootCA.pem.\nThe contract is api/src/main/resources/openapi.yaml.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -313,7 +313,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.collectionVariables.set(\"alias\", \"Agent Yam \" + Math.floor(Math.random() * 1000000000));"
+                  "pm.collectionVariables.set(\"alias\", \"Agent Yam \" + Math.floor(Math.random() * 1000000000));",
+                  "pm.collectionVariables.set(\"password\", \"pw-\" + Math.random().toString(36).slice(2) + \"-yam\");"
                 ]
               }
             },
@@ -355,7 +356,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"alias\": \"{{alias}}\",\n  \"group\": \"potato-patch\"\n}",
+              "raw": "{\n  \"alias\": \"{{alias}}\",\n  \"group\": \"potato-patch\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -365,6 +366,55 @@
           }
         },
         {
+          "name": "Log in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answers 201 with a 15-minute access token\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const tokens = pm.response.json();",
+                  "    pm.expect(tokens.expiresIn).to.eql(900);",
+                  "    pm.expect(tokens.agentId).to.eql(pm.collectionVariables.get(\"agentId\"));",
+                  "    pm.collectionVariables.set(\"accessToken\", tokens.accessToken);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"{{alias}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },        {
           "name": "Reject an alias already taken",
           "event": [
             {
@@ -457,7 +507,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"alias\": \"<script>\"\n}",
+              "raw": "{\n  \"alias\": \"<script>\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1532,12 +1582,29 @@
       ]
     }
   ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080/api/v1"
+      "value": "https://localhost:8443/api/v1"
     },
     {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },    {
       "key": "alias",
       "value": ""
     },

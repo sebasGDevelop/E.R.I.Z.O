@@ -1,5 +1,7 @@
 package dev.erizo.firewall.api.web;
 
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -14,7 +16,9 @@ import dev.erizo.firewall.application.RegisterAgentUseCase;
 import dev.erizo.firewall.community.AgentProfile;
 import dev.erizo.firewall.community.Profile;
 import java.time.Instant;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
+import dev.erizo.firewall.api.security.SessionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +29,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(AgentController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class AgentControllerTest {
 
     private static final AgentProfile TRUFFLE =
@@ -42,11 +46,13 @@ class AgentControllerTest {
 
     @MockitoBean
     private RecordHeartbeatUseCase heartbeats;
+    @MockitoBean
+    private SessionService sessions;
 
     private ResultActions register() throws Exception {
         given(registerAgent.register("Agent Truffle", "potato-patch")).willReturn(TRUFFLE);
         return mvc.perform(post("/api/v1/agents").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"alias\":\"Agent Truffle\",\"group\":\"potato-patch\"}"));
+                .content("{\"alias\":\"Agent Truffle\",\"group\":\"potato-patch\",\"password\":\"long-enough-secret\"}"));
     }
 
     @Test
@@ -84,20 +90,47 @@ class AgentControllerTest {
     void profile_returnsTheFigures() throws Exception {
         given(profiles.profile("agent-1")).willReturn(new Profile(42, 7, 4, 5853, 2));
 
-        mvc.perform(get("/api/v1/agents/agent-1/profile"))
+        mvc.perform(get("/api/v1/agents/agent-1/profile").with(jwt().jwt(token -> token.subject("agent-1"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.bestScore").value(5853));
     }
 
     @Test
     void heartbeat_returnsNoContent() throws Exception {
-        mvc.perform(post("/api/v1/agents/agent-1/heartbeats")).andExpect(status().isNoContent());
+        mvc.perform(post("/api/v1/agents/agent-1/heartbeats").with(jwt().jwt(token -> token.subject("agent-1")))).andExpect(status().isNoContent());
     }
 
     @Test
     void heartbeat_recordsItForTheAgent() throws Exception {
-        mvc.perform(post("/api/v1/agents/agent-1/heartbeats"));
+        mvc.perform(post("/api/v1/agents/agent-1/heartbeats").with(jwt().jwt(token -> token.subject("agent-1"))));
 
         verify(heartbeats).record("agent-1");
+    }
+
+    @Test
+    void register_storesThePasswordOfTheNewAgent() throws Exception {
+        register();
+
+        verify(sessions).storePassword("agent-1", "Agent Truffle", "long-enough-secret");
+    }
+
+    @Test
+    void register_withoutPassword_isInvalid() throws Exception {
+        mvc.perform(post("/api/v1/agents").contentType(MediaType.APPLICATION_JSON).content("{\"alias\":\"Agent Yam\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void profile_withoutToken_isUnauthorizedProblem() throws Exception {
+        mvc.perform(get("/api/v1/agents/agent-1/profile"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("WWW-Authenticate", startsWith("Bearer")))
+                .andExpect(jsonPath("$.type").value("/problems/unauthorized"));
+    }
+
+    @Test
+    void profile_withGarbledToken_isUnauthorized() throws Exception {
+        mvc.perform(get("/api/v1/agents/agent-1/profile").header("Authorization", "Bearer not.a.token"))
+                .andExpect(status().isUnauthorized());
     }
 }

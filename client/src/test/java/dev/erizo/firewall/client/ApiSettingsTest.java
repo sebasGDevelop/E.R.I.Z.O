@@ -19,7 +19,8 @@ class ApiSettingsTest {
     @Test
     void from_nothingSet_usesTheLocalApiAndNoAgent() {
         assertThat(ApiSettings.from(new Properties(), Map.of()))
-                .isEqualTo(new ApiSettings(ApiSettings.DEFAULT_API_URL, Optional.empty(), Optional.empty(), Optional.empty()));
+                .isEqualTo(new ApiSettings(ApiSettings.DEFAULT_API_URL, Optional.empty(), Optional.empty(), Optional.empty(),
+                        Optional.empty()));
     }
 
     @Test
@@ -31,16 +32,35 @@ class ApiSettingsTest {
 
     @Test
     void from_propertyAndEnvironment_preferTheProperty() {
-        ApiSettings settings = ApiSettings.from(properties("erizo.agent.id", "agent-7"), Map.of("ERIZO_AGENT_ID", "agent-1"));
+        ApiSettings settings = ApiSettings.from(properties("erizo.agent.alias", "Agent Yam"),
+                Map.of("ERIZO_AGENT_ALIAS", "Agent Truffle"));
 
-        assertThat(settings.agentId()).contains("agent-7");
+        assertThat(settings.agentAlias()).contains("Agent Yam");
     }
 
     @Test
-    void from_blankAgentId_meansNoAgent() {
-        assertThat(ApiSettings.from(new Properties(), Map.of("ERIZO_AGENT_ID", "  ")).agentId()).isEmpty();
+    void from_aliasAndPasswordInTheEnvironment_logsIn() {
+        ApiSettings settings = ApiSettings.from(new Properties(),
+                Map.of("ERIZO_AGENT_ALIAS", "Agent Yam", "ERIZO_AGENT_PASSWORD", "from-env-only"));
+
+        assertThat(settings.logsIn()).isTrue();
     }
 
+    @Test
+    void from_passwordAsSystemProperty_doesNotLogIn() {
+        Properties properties = properties("ERIZO_AGENT_PASSWORD", "not-from-env");
+        properties.setProperty("erizo.agent.alias", "Agent Yam");
+
+        assertThat(ApiSettings.from(properties, Map.of()).logsIn()).isFalse();
+    }
+
+    @Test
+    void toString_neverShowsThePasswords() {
+        ApiSettings settings = ApiSettings.from(new Properties(),
+                Map.of("ERIZO_AGENT_PASSWORD", "agent-secret", "ERIZO_TRUSTSTORE_PASSWORD", "store-secret"));
+
+        assertThat(settings.toString()).doesNotContain("agent-secret", "store-secret");
+    }
     @Test
     void from_truststoreInTheEnvironment_readsItsPathAndPassword() {
         ApiSettings settings = ApiSettings.from(new Properties(),

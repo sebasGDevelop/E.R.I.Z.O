@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -19,6 +20,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
@@ -28,7 +30,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest({AchievementController.class, DailyChallengeController.class})
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class AchievementAndDailyChallengeControllerTest {
 
     private static final LocalDate DAY = LocalDate.parse("2026-12-07");
@@ -59,7 +61,7 @@ class AchievementAndDailyChallengeControllerTest {
         given(achievements.unlockedBy(eq("agent-1"), eq(PageQuery.first())))
                 .willReturn(Page.of(List.of(sprout), PageQuery.first()));
 
-        mvc.perform(get("/api/v1/agents/agent-1/achievements"))
+        mvc.perform(get("/api/v1/agents/agent-1/achievements").with(jwt().jwt(token -> token.subject("agent-1"))))
                 .andExpect(jsonPath("$.content[0].achievementId").value("first-sprout"))
                 .andExpect(jsonPath("$.content[0].unlockedAt").value("2026-12-09T10:00:00Z"));
     }

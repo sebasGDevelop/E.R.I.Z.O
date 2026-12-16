@@ -8,6 +8,7 @@ import org.springframework.http.ProblemDetail;
 /** The kinds of problem the API reports, each with its type URI, title and usual status. */
 public enum ProblemType {
     INVALID_REQUEST("invalid-request", "Invalid request", HttpStatus.BAD_REQUEST),
+    UNAUTHORIZED("unauthorized", "Unauthorized", HttpStatus.UNAUTHORIZED),
     NOT_FOUND("not-found", "Not found", HttpStatus.NOT_FOUND),
     ALIAS_TAKEN("alias-taken", "Alias taken", HttpStatus.CONFLICT),
     DUPLICATE_DAILY_MATCH("duplicate-daily-match", "Daily match already submitted", HttpStatus.CONFLICT),

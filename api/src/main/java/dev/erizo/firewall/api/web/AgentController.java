@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import dev.erizo.firewall.api.security.SessionService;
 import dev.erizo.firewall.api.web.dto.AgentDto;
 import dev.erizo.firewall.api.web.dto.AgentRegistrationDto;
 import dev.erizo.firewall.api.web.dto.ProfileDto;
@@ -25,18 +26,22 @@ public class AgentController {
     private final RegisterAgentUseCase registerAgent;
     private final GetProfileUseCase profiles;
     private final RecordHeartbeatUseCase heartbeats;
+    private final SessionService sessions;
 
-    public AgentController(
-            RegisterAgentUseCase registerAgent, GetProfileUseCase profiles, RecordHeartbeatUseCase heartbeats) {
+    public AgentController(RegisterAgentUseCase registerAgent, GetProfileUseCase profiles,
+            RecordHeartbeatUseCase heartbeats, SessionService sessions) {
         this.registerAgent = registerAgent;
+        this.sessions = sessions;
         this.profiles = profiles;
         this.heartbeats = heartbeats;
     }
 
-    /** Registers an agent and points to it. */
+    /** Registers an agent with its password and points to it. */
     @PostMapping
     public ResponseEntity<AgentDto> register(@RequestBody AgentRegistrationDto registration) {
+        SessionService.requireValidPassword(registration.password());
         AgentProfile agent = registerAgent.register(registration.alias(), registration.group());
+        sessions.storePassword(agent.id(), agent.alias(), registration.password());
         URI location = ServletUriComponentsBuilder.fromCurrentRequestUri()
                 .path("/{agentId}").buildAndExpand(agent.id()).toUri();
         return ResponseEntity.created(location).body(AgentDto.from(agent));

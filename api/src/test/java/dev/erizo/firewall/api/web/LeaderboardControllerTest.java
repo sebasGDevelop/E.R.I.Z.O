@@ -18,6 +18,7 @@ import dev.erizo.firewall.community.LeaderboardPeriod;
 import dev.erizo.firewall.community.RankedEntry;
 import java.util.List;
 import java.util.Optional;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
@@ -28,7 +29,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(LeaderboardController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class LeaderboardControllerTest {
 
     private static final String MAP = "treehouse-grove";

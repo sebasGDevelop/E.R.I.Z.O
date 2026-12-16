@@ -17,15 +17,20 @@ info:
     Conventions:
     - Every collection is paginated with `page` (zero based) and `size` and returns `totalElements`.
     - Enumerated values on the wire are lowercase words joined by dashes, such as `spike-wall`.
+    - The API is served only over HTTPS. Private operations need a bearer access token from
+      `POST /sessions`; it lasts 15 minutes and `POST /sessions/refresh` trades the refresh token
+      (valid 7 days, single use) for a new pair.
     - Errors are Problem Details (RFC 9457) served as `application/problem+json`, with a `type`
       under `/problems/`. They never carry stack traces or class names.
 servers:
-  - url: http://localhost:8080/api/v1
+  - url: https://localhost:8443/api/v1
     description: Local development server
 security: []
 tags:
   - name: agents
     description: Hedgehog agents, their profile and active playtime.
+  - name: sessions
+    description: Logging in and refreshing access tokens.
   - name: content
     description: Levels, waves and the tuber catalog.
   - name: daily-challenges
@@ -91,6 +96,8 @@ paths:
     get:
       tags: [agents]
       operationId: getProfile
+      security:
+        - bearerAuth: []
       summary: Read an agent's profile
       description: Active playtime, matches played, matches won, best score and the current daily challenge streak.
       parameters:
@@ -108,12 +115,16 @@ paths:
                 wins: 4
                 bestScore: 5853
                 dailyStreak: 2
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
   /agents/{agentId}/heartbeats:
     post:
       tags: [agents]
       operationId: recordHeartbeat
+      security:
+        - bearerAuth: []
       summary: Record that the agent is playing
       description: |
         The client sends a heartbeat about once a minute while the agent plays. The time between
@@ -124,12 +135,16 @@ paths:
       responses:
         '204':
           description: The heartbeat was recorded.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
   /agents/{agentId}/achievements:
     get:
       tags: [achievements]
       operationId: listUnlockedAchievements
+      security:
+        - bearerAuth: []
       summary: List the achievements an agent has unlocked
       parameters:
         - $ref: '#/components/parameters/AgentId'
@@ -144,8 +159,59 @@ paths:
                 $ref: '#/components/schemas/UnlockedAchievementPage'
         '400':
           $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+  /sessions:
+    post:
+      tags: [sessions]
+      operationId: createSession
+      summary: Log an agent in
+      description: Trades the agent's alias and password for a 15-minute access token and a 7-day refresh token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRequest'
+            example:
+              alias: Agent Truffle
+              password: correct-horse-battery
+      responses:
+        '201':
+          description: The agent is logged in.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /sessions/refresh:
+    post:
+      tags: [sessions]
+      operationId: refreshSession
+      summary: Trade a refresh token for a new token pair
+      description: The refresh token is used up; reusing it fails and ends every session of the agent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '201':
+          description: A new token pair.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /maps:
     get:
       tags: [content]
@@ -304,6 +370,8 @@ paths:
     post:
       tags: [matches]
       operationId: submitMatch
+      security:
+        - bearerAuth: []
       summary: Submit a finished match
       description: |
         Stores a finished match with its seed and command list as `pending-validation`. A daily
@@ -366,6 +434,8 @@ paths:
                 $ref: '#/components/schemas/Match'
         '400':
           $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -374,6 +444,8 @@ paths:
     get:
       tags: [matches]
       operationId: getMatch
+      security:
+        - bearerAuth: []
       summary: Read a match
       parameters:
         - $ref: '#/components/parameters/MatchId'
@@ -384,11 +456,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Match'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
     delete:
       tags: [matches]
       operationId: deleteDraftMatch
+      security:
+        - bearerAuth: []
       summary: Delete a match that is still a draft
       description: Only a match that is still `pending-validation` can be deleted.
       parameters:
@@ -396,6 +472,8 @@ paths:
       responses:
         '204':
           description: The draft match was deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -506,6 +584,11 @@ paths:
         '400':
           $ref: '#/components/responses/InvalidRequest'
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   parameters:
     AgentId:
       name: agentId
@@ -578,6 +661,18 @@ components:
             status: 404
             detail: 'Unknown map: sunflower-field'
             instance: /api/v1/maps/sunflower-field
+    Unauthorized:
+      description: The access token, the credentials or the refresh token are missing, expired or invalid.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/unauthorized
+            title: Unauthorized
+            status: 401
+            detail: A valid access token is required
+            instance: /api/v1/agents/3f2b6c1e-8a4d-4a63-9b7e-2d1c0f5e9a10/profile
     AliasTaken:
       description: Another agent already uses the alias.
       content:
@@ -657,7 +752,7 @@ components:
           minimum: 0
     AgentRegistration:
       type: object
-      required: [alias]
+      required: [alias, password]
       properties:
         alias:
           type: string
@@ -671,6 +766,43 @@ components:
           minLength: 1
           maxLength: 20
           pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        password:
+          type: string
+          format: password
+          description: The secret the agent logs in with; it is stored only as a hash.
+          minLength: 8
+          maxLength: 64
+    SessionRequest:
+      type: object
+      required: [alias, password]
+      properties:
+        alias:
+          type: string
+        password:
+          type: string
+          format: password
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+    TokenPair:
+      type: object
+      required: [agentId, accessToken, refreshToken, expiresIn]
+      properties:
+        agentId:
+          type: string
+          description: The agent the tokens belong to.
+        accessToken:
+          type: string
+          description: 'A signed JWT to send as `Authorization: Bearer <token>`.'
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+          format: int32
+          description: Seconds until the access token expires.
     Agent:
       type: object
       required: [id, alias, createdAt]

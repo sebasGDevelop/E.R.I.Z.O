@@ -122,8 +122,16 @@ The desktop client reads levels and waves from the API at `ERIZO_API_URL` (defau
 It checks the API's certificate against the truststore at `ERIZO_TRUSTSTORE` (for example
 `certs/truststore.p12`, opened with `ERIZO_TRUSTSTORE_PASSWORD`), or against the Java
 installation's certificates when no truststore is set.
-Set `ERIZO_AGENT_ID` to the id of a registered agent to send finished matches to the API and
-show its leaderboards; without it the game keeps matches and the leaderboard on the device.
+Set `ERIZO_AGENT_ALIAS` and `ERIZO_AGENT_PASSWORD` to a registered agent to log in, send
+finished matches to the API and show its leaderboards; without them, or when the login fails,
+the game keeps matches and the leaderboard on the device.
+
+Agents register with `POST /agents` (alias, optional group and a password of 8 to 64
+characters) and log in with `POST /sessions`, which returns a 15-minute access token and a
+7-day refresh token. Every refresh through `POST /sessions/refresh` uses up the refresh token
+and returns a new pair. The profile, heartbeats, unlocked achievements and matches need the
+access token as `Authorization: Bearer <token>`. Set `JWT_SECRET` (at least 32 bytes) to keep
+tokens valid across restarts; without it each run signs with a random key.
 
 `api/postman/tuberculos-vs-plagas.postman_collection.json` tests every operation against a
 running API. Run its folders in order, in Postman or with Newman:

@@ -1,5 +1,6 @@
 package dev.erizo.firewall.api.web;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -28,6 +29,7 @@ import dev.erizo.firewall.shared.Seed;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
@@ -40,7 +42,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(MatchController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class MatchControllerTest {
 
     private static final String SUBMISSION = """
@@ -71,7 +73,8 @@ class MatchControllerTest {
 
     private ResultActions submit(String idempotencyKey) throws Exception {
         given(submitMatch.submit(any(), any())).willReturn(STORED);
-        var request = post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(SUBMISSION);
+        var request = post("/api/v1/matches").contentType(MediaType.APPLICATION_JSON).content(SUBMISSION)
+                .with(jwt().jwt(token -> token.subject("agent-1")));
         return mvc.perform(idempotencyKey == null ? request : request.header("Idempotency-Key", idempotencyKey));
     }
 
@@ -120,7 +123,7 @@ class MatchControllerTest {
     void match_returnsTheMatch() throws Exception {
         given(getMatch.find("match-1")).willReturn(STORED);
 
-        mvc.perform(get("/api/v1/matches/match-1"))
+        mvc.perform(get("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mode").value("standard"))
                 .andExpect(jsonPath("$.date").value("2026-12-09"));
@@ -128,12 +131,12 @@ class MatchControllerTest {
 
     @Test
     void delete_returnsNoContent() throws Exception {
-        mvc.perform(delete("/api/v1/matches/match-1")).andExpect(status().isNoContent());
+        mvc.perform(delete("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1")))).andExpect(status().isNoContent());
     }
 
     @Test
     void delete_withdrawsTheDraft() throws Exception {
-        mvc.perform(delete("/api/v1/matches/match-1"));
+        mvc.perform(delete("/api/v1/matches/match-1").with(jwt().jwt(token -> token.subject("agent-1"))));
 
         verify(deleteDraftMatch).delete("match-1");
     }

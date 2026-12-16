@@ -19,7 +19,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
+import dev.erizo.firewall.api.security.SessionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +32,7 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 import org.yaml.snakeyaml.Yaml;
 
 @WebMvcTest
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class ContractCoverageTest {
 
     private static final String BASE_PATH = "/api/v1";
@@ -59,6 +61,8 @@ class ContractCoverageTest {
     private DeleteDraftMatchUseCase deleteDraftMatch;
     @MockitoBean
     private GetLeaderboardPageUseCase leaderboards;
+    @MockitoBean
+    private SessionService sessions;
 
     @SuppressWarnings("unchecked")
     private static Set<String> contractOperations() throws IOException {

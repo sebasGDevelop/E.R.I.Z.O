@@ -14,6 +14,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
 import javax.net.ssl.SSLContext;
 
 /** Sends JSON requests to the API and turns its answers into JSON trees or typed problems. */
@@ -28,6 +30,7 @@ public final class ApiClient {
 
     private final URI baseUri;
     private final HttpClient http;
+    private final Optional<Supplier<String>> accessToken;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     /** A client for the API rooted at the given base URL that trusts the JVM's default certificates. */
@@ -43,6 +46,18 @@ public final class ApiClient {
                 .connectTimeout(CONNECT_TIMEOUT)
                 .sslContext(tls)
                 .build();
+        this.accessToken = Optional.empty();
+    }
+
+    private ApiClient(URI baseUri, HttpClient http, Supplier<String> accessToken) {
+        this.baseUri = baseUri;
+        this.http = http;
+        this.accessToken = Optional.of(accessToken);
+    }
+
+    /** A client for the same API that sends the supplied access token as a bearer token with every request. */
+    public ApiClient withAccessToken(Supplier<String> token) {
+        return new ApiClient(baseUri, http, token);
     }
 
     /** Reads the resource at the path below the base URL. */
@@ -85,7 +100,11 @@ public final class ApiClient {
 
     private HttpRequest.Builder request(String path) {
         String relative = path.startsWith("/") ? path.substring(1) : path;
-        return HttpRequest.newBuilder(baseUri.resolve(relative)).timeout(REQUEST_TIMEOUT).header("Accept", JSON);
+        HttpRequest.Builder request = HttpRequest.newBuilder(baseUri.resolve(relative))
+                .timeout(REQUEST_TIMEOUT)
+                .header("Accept", JSON);
+        accessToken.ifPresent(token -> request.header("Authorization", "Bearer " + token.get()));
+        return request;
     }
 
     private JsonNode send(HttpRequest.Builder request) {

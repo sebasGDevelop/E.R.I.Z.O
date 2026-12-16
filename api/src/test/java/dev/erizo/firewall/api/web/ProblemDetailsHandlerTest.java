@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,7 +29,9 @@ import dev.erizo.firewall.community.DuplicateDailyMatchException;
 import dev.erizo.firewall.community.MatchNotDraftException;
 import dev.erizo.firewall.community.UnknownAgentException;
 import dev.erizo.firewall.content.UnknownMapException;
+import dev.erizo.firewall.api.security.JwtConfiguration;
 import dev.erizo.firewall.api.security.SecurityConfig;
+import dev.erizo.firewall.api.security.SessionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +43,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 @WebMvcTest
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfiguration.class})
 class ProblemDetailsHandlerTest {
 
     private static final String DAILY_MATCH = """
@@ -71,9 +74,11 @@ class ProblemDetailsHandlerTest {
     private DeleteDraftMatchUseCase deleteDraftMatch;
     @MockitoBean
     private GetLeaderboardPageUseCase leaderboards;
+    @MockitoBean
+    private SessionService sessions;
 
     private ResultActions perform(MockHttpServletRequestBuilder request) throws Exception {
-        return mvc.perform(request.accept(MediaType.APPLICATION_JSON));
+        return mvc.perform(request.accept(MediaType.APPLICATION_JSON).with(jwt().jwt(token -> token.subject("agent-1"))));
     }
 
     private static MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {
@@ -196,7 +201,7 @@ class ProblemDetailsHandlerTest {
     void aliasTaken_isAConflict() throws Exception {
         given(registerAgent.register(any(), any())).willThrow(new AliasTakenException("Alias already taken: Agent Yam"));
 
-        perform(json(post("/api/v1/agents"), "{\"alias\":\"Agent Yam\"}"))
+        perform(json(post("/api/v1/agents"), "{\"alias\":\"Agent Yam\",\"password\":\"long-enough-secret\"}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.type").value("/problems/alias-taken"));
     }
