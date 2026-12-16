@@ -129,7 +129,8 @@ paths:
         - bearerAuth: []
       summary: Record that the agent is playing
       description: |
-        The client sends a heartbeat about once a minute while the agent plays. The time between
+        The client sends a heartbeat about once a minute while the agent plays; more than 2 a minute
+        answer 429. The time between
         two heartbeats counts as active playtime only when they are at most 2 minutes apart; a
         longer gap is a break and is not counted.
       parameters:
@@ -141,6 +142,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '404':
           $ref: '#/components/responses/NotFound'
   /agents/{agentId}/achievements:
@@ -383,7 +386,7 @@ paths:
         Replays the match on the match validator before storing it: `validated` when the replay reaches
         the claimed score, rejected with 422 when it does not or a command is illegal (a tower off a build
         spot, a wave called when the rules do not allow it), and `pending-validation` while the validator
-        cannot be reached. A daily
+        cannot be reached. An agent submits at most 10 matches an hour; more answer 429. A daily
         match must use the level and seed of today's challenge, and an agent submits at most one
         daily match per day. Retrying with the same `Idempotency-Key` returns the match already
         stored instead of a second copy.
@@ -447,6 +450,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -749,6 +754,24 @@ components:
             title: Match rejected
             status: 422
             detail: The replay scored 5100, not the claimed 5932
+            instance: /api/v1/matches
+    TooManyRequests:
+      description: The agent sent more requests than its limit allows; `Retry-After` says when to try again.
+      headers:
+        Retry-After:
+          description: Seconds to wait before the next attempt.
+          schema:
+            type: integer
+            format: int32
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/too-many-requests
+            title: Too many requests
+            status: 429
+            detail: At most 10 matches per hour
             instance: /api/v1/matches
   schemas:
     Problem:

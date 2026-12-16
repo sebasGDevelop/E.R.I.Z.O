@@ -15,6 +15,7 @@ public enum ProblemType {
     DUPLICATE_DAILY_MATCH("duplicate-daily-match", "Daily match already submitted", HttpStatus.CONFLICT),
     MATCH_NOT_DRAFT("match-not-draft", "Match is not a draft", HttpStatus.CONFLICT),
     MATCH_REJECTED("match-rejected", "Match rejected", HttpStatus.UNPROCESSABLE_ENTITY),
+    TOO_MANY_REQUESTS("too-many-requests", "Too many requests", HttpStatus.TOO_MANY_REQUESTS),
     INTERNAL_ERROR("internal-error", "Internal error", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private static final String BASE = "/problems/";

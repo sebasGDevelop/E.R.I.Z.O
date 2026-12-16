@@ -150,7 +150,9 @@ Agents register with `POST /agents` (alias, optional group and a password of 8 t
 characters) and log in with `POST /sessions`, which returns a 15-minute access token and a
 7-day refresh token. Every refresh through `POST /sessions/refresh` uses up the refresh token
 and returns a new pair. The profile, heartbeats, unlocked achievements and matches need the
-access token as `Authorization: Bearer <token>`. Set `JWT_SECRET` (at least 32 bytes) to keep
+access token as `Authorization: Bearer <token>` and belong only to their agent. Each agent may
+send 2 heartbeats a minute and submit 10 matches an hour; beyond that the API answers 429
+with `Retry-After`. Set `JWT_SECRET` (at least 32 bytes) to keep
 tokens valid across restarts; without it each run signs with a random key.
 
 `api/postman/tuberculos-vs-plagas.postman_collection.json` tests every operation against a

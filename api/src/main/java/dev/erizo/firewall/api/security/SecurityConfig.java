@@ -1,7 +1,9 @@
 package dev.erizo.firewall.api.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Clock;
 import java.time.Duration;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -11,12 +13,13 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 
 /**
  * Stateless HTTPS-only security for the API: HSTS and the browser security headers on every answer, public
- * content and leaderboards, and a JWT access token for everything that belongs to an agent.
+ * content and leaderboards, a JWT access token for everything that belongs to an agent and per-agent rate limits.
  */
 @Configuration
 @EnableWebSecurity
@@ -26,7 +29,8 @@ public class SecurityConfig {
     private static final long HSTS_MAX_AGE_SECONDS = Duration.ofDays(365).toSeconds();
 
     @Bean
-    SecurityFilterChain apiSecurity(HttpSecurity http, ObjectMapper json) throws Exception {
+    SecurityFilterChain apiSecurity(HttpSecurity http, ObjectMapper json, ObjectProvider<Clock> clock)
+            throws Exception {
         ProblemAuthenticationEntryPoint unauthorized = new ProblemAuthenticationEntryPoint(json);
         http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -41,7 +45,9 @@ public class SecurityConfig {
                 .oauth2ResourceServer(server -> server
                         .jwt(Customizer.withDefaults())
                         .authenticationEntryPoint(unauthorized))
-                .exceptionHandling(failures -> failures.authenticationEntryPoint(unauthorized));
+                .exceptionHandling(failures -> failures.authenticationEntryPoint(unauthorized))
+                .addFilterAfter(new RateLimitFilter(clock.getIfAvailable(Clock::systemUTC), json),
+                        BearerTokenAuthenticationFilter.class);
         return http.build();
     }
 
