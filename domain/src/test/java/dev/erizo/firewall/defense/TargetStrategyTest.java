@@ -82,6 +82,28 @@ class TargetStrategyTest {
     }
 
     @Test
+    void strongestTarget_whenHealthTied_breaksByLowestId() {
+        Enemy higherId = Enemy.spawn(new EnemyId(9), EnemyKind.TROJY);
+        Enemy lowerId = Enemy.spawn(new EnemyId(2), EnemyKind.TROJY);
+
+        Enemy chosen = new StrongestTarget()
+                .choose(List.of(higherId, lowerId), new GridPosition(0, 1), straightPath()).orElseThrow();
+
+        assertThat(chosen).isEqualTo(lowerId);
+    }
+
+    @Test
+    void closestTarget_whenDistanceTied_breaksByLowestId() {
+        Enemy higherId = walked(9, EnemyKind.WORMY, 10);
+        Enemy lowerId = walked(2, EnemyKind.WORMY, 10);
+
+        Enemy chosen = new ClosestTarget()
+                .choose(List.of(higherId, lowerId), new GridPosition(1, 0), straightPath()).orElseThrow();
+
+        assertThat(chosen).isEqualTo(lowerId);
+    }
+
+    @Test
     void choose_whenNoCandidates_isEmpty() {
         assertThat(new FirstTarget().choose(List.of(), new GridPosition(0, 1), straightPath()))
                 .isEmpty();

@@ -67,6 +67,16 @@ class TowerEffectsTest {
     }
 
     @Test
+    void tickTowers_whenEnemyExactlyAtTheRangeEdge_dealsDamage() {
+        match.placeTower(TowerKind.SPIKE_WALL, new GridPosition(3, 2));
+        Enemy wormy = enemyAtTile(1, EnemyKind.WORMY, 3);
+
+        match.tickTowers();
+
+        assertThat(wormy.health()).isEqualTo(6 - 3);
+    }
+
+    @Test
     void tickTowers_whenEnemyDisguised_spikeWallDoesNotDamageIt() {
         match.placeTower(TowerKind.SPIKE_WALL, new GridPosition(3, 1));
         Enemy phisher = enemyAtTile(1, EnemyKind.PHISHER, 3);
