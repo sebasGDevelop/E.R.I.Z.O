@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>OpenAtPathFraction.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package dev.erizo.firewall.defense;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Collections;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** Opens an enemy once it passes the given fraction of the path, replacing it with its cargo. */</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>public record OpenAtPathFraction(double fraction, EnemyKind spawnType, int count) implements SpawnTrigger {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public OpenAtPathFraction {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        if (fraction &#60;= 0 || fraction &#62;= 1) {</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Path fraction must be between 0 and 1&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        if (count &#60;= 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Cargo count must be positive&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean holdsFor(Enemy enemy, EnemyPath path) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_20'/>
+20
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_20'>3</a>
+<span>
+
+1. holdsFor : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. holdsFor : replaced boolean return with true for dev/erizo/firewall/defense/OpenAtPathFraction::holdsFor &rarr; KILLED<br/>
+
+3. holdsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return enemy.pathProgress(path) &#62; fraction;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public List&#60;EnemyKind&#62; releasedFrom(Enemy source) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_25'/>
+25
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_25'>1</a>
+<span>
+
+1. releasedFrom : replaced return value with Collections.emptyList for dev/erizo/firewall/defense/OpenAtPathFraction::releasedFrom &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Collections.nCopies(count, spawnType);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean removesSource() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_30'>1</a>
+<span>
+
+1. removesSource : replaced boolean return with false for dev/erizo/firewall/defense/OpenAtPathFraction::removesSource &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return true;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@67536ae0_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@67536ae0_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_20'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>holdsFor<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>holdsFor<br/><b>Killed by : </b>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()]</span></span> replaced boolean return with true for dev/erizo/firewall/defense/OpenAtPathFraction::holdsFor &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>holdsFor<br/><b>Killed by : </b>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@67536ae0_25'>25</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_25'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>releasedFrom<br/><b>Killed by : </b>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()]</span></span> replaced return value with Collections.emptyList for dev/erizo/firewall/defense/OpenAtPathFraction::releasedFrom &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@67536ae0_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@67536ae0_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removesSource<br/><b>Killed by : </b>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()]</span></span> replaced boolean return with false for dev/erizo/firewall/defense/OpenAtPathFraction::removesSource &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_paysNoBounty()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_releasesTwoWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_keepsTheWormyInItsWave()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyDisinfectedBeforeHalfThePath_releasesNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_placesTheWormyAtItsPosition()] (3 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersWhileTheLensCoolsDown_stillRevealsIt()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_afterEveryWaveIsCleared_staysOnTheLastWave()] (16 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withManyLeaks_endsTheMatchAsLost()] (47 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:commandsIssuedLiveTickByTick_reachTheSameResultAsTheirReplay()] (24 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_overwhelmingWaveWithoutTowers_matchesRecordedResult()] (61 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterEveryWaveIsCleared_isZero()] (46 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay()] (71 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_twoMixedWavesWithUpgradeAndSell_matchesRecordedResult()] (90 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:playedToTheEnd_reachesTheReplayResult()] (286 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

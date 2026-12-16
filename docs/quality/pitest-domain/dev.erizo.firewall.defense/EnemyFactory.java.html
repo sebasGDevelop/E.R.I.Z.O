@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>EnemyFactory.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package dev.erizo.firewall.defense;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import dev.erizo.firewall.shared.EnemyId;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** Creates enemies from content type ids, assigning each a match-unique id. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class EnemyFactory {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private long nextId;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public EnemyFactory() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.nextId = 1;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Creates an enemy for the given content type id in the first wave, rejecting an unknown type. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Enemy create(String enemyType) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_16'>1</a>
+<span>
+
+1. create : replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::create &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return create(enemyType, 1);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Creates an enemy for the given content type id belonging to the given wave. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Enemy create(String enemyType, int waveNumber) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        EnemyKind kind = EnemyKind.fromContentId(enemyType);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_22'/>
+22
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_22'>2</a>
+<span>
+
+1. create : Replaced long addition with subtraction &rarr; SURVIVED<br/>
+
+2. create : replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::create &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return Enemy.spawn(new EnemyId(nextId++), kind, waveNumber);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Creates an enemy of the given kind released by the source, where it stands and in its wave. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Enemy releaseFrom(Enemy source, EnemyKind kind) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_27'/>
+27
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_27'>2</a>
+<span>
+
+1. releaseFrom : Replaced long addition with subtraction &rarr; SURVIVED<br/>
+
+2. releaseFrom : replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::releaseFrom &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return Enemy.releasedBy(new EnemyId(nextId++), kind, source);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@18b74ea_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@18b74ea_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>create<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyFactoryTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyFactoryTest]/[method:create_forKnownType_producesEnemyOfThatKind()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::create &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@18b74ea_22'>22</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_22'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>create<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyFactoryTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyFactoryTest]/[method:create_forKnownType_producesEnemyOfThatKind()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::create &rarr; KILLED</p> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>create<br/><b>Killed by : </b>none</span></span> Replaced long addition with subtraction &rarr; SURVIVED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@18b74ea_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@18b74ea_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>releaseFrom<br/><b>Killed by : </b>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyFactory::releaseFrom &rarr; KILLED</p> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>releaseFrom<br/><b>Killed by : </b>none</span></span> Replaced long addition with subtraction &rarr; SURVIVED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_paysNoBounty()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_longAfterDuplicating_keepsOneCopyPerOriginalWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_releasesTwoWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_placesTheCopyAtItsPosition()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_keepsTheWormyInItsWave()] (2 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_duringBuildTimeBeforeWaveTwo_paysForTheWholeSecondsSaved()] (4 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged60Ticks_addsOneWormy()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_givesTheCopyItsOwnId()] (4 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_placesTheWormyAtItsPosition()] (3 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_keepsTheCopyInTheSameWave()] (10 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advance_overTwoWaves_clearsEachWaveOnceInOrder()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveCalledWhenThePlayerCallsAWave()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_callingWaveOne_paysNoBonus()] (20 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandCallingAWaveWhenNoneCanBeCalled_isRejected()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withNoTowers_losesNodeIntegrityToLeaks()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:ticker_withOneWormyWaveAndNoDefense_leaksTheWormy()] (25 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withManyLeaks_endsTheMatchAsLost()] (47 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_overwhelmingWaveWithoutTowers_matchesRecordedResult()] (61 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_swarmAgainstTrafficValve_matchesRecordedResult()] (49 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:swarmIssuedLive_reachesTheSameResultAsItsReplay()] (54 ms)</li><li>dev.erizo.firewall.content.WaveSourceExtensionTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.content.WaveSourceExtensionTest]/[method:newWaveSource_drivesAMatch_withoutEditingExistingClasses()] (68 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay()] (71 ms)</li><li>dev.erizo.firewall.defense.EnemyFactoryTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyFactoryTest]/[method:create_forKnownType_producesEnemyOfThatKind()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyFactoryTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyFactoryTest]/[method:create_twice_assignsDistinctIds()] (2 ms)</li><li>dev.erizo.firewall.defense.WaveBuilderTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveBuilderTest]/[method:spawnAt_releasesEnemyAtEachInterval()] (0 ms)</li><li>dev.erizo.firewall.defense.WaveBuilderTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveBuilderTest]/[method:spawnAt_createsEnemyOfDefinedType()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveBuilderTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveBuilderTest]/[method:spawnAt_releasesEnemyAtGroupDelay()] (3 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:spawnDue_onceBuildTimeBeforeWaveOneHasPassed_spawnsTheWave()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:canCallNext_afterTheLastWaveHasSpawned_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callNext_whenNoWaveCanBeCalled_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:canCallNext_whileEnemiesLinger_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_whileEnemiesLinger_isSixty()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveAtTheStart_bringsTheFirstWaveForwardWithNoBonus()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesNodeDamagedWhenEnemyLeaks()] (12 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_keepsNodeIntact()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_clearsTheWave()] (13 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesEnemyDisinfectedWhenTowerClearsIt()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesTowerPlacedForEachPlacement()] (15 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveClearedWhenWaveEnds()] (21 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_afterEveryWaveIsCleared_staysOnTheLastWave()] (16 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_sameSeedWavesAndCommands_reachesSameResult()] (23 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:commandsIssuedLiveTickByTick_reachTheSameResultAsTheirReplay()] (24 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_rightAfterAWaveIsCleared_countsDownTheBuildTime()] (43 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterEveryWaveIsCleared_isZero()] (46 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_fillsScoreFromFinalState()] (51 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_twoMixedWavesWithUpgradeAndSell_matchesRecordedResult()] (90 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:playedToTheEnd_reachesTheReplayResult()] (286 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

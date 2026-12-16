@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>NodeIntegrity.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package dev.erizo.firewall.defense;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** The Central Node&#39;s remaining integrity, lost when enemies leak through. */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public record NodeIntegrity(int value) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int STARTING_VALUE = 20;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public NodeIntegrity {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        if (value &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Node integrity cannot be negative&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** The full node integrity at the start of a match. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static NodeIntegrity full() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_16'>1</a>
+<span>
+
+1. full : replaced return value with null for dev/erizo/firewall/defense/NodeIntegrity::full &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new NodeIntegrity(STARTING_VALUE);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Returns the integrity after an enemy leaks the given amount, floored at zero. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public NodeIntegrity subtract(int leak) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_21'/>
+21
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_21'>2</a>
+<span>
+
+1. subtract : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. subtract : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (leak &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Leak cannot be negative&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_24'/>
+24
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_24'>2</a>
+<span>
+
+1. subtract : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+2. subtract : replaced return value with null for dev/erizo/firewall/defense/NodeIntegrity::subtract &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new NodeIntegrity(Math.max(0, value - leak));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Tells whether the node has fallen, ending the match as lost. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean isBreached() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_29'>2</a>
+<span>
+
+1. isBreached : negated conditional &rarr; KILLED<br/>
+
+2. isBreached : replaced boolean return with true for dev/erizo/firewall/defense/NodeIntegrity::isBreached &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return value == 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e351d7_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e351d7_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>full<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenEnemyLeaks_reducesByLeak()]</span></span> replaced return value with null for dev/erizo/firewall/defense/NodeIntegrity::full &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e351d7_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_21'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>subtract<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>subtract<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenEnemyLeaks_reducesByLeak()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e351d7_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_24'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>subtract<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenEnemyLeaks_reducesByLeak()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>subtract<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenEnemyLeaks_reducesByLeak()]</span></span> replaced return value with null for dev/erizo/firewall/defense/NodeIntegrity::subtract &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e351d7_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e351d7_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isBreached<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:isBreached_whenValueAboveZero_isFalse()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isBreached<br/><b>Killed by : </b>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:isBreached_whenValueAboveZero_isFalse()]</span></span> replaced boolean return with true for dev/erizo/firewall/defense/NodeIntegrity::isBreached &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenEnemyLeaks_reducesByLeak()] (0 ms)</li><li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenLeakExceedsValue_floorsAtZero()] (1 ms)</li><li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:subtract_whenLeakNegative_throws()] (3 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_duringBuildTimeBeforeWaveTwo_paysForTheWholeSecondsSaved()] (4 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advance_overTwoWaves_clearsEachWaveOnceInOrder()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesNodeDamagedWhenEnemyLeaks()] (12 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveCalledWhenThePlayerCallsAWave()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_callingWaveOne_paysNoBonus()] (20 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandCallingAWaveWhenNoneCanBeCalled_isRejected()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withNoTowers_losesNodeIntegrityToLeaks()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_afterEveryWaveIsCleared_staysOnTheLastWave()] (16 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:ticker_withOneWormyWaveAndNoDefense_leaksTheWormy()] (25 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withManyLeaks_endsTheMatchAsLost()] (47 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:commandsIssuedLiveTickByTick_reachTheSameResultAsTheirReplay()] (24 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_overwhelmingWaveWithoutTowers_matchesRecordedResult()] (61 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_swarmAgainstTrafficValve_matchesRecordedResult()] (49 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterEveryWaveIsCleared_isZero()] (46 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:swarmIssuedLive_reachesTheSameResultAsItsReplay()] (54 ms)</li><li>dev.erizo.firewall.content.WaveSourceExtensionTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.content.WaveSourceExtensionTest]/[method:newWaveSource_drivesAMatch_withoutEditingExistingClasses()] (68 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay()] (71 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_twoMixedWavesWithUpgradeAndSell_matchesRecordedResult()] (90 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:playedToTheEnd_reachesTheReplayResult()] (286 ms)</li><li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:full_atMatchStart_isTwenty()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_pathTile_isFalse()] (0 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:hasActiveEnemiesOfWave_tellsTheWavesApart()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_freeAffordableBuildTile_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:spawnDue_duringBuildTimeBeforeWaveOne_spawnsNothing()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_outsideTheMap_isFalse()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_affordableUpgrade_isTrue()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:isOver_atStart_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_removesTowerFromField()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_atStart_isTheFirstWave()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_atTheStart_isTheBuildTimeBeforeWaveOne()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_afterTheTowerOnItIsSold_isTrue()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_unaffordableKind_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_occupiedTile_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:placeTowerCommand_placesTheTower()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseCost()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_unaffordableUpgrade_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseAndUpgrades()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:changeTargetCommand_retargetsTheTowerOnTheTile()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTile_subtractsCostFromBits()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_thirdUpgrade_isRejected()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:sellTowerCommand_removesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:spawnDue_onceBuildTimeBeforeWaveOneHasPassed_spawnsTheWave()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_blockedTile_isFalse()] (13 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterOneTick_countsDownFromTheBuildTime()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:rewardDisinfect_whenEnemyDisinfected_addsBounty()] (4 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:canCallNext_afterTheLastWaveHasSpawned_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTileWithBits_createsTower()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:advance_commandForALaterTick_waitsForThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_twice_assignsDistinctIds()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onOccupiedTile_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_subtractsUpgradeCost()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advanceEnemies_resolvingWaveOneWhileWaveTwoRuns_clearsOnlyWaveOne()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callNext_whenNoWaveCanBeCalled_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOutsideTheMap_isRejectedAsAPlacementError()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_atTheUpgradeLimit_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_whenNotOnField_isRejected()] (8 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:canCallNext_whileEnemiesLinger_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advanceEnemies_resolvingWaveOneWhileWaveTwoRuns_leavesWaveTwoActive()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:upgradeTowerCommand_upgradesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_extendsFiringRange()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_onceTheFirstWaveHasSpawned_isZero()] (6 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveAtTheStart_keepsTheStartingBits()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOnThePath_isRejectedAsAPlacementError()] (6 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenHoneypotLures_slowsEnemyInRange()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:advance_runsOneTick()] (10 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyDisguised_spikeWallDoesNotDamageIt()] (0 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onNonBuildTile_isRejected()] (15 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:towerAt_afterPlacement_findsTower()] (11 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_whileEnemiesLinger_isSixty()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyOutOfRange_dealsNoDamage()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenTrafficValveFires_damagesSwarmMember()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallOnCooldown_doesNotFireNextTick()] (0 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:changeTarget_whenStrategyReplaced_firesByNewStrategy()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_emptyTile_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_withStartingBits_startsWithThem()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:doubleShot_firesTwiceInOneCooldown()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:advance_appliesCommandRecordedForTheCurrentTick()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallReady_dealsDamageToTarget()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_onStraightCable_acceptsATowerOnABuildSpot()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveAtTheStart_bringsTheFirstWaveForwardWithNoBonus()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged59Ticks_addsNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_paysNoBounty()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_releasesTwoWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_longAfterDuplicating_keepsOneCopyPerOriginalWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_placesTheCopyAtItsPosition()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_keepsTheWormyInItsWave()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyDisinfectedBeforeHalfThePath_releasesNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged60Ticks_addsOneWormy()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDisinfectedBefore60Ticks_addsNothing()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_givesTheCopyItsOwnId()] (4 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_placesTheWormyAtItsPosition()] (3 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_whenPhisherEntersScannerLensRange_keepsItDisguisedThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_keepsTheCopyInTheSameWave()] (10 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_withOnlyASpikeWallInRange_keepsThePhisherDisguised()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_revealsItForTheNextTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_dealsNoDamageThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:advanceEnemies_afterTheRevealedPhisherLeavesLensRange_keepsItRevealed()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_onTheTickAfterTheReveal_damagesThePhisher()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersWhileTheLensCoolsDown_stillRevealsIt()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_keepsNodeIntact()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_clearsTheWave()] (13 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesEnemyDisinfectedWhenTowerClearsIt()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesTowerPlacedForEachPlacement()] (15 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveClearedWhenWaveEnds()] (21 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_sameSeedWavesAndCommands_reachesSameResult()] (23 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_rightAfterAWaveIsCleared_countsDownTheBuildTime()] (43 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_fillsScoreFromFinalState()] (51 ms)</li><li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:isBreached_whenValueAboveZero_isFalse()] (0 ms)</li><li>dev.erizo.firewall.defense.NodeIntegrityTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.NodeIntegrityTest]/[method:isBreached_whenValueZero_isTrue()] (1 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

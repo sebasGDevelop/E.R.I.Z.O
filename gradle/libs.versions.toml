@@ -10,7 +10,7 @@ okhttp = "4.12.0"
 jackson = "2.17.1"
 jacoco = "0.8.12"
 pitest = "1.15.0"
-pitest-plugin = "1.15.0"
+pitest-plugin = "1.19.0"
 pitest-junit5 = "1.2.1"
 foojay-resolver = "0.9.0"
 

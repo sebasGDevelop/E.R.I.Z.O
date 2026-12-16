@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>MapLayout.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package dev.erizo.firewall.defense;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import dev.erizo.firewall.shared.GridPosition;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** A fixed 12x8 grid of tiles that enemies walk and towers are built on. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class MapLayout {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int WIDTH = 12;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int HEIGHT = 8;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final TileType[][] tiles;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private MapLayout(TileType[][] tiles) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.tiles = tiles;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Builds a map from rows of tiles, top row first, rejecting a wrong size or null cell. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static MapLayout fromRows(List&#60;List&#60;TileType&#62;&#62; rows) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_20'>2</a>
+<span>
+
+1. fromRows : negated conditional &rarr; KILLED<br/>
+
+2. fromRows : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (rows == null || rows.size() != HEIGHT) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Map must have exactly &#34; + HEIGHT + &#34; rows&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        TileType[][] grid = new TileType[HEIGHT][WIDTH];</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_24'/>
+24
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_24'>2</a>
+<span>
+
+1. fromRows : changed conditional boundary &rarr; KILLED<br/>
+
+2. fromRows : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        for (int y = 0; y &#60; HEIGHT; y++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            grid[y] = readRow(rows.get(y), y);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_27'>1</a>
+<span>
+
+1. fromRows : replaced return value with null for dev/erizo/firewall/defense/MapLayout::fromRows &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new MapLayout(grid);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static TileType[] readRow(List&#60;TileType&#62; row, int y) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_31'/>
+31
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_31'>2</a>
+<span>
+
+1. readRow : negated conditional &rarr; KILLED<br/>
+
+2. readRow : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (row == null || row.size() != WIDTH) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Row &#34; + y + &#34; must have exactly &#34; + WIDTH + &#34; tiles&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        TileType[] cells = new TileType[WIDTH];</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_35'>2</a>
+<span>
+
+1. readRow : changed conditional boundary &rarr; KILLED<br/>
+
+2. readRow : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        for (int x = 0; x &#60; WIDTH; x++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            cells[x] = requireTile(row.get(x), x, y);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_38'/>
+38
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_38'>1</a>
+<span>
+
+1. readRow : replaced return value with null for dev/erizo/firewall/defense/MapLayout::readRow &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return cells;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static TileType requireTile(TileType tile, int x, int y) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_42'/>
+42
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_42'>1</a>
+<span>
+
+1. requireTile : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (tile == null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Tile at (&#34; + x + &#34;, &#34; + y + &#34;) is missing&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_45'/>
+45
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_45'>1</a>
+<span>
+
+1. requireTile : replaced return value with null for dev/erizo/firewall/defense/MapLayout::requireTile &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return tile;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Returns the tile at the given position, rejecting an out-of-bounds position. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public TileType tileAt(GridPosition position) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_50'/>
+50
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_50'>1</a>
+<span>
+
+1. tileAt : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!contains(position)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Position &#34; + position + &#34; is outside the map&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_53'/>
+53
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_53'>1</a>
+<span>
+
+1. tileAt : replaced return value with null for dev/erizo/firewall/defense/MapLayout::tileAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return tiles[position.y()][position.x()];</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Tells whether the position lies inside the grid. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean contains(GridPosition position) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_58'/>
+58
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_58'>3</a>
+<span>
+
+1. contains : negated conditional &rarr; KILLED<br/>
+
+2. contains : changed conditional boundary &rarr; KILLED<br/>
+
+3. contains : replaced boolean return with true for dev/erizo/firewall/defense/MapLayout::contains &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return position.x() &#62;= 0</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_59'/>
+59
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_59'>2</a>
+<span>
+
+1. contains : changed conditional boundary &rarr; KILLED<br/>
+
+2. contains : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                &#38;&#38; position.x() &#60; WIDTH</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_60'/>
+60
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_60'>2</a>
+<span>
+
+1. contains : changed conditional boundary &rarr; KILLED<br/>
+
+2. contains : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                &#38;&#38; position.y() &#62;= 0</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_61'/>
+61
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_61'>2</a>
+<span>
+
+1. contains : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. contains : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                &#38;&#38; position.y() &#60; HEIGHT;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int width() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_65'/>
+65
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_65'>1</a>
+<span>
+
+1. width : replaced int return with 0 for dev/erizo/firewall/defense/MapLayout::width &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return WIDTH;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int height() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_69'/>
+69
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_69'>1</a>
+<span>
+
+1. height : replaced int return with 0 for dev/erizo/firewall/defense/MapLayout::height &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return HEIGHT;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1c3259fa_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>fromRows<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>fromRows<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenRowCountWrong_throws()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_24'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>fromRows<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>fromRows<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenCellMissing_throws()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>fromRows<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> replaced return value with null for dev/erizo/firewall/defense/MapLayout::fromRows &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_31'>31</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_31'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>readRow<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>readRow<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>readRow<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>readRow<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenCellMissing_throws()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_38'>38</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_38'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>readRow<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenCellWasSet_returnsThatTile()]</span></span> replaced return value with null for dev/erizo/firewall/defense/MapLayout::readRow &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>requireTile<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_45'>45</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_45'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>requireTile<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenCellWasSet_returnsThatTile()]</span></span> replaced return value with null for dev/erizo/firewall/defense/MapLayout::requireTile &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_50'>50</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_50'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>tileAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenPositionOutsideGrid_throws()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_53'>53</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_53'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>tileAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenCellWasSet_returnsThatTile()]</span></span> replaced return value with null for dev/erizo/firewall/defense/MapLayout::tileAt &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_58'>58</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_58'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenPositionOutsideGrid_throws()]</span></span> replaced boolean return with true for dev/erizo/firewall/defense/MapLayout::contains &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_59'>59</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_59'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenPositionOutsideGrid_throws()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_60'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_61'>61</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_61'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()]</span></span> negated conditional &rarr; KILLED</p> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>contains<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_65'>65</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_65'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>width<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> replaced int return with 0 for dev/erizo/firewall/defense/MapLayout::width &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1c3259fa_69'>69</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1c3259fa_69'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>height<br/><b>Killed by : </b>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()]</span></span> replaced int return with 0 for dev/erizo/firewall/defense/MapLayout::height &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:contains_whenPositionInsideGrid_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenCellWasSet_returnsThatTile()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_pathTile_isFalse()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_freeAffordableBuildTile_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathDoesNotEndAtNode_throws()] (2 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()] (2 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:choose_whenNoCandidates_isEmpty()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyTest]/[method:positionOn_atSpawn_isPathStart()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathDoesNotStartAtSpawn_throws()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:reachesNode_whenDistanceAtLength_isTrue()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyTest]/[method:hasReachedNode_whenWalkedFullPath_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_affordableUpgrade_isTrue()] (0 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:firstTarget_whenProgressTied_breaksByLowestId()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_removesTowerFromField()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_afterTheTowerOnItIsSold_isTrue()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_unaffordableKind_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_occupiedTile_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:placeTowerCommand_placesTheTower()] (1 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:strongestTarget_picksEnemyWithHighestHealth()] (4 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseCost()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_unaffordableUpgrade_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_noNode_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_noBuildSpots_isRejected()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:length_whenPathSpansRow_equalsTileGaps()] (8 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:firstTarget_picksEnemyFarthestAlongPath()] (3 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:closestTarget_picksEnemyNearestTheTower()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseAndUpgrades()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceInterior_returnsThatTile()] (8 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:changeTargetCommand_retargetsTheTowerOnTheTile()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTile_subtractsCostFromBits()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_thirdUpgrade_isRejected()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:sellTowerCommand_removesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_blockedTile_isFalse()] (13 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:rewardDisinfect_whenEnemyDisinfected_addsBounty()] (4 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTileWithBits_createsTower()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_twice_assignsDistinctIds()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onOccupiedTile_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_subtractsUpgradeCost()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOutsideTheMap_isRejectedAsAPlacementError()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_atTheUpgradeLimit_isFalse()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_whenNotOnField_isRejected()] (8 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:upgradeTowerCommand_upgradesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_branchingPath_isRejectedAtTheFork()] (6 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_startingBitsBelowCheapestTower_isRejected()] (3 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_brokenPath_isRejectedAtTheDeadEnd()] (6 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_extendsFiringRange()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOnThePath_isRejectedAsAPlacementError()] (6 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_walksEveryPathTile()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenHoneypotLures_slowsEnemyInRange()] (1 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_buildsTheTileGrid()] (3 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_tracesThePathFromSpawnToNode()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyDisguised_spikeWallDoesNotDamageIt()] (0 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onNonBuildTile_isRejected()] (15 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:towerAt_afterPlacement_findsTower()] (11 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_whileEnemiesLinger_isSixty()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyOutOfRange_dealsNoDamage()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_pathTileOffThePath_isRejectedNamingTheTile()] (9 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:path_onStraightCable_runsElevenTiles()] (4 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenTrafficValveFires_damagesSwarmMember()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallOnCooldown_doesNotFireNextTick()] (0 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:changeTarget_whenStrategyReplaced_firesByNewStrategy()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_emptyTile_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_withStartingBits_startsWithThem()] (1 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_twoSpawns_isRejected()] (17 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:doubleShot_firesTwiceInOneCooldown()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_propOffSceneryTile_isRejectedNamingTheProp()] (8 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_buildSpotFarFromPath_isRejectedNamingTheSpot()] (12 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:advance_appliesCommandRecordedForTheCurrentTick()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallReady_dealsDamageToTarget()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_windingMap_movesOneTileAtATime()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_onStraightCable_acceptsATowerOnABuildSpot()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged59Ticks_addsNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_paysNoBounty()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_releasesTwoWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_longAfterDuplicating_keepsOneCopyPerOriginalWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_placesTheCopyAtItsPosition()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_keepsTheWormyInItsWave()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyDisinfectedBeforeHalfThePath_releasesNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged60Ticks_addsOneWormy()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDisinfectedBefore60Ticks_addsNothing()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_givesTheCopyItsOwnId()] (4 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_placesTheWormyAtItsPosition()] (3 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_whenPhisherEntersScannerLensRange_keepsItDisguisedThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_keepsTheCopyInTheSameWave()] (10 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_withOnlyASpikeWallInRange_keepsThePhisherDisguised()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_revealsItForTheNextTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_dealsNoDamageThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:advanceEnemies_afterTheRevealedPhisherLeavesLensRange_keepsItRevealed()] (1 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advance_overTwoWaves_clearsEachWaveOnceInOrder()] (7 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_onTheTickAfterTheReveal_damagesThePhisher()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersWhileTheLensCoolsDown_stillRevealsIt()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesNodeDamagedWhenEnemyLeaks()] (12 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_propOnSceneryTile_isAccepted()] (42 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveCalledWhenThePlayerCallsAWave()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_keepsNodeIntact()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_callingWaveOne_paysNoBonus()] (20 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_clearsTheWave()] (13 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesEnemyDisinfectedWhenTowerClearsIt()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesTowerPlacedForEachPlacement()] (15 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandCallingAWaveWhenNoneCanBeCalled_isRejected()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withNoTowers_losesNodeIntegrityToLeaks()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveClearedWhenWaveEnds()] (21 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_afterEveryWaveIsCleared_staysOnTheLastWave()] (16 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_sameSeedWavesAndCommands_reachesSameResult()] (23 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:ticker_withOneWormyWaveAndNoDefense_leaksTheWormy()] (25 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withManyLeaks_endsTheMatchAsLost()] (47 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:commandsIssuedLiveTickByTick_reachTheSameResultAsTheirReplay()] (24 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_rightAfterAWaveIsCleared_countsDownTheBuildTime()] (43 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_overwhelmingWaveWithoutTowers_matchesRecordedResult()] (61 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_swarmAgainstTrafficValve_matchesRecordedResult()] (49 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_fillsScoreFromFinalState()] (51 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterEveryWaveIsCleared_isZero()] (46 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:swarmIssuedLive_reachesTheSameResultAsItsReplay()] (54 ms)</li><li>dev.erizo.firewall.content.WaveSourceExtensionTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.content.WaveSourceExtensionTest]/[method:newWaveSource_drivesAMatch_withoutEditingExistingClasses()] (68 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay()] (71 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_twoMixedWavesWithUpgradeAndSell_matchesRecordedResult()] (90 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:playedToTheEnd_reachesTheReplayResult()] (286 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenRowCountWrong_throws()] (2 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:dimensions_whenBuilt_areTwelveByEight()] (1 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenCellMissing_throws()] (3 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:tileAt_whenPositionOutsideGrid_throws()] (3 ms)</li><li>dev.erizo.firewall.defense.MapLayoutTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapLayoutTest]/[method:fromRows_whenRowWidthWrong_throws()] (9 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathTooShort_throws()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canPlaceTower_outsideTheMap_isFalse()] (7 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>EnemyPath.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package dev.erizo.firewall.defense;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import dev.erizo.firewall.shared.GridPosition;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** The ordered walk from SPAWN to NODE, measured as a distance in tiles. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class EnemyPath {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final List&#60;GridPosition&#62; steps;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private EnemyPath(List&#60;GridPosition&#62; steps) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.steps = steps;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Builds a path over a map, rejecting one that is too short or does not run SPAWN to NODE. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static EnemyPath over(MapLayout map, List&#60;GridPosition&#62; steps) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_17'/>
+17
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_17'>3</a>
+<span>
+
+1. over : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. over : negated conditional &rarr; KILLED<br/>
+
+3. over : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (steps == null || steps.size() &#60; 2) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Path must have at least a spawn and a node&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_20'>1</a>
+<span>
+
+1. over : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (map.tileAt(steps.get(0)) != TileType.SPAWN) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Path must start at a SPAWN tile&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_23'/>
+23
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_23'>2</a>
+<span>
+
+1. over : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+2. over : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (map.tileAt(steps.get(steps.size() - 1)) != TileType.NODE) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new InvalidMapException(&#34;Path must end at a NODE tile&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_26'/>
+26
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_26'>1</a>
+<span>
+
+1. over : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::over &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new EnemyPath(List.copyOf(steps));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** The walkable length in tiles from spawn to node. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double length() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_31'/>
+31
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_31'>2</a>
+<span>
+
+1. length : replaced double return with 0.0d for dev/erizo/firewall/defense/EnemyPath::length &rarr; KILLED<br/>
+
+2. length : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return steps.size() - 1;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** The grid cell reached after walking the given distance, clamped to the path ends. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public GridPosition positionAt(double distance) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_36'/>
+36
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_36'>2</a>
+<span>
+
+1. positionAt : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. positionAt : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (distance &#60;= 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_37'/>
+37
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_37'>1</a>
+<span>
+
+1. positionAt : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return steps.get(0);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_39'/>
+39
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_39'>2</a>
+<span>
+
+1. positionAt : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. positionAt : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (distance &#62;= length()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_40'>2</a>
+<span>
+
+1. positionAt : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED<br/>
+
+2. positionAt : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return steps.get(steps.size() - 1);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_42'/>
+42
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_42'>1</a>
+<span>
+
+1. positionAt : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return steps.get((int) Math.floor(distance));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Tells whether the given distance has reached the node. */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean reachesNode(double distance) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_47'/>
+47
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_47'>3</a>
+<span>
+
+1. reachesNode : negated conditional &rarr; KILLED<br/>
+
+2. reachesNode : changed conditional boundary &rarr; KILLED<br/>
+
+3. reachesNode : replaced boolean return with true for dev/erizo/firewall/defense/EnemyPath::reachesNode &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return distance &#62;= length();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public GridPosition spawn() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_51'/>
+51
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_51'>1</a>
+<span>
+
+1. spawn : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::spawn &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return steps.get(0);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public GridPosition node() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_55'/>
+55
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_55'>2</a>
+<span>
+
+1. node : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+2. node : replaced return value with null for dev/erizo/firewall/defense/EnemyPath::node &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return steps.get(steps.size() - 1);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_17'>17</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_17'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>over<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>over<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::over &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_31'>31</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_31'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>length<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:length_whenPathSpansRow_equalsTileGaps()]</span></span> replaced double return with 0.0d for dev/erizo/firewall/defense/EnemyPath::length &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>length<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:length_whenPathSpansRow_equalsTileGaps()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_36'>36</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_36'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_37'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> negated conditional &rarr; KILLED</p> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>positionAt<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceInterior_returnsThatTile()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::positionAt &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_47'>47</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_47'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>reachesNode<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:reachesNode_whenDistanceAtLength_isTrue()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>reachesNode<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:reachesNode_whenDistanceAtLength_isTrue()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>reachesNode<br/><b>Killed by : </b>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advanceEnemies_resolvingWaveOneWhileWaveTwoRuns_leavesWaveTwoActive()]</span></span> replaced boolean return with true for dev/erizo/firewall/defense/EnemyPath::reachesNode &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_51'>51</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_51'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>spawn<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::spawn &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7ddd84b5_55'>55</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7ddd84b5_55'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>node<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>node<br/><b>Killed by : </b>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()]</span></span> replaced return value with null for dev/erizo/firewall/defense/EnemyPath::node &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceBeforeStart_returnsSpawn()] (2 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistancePastEnd_returnsNode()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:reachesNode_whenDistanceAtLength_isTrue()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:length_whenPathSpansRow_equalsTileGaps()] (8 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:positionAt_whenDistanceInterior_returnsThatTile()] (8 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:choose_whenNoCandidates_isEmpty()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyTest]/[method:positionOn_atSpawn_isPathStart()] (1 ms)</li><li>dev.erizo.firewall.defense.EnemyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyTest]/[method:hasReachedNode_whenWalkedFullPath_isTrue()] (1 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:firstTarget_whenProgressTied_breaksByLowestId()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_removesTowerFromField()] (0 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:placeTowerCommand_placesTheTower()] (1 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:strongestTarget_picksEnemyWithHighestHealth()] (4 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseCost()] (1 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:firstTarget_picksEnemyFarthestAlongPath()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_refundsSeventyPercentOfBaseAndUpgrades()] (1 ms)</li><li>dev.erizo.firewall.defense.TargetStrategyTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TargetStrategyTest]/[method:closestTarget_picksEnemyNearestTheTower()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:changeTargetCommand_retargetsTheTowerOnTheTile()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTile_subtractsCostFromBits()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_thirdUpgrade_isRejected()] (3 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:sellTowerCommand_removesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:rewardDisinfect_whenEnemyDisinfected_addsBounty()] (4 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onBuildTileWithBits_createsTower()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_subtractsUpgradeCost()] (1 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_withoutEnoughBits_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_twice_assignsDistinctIds()] (2 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onOccupiedTile_isRejected()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOutsideTheMap_isRejectedAsAPlacementError()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:sellTower_whenNotOnField_isRejected()] (8 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:upgradeTower_withExtendedRange_extendsFiringRange()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchCommandTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchCommandTest]/[method:upgradeTowerCommand_upgradesTheTowerOnTheTile()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandPlacingATowerOnThePath_isRejectedAsAPlacementError()] (6 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_walksEveryPathTile()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenHoneypotLures_slowsEnemyInRange()] (1 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_buildsTheTileGrid()] (3 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_validMap_tracesThePathFromSpawnToNode()] (3 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyDisguised_spikeWallDoesNotDamageIt()] (0 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:placeTower_onNonBuildTile_isRejected()] (15 ms)</li><li>dev.erizo.firewall.defense.DefenseMatchTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.DefenseMatchTest]/[method:towerAt_afterPlacement_findsTower()] (11 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenEnemyOutOfRange_dealsNoDamage()] (2 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_whileEnemiesLinger_isSixty()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:path_onStraightCable_runsElevenTiles()] (4 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenTrafficValveFires_damagesSwarmMember()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallOnCooldown_doesNotFireNextTick()] (0 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:changeTarget_whenStrategyReplaced_firesByNewStrategy()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchQueriesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchQueriesTest]/[method:canUpgradeTowerAt_emptyTile_isFalse()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_withStartingBits_startsWithThem()] (1 ms)</li><li>dev.erizo.firewall.defense.TowerUpgradeAndSellTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerUpgradeAndSellTest]/[method:doubleShot_firesTwiceInOneCooldown()] (2 ms)</li><li>dev.erizo.firewall.defense.TowerEffectsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TowerEffectsTest]/[method:tickTowers_whenSpikeWallReady_dealsDamageToTarget()] (2 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_windingMap_movesOneTileAtATime()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:match_onStraightCable_acceptsATowerOnABuildSpot()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged59Ticks_addsNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_removesIt()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_beforeTrojyPassesHalfThePath_keepsItClosed()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_paysNoBounty()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_60TicksAfterTrojyOpens_doesNotDuplicateItsWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyPassesHalfThePath_releasesTwoWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_longAfterDuplicating_keepsOneCopyPerOriginalWormy()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_placesTheCopyAtItsPosition()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyAged60Ticks_addsOneWormy()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_keepsTheWormyInItsWave()] (2 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyDisinfectedBeforeHalfThePath_releasesNothing()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDisinfectedBefore60Ticks_addsNothing()] (2 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_givesTheCopyItsOwnId()] (4 ms)</li><li>dev.erizo.firewall.defense.TrojyOpeningTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.TrojyOpeningTest]/[method:advanceEnemies_whenTrojyOpens_placesTheWormyAtItsPosition()] (3 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_whenPhisherEntersScannerLensRange_keepsItDisguisedThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.WormyDuplicationTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WormyDuplicationTest]/[method:advanceEnemies_whenWormyDuplicates_keepsTheCopyInTheSameWave()] (10 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_withOnlyASpikeWallInRange_keepsThePhisherDisguised()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_revealsItForTheNextTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersScannerLensRange_dealsNoDamageThatTick()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:advanceEnemies_afterTheRevealedPhisherLeavesLensRange_keepsItRevealed()] (1 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advance_overTwoWaves_clearsEachWaveOnceInOrder()] (7 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:tickTowers_onTheTickAfterTheReveal_damagesThePhisher()] (1 ms)</li><li>dev.erizo.firewall.defense.PhisherRevealTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.PhisherRevealTest]/[method:runTick_whenPhisherEntersWhileTheLensCoolsDown_stillRevealsIt()] (1 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesNodeDamagedWhenEnemyLeaks()] (12 ms)</li><li>dev.erizo.firewall.defense.MapTraceTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MapTraceTest]/[method:of_propOnSceneryTile_isAccepted()] (42 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveCalledWhenThePlayerCallsAWave()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_keepsNodeIntact()] (7 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_callingWaveOne_paysNoBonus()] (20 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_whenTowersStopEveryEnemy_clearsTheWave()] (13 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesEnemyDisinfectedWhenTowerClearsIt()] (14 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesTowerPlacedForEachPlacement()] (15 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_publishesWaveClearedWhenWaveEnds()] (21 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_commandCallingAWaveWhenNoneCanBeCalled_isRejected()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withNoTowers_losesNodeIntegrityToLeaks()] (37 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_sameSeedWavesAndCommands_reachesSameResult()] (23 ms)</li><li>dev.erizo.firewall.defense.MatchFixtureTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchFixtureTest]/[method:ticker_withOneWormyWaveAndNoDefense_leaksTheWormy()] (25 ms)</li><li>dev.erizo.firewall.defense.MatchReplayTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayTest]/[method:run_withManyLeaks_endsTheMatchAsLost()] (47 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_overwhelmingWaveWithoutTowers_matchesRecordedResult()] (61 ms)</li><li>dev.erizo.firewall.defense.MatchEventsTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchEventsTest]/[method:run_fillsScoreFromFinalState()] (51 ms)</li><li>dev.erizo.firewall.content.WaveSourceExtensionTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.content.WaveSourceExtensionTest]/[method:newWaveSource_drivesAMatch_withoutEditingExistingClasses()] (68 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:waveNumber_afterEveryWaveIsCleared_staysOnTheLastWave()] (16 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:commandsIssuedLiveTickByTick_reachTheSameResultAsTheirReplay()] (24 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_rightAfterAWaveIsCleared_countsDownTheBuildTime()] (43 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_swarmAgainstTrafficValve_matchesRecordedResult()] (49 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:buildTicksRemaining_afterEveryWaveIsCleared_isZero()] (46 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:swarmIssuedLive_reachesTheSameResultAsItsReplay()] (54 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveIssuedLiveTickByTick_reachesTheSameResultAsItsReplay()] (71 ms)</li><li>dev.erizo.firewall.defense.MatchReplayGoldenTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchReplayGoldenTest]/[method:run_twoMixedWavesWithUpgradeAndSell_matchesRecordedResult()] (90 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:playedToTheEnd_reachesTheReplayResult()] (286 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advanceEnemies_resolvingWaveOneWhileWaveTwoRuns_clearsOnlyWaveOne()] (1 ms)</li><li>dev.erizo.firewall.defense.OverlappingWavesTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.OverlappingWavesTest]/[method:advanceEnemies_resolvingWaveOneWhileWaveTwoRuns_leavesWaveTwoActive()] (2 ms)</li><li>dev.erizo.firewall.defense.MatchTickerTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.MatchTickerTest]/[method:callWaveAtTheStart_bringsTheFirstWaveForwardWithNoBonus()] (1 ms)</li><li>dev.erizo.firewall.defense.WaveScheduleTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.WaveScheduleTest]/[method:callBonus_duringBuildTimeBeforeWaveTwo_paysForTheWholeSecondsSaved()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathDoesNotEndAtNode_throws()] (2 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathDoesNotStartAtSpawn_throws()] (4 ms)</li><li>dev.erizo.firewall.defense.EnemyPathTest.[engine:junit-jupiter]/[class:dev.erizo.firewall.defense.EnemyPathTest]/[method:over_whenPathTooShort_throws()] (3 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>
