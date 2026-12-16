@@ -30,6 +30,7 @@ public final class ApiClient {
 
     private final URI baseUri;
     private final HttpClient http;
+    private final Duration requestTimeout;
     private final Optional<Supplier<String>> accessToken;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -40,24 +41,31 @@ public final class ApiClient {
 
     /** A client for the API rooted at the given base URL, such as https://localhost:8443/api/v1. */
     public ApiClient(String baseUrl, SSLContext tls) {
+        this(baseUrl, tls, REQUEST_TIMEOUT);
+    }
+
+    /** A client for the API at the base URL that gives up on any request taking longer than the timeout. */
+    public ApiClient(String baseUrl, SSLContext tls, Duration requestTimeout) {
         this.baseUri = URI.create(baseUrl.endsWith("/") ? baseUrl : baseUrl + "/");
         this.http = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(CONNECT_TIMEOUT)
                 .sslContext(tls)
                 .build();
+        this.requestTimeout = requestTimeout;
         this.accessToken = Optional.empty();
     }
 
-    private ApiClient(URI baseUri, HttpClient http, Supplier<String> accessToken) {
+    private ApiClient(URI baseUri, HttpClient http, Duration requestTimeout, Supplier<String> accessToken) {
         this.baseUri = baseUri;
         this.http = http;
+        this.requestTimeout = requestTimeout;
         this.accessToken = Optional.of(accessToken);
     }
 
     /** A client for the same API that sends the supplied access token as a bearer token with every request. */
     public ApiClient withAccessToken(Supplier<String> token) {
-        return new ApiClient(baseUri, http, token);
+        return new ApiClient(baseUri, http, requestTimeout, token);
     }
 
     /** Reads the resource at the path below the base URL. */
@@ -101,7 +109,7 @@ public final class ApiClient {
     private HttpRequest.Builder request(String path) {
         String relative = path.startsWith("/") ? path.substring(1) : path;
         HttpRequest.Builder request = HttpRequest.newBuilder(baseUri.resolve(relative))
-                .timeout(REQUEST_TIMEOUT)
+                .timeout(requestTimeout)
                 .header("Accept", JSON);
         accessToken.ifPresent(token -> request.header("Authorization", "Bearer " + token.get()));
         return request;

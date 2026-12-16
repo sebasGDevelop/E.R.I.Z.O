@@ -2,15 +2,19 @@ package dev.erizo.firewall.infrastructure.remote;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
+import okhttp3.mockwebserver.SocketPolicy;
 
 /** A MockWebServer that answers each path with a canned JSON response, for the HTTP adapter tests. */
 final class ApiStub implements AutoCloseable {
+
+    private static final Duration SHORT_TIMEOUT = Duration.ofMillis(300);
 
     private final MockWebServer server = new MockWebServer();
     private final Map<String, MockResponse> responses = new HashMap<>();
@@ -49,8 +53,18 @@ final class ApiStub implements AutoCloseable {
         return answer(path, json(200, body));
     }
 
+    /** Makes the path accept the request and never answer it. */
+    ApiStub silent(String path) {
+        return answer(path, new MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE));
+    }
+
     ApiClient client() {
         return new ApiClient(server.url("/api/v1").toString());
+    }
+
+    /** A client that gives up on a request after a fraction of a second. */
+    ApiClient impatientClient() {
+        return new ApiClient(server.url("/api/v1").toString(), TrustStores.systemDefault(), SHORT_TIMEOUT);
     }
 
     RecordedRequest takeRequest() {

@@ -137,4 +137,27 @@ class HttpContentSourcesTest {
         assertThatThrownBy(() -> new HttpWaveSource(api.client()).loadWaves("sunflower-field"))
                 .isInstanceOf(UnknownMapException.class);
     }
-}
+
+    @Test
+    void map_answerThatNeverComes_isUnavailable() {
+        api.silent("maps/root-cellar");
+
+        assertThatThrownBy(() -> new HttpMapSource(api.impatientClient()).map("root-cellar"))
+                .isInstanceOf(ApiUnavailableException.class);
+    }
+
+    @Test
+    void maps_answerThatNeverComes_isUnavailable() {
+        api.silent("maps");
+
+        assertThatThrownBy(() -> new HttpMapSource(api.impatientClient()).maps())
+                .isInstanceOf(ApiUnavailableException.class);
+    }
+
+    @Test
+    void loadWaves_answerThatNeverComes_isUnavailable() {
+        api.silent("maps/root-cellar/waves");
+
+        assertThatThrownBy(() -> new HttpWaveSource(api.impatientClient()).loadWaves("root-cellar"))
+                .isInstanceOf(ApiUnavailableException.class);
+    }}

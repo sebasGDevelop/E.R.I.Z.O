@@ -22,6 +22,7 @@ import dev.erizo.firewall.community.Profile;
 import dev.erizo.firewall.community.RankedEntry;
 import dev.erizo.firewall.community.RecordedCommand;
 import dev.erizo.firewall.community.UnknownAgentException;
+import dev.erizo.firewall.community.UnknownMatchException;
 import dev.erizo.firewall.defense.TowerKind;
 import dev.erizo.firewall.defense.UpgradeKind;
 import dev.erizo.firewall.shared.GridPosition;
@@ -190,4 +191,44 @@ class HttpCommunityRepositoriesTest {
         assertThatThrownBy(() -> new HttpProfileRepository(api.client()).profile("nobody"))
                 .isInstanceOf(UnknownAgentException.class);
     }
-}
+
+    @Test
+    void submit_answerThatNeverComes_isUnavailable() {
+        api.silent("matches");
+
+        assertThatThrownBy(() -> new HttpMatchRepository(api.impatientClient()).submit(SUBMISSION, Optional.empty()))
+                .isInstanceOf(ApiUnavailableException.class);
+    }
+
+    @Test
+    void find_answerThatNeverComes_isUnavailable() {
+        api.silent("matches/match-1");
+
+        assertThatThrownBy(() -> new HttpMatchRepository(api.impatientClient()).find("match-1"))
+                .isInstanceOf(ApiUnavailableException.class);
+    }
+
+    @Test
+    void deleteDraft_unknownMatch_isAnUnknownMatch() {
+        assertThatThrownBy(() -> new HttpMatchRepository(api.client()).deleteDraft("match-9"))
+                .isInstanceOf(UnknownMatchException.class);
+    }
+
+    @Test
+    void page_unknownLevel_keepsTheNotFoundProblem() {
+        api.answer("leaderboards/weekly/entries", problem(404, "unknown-map", "No such level"));
+
+        assertThatThrownBy(() -> new HttpLeaderboardRepository(api.client()).page(new LeaderboardQuery(
+                LeaderboardPeriod.WEEKLY, "sunflower-field", Optional.empty(), Optional.empty(), PageQuery.first())))
+                .isInstanceOf(ApiProblemException.class)
+                .hasMessage("No such level");
+    }
+
+    @Test
+    void page_answerThatNeverComes_isUnavailable() {
+        api.silent("leaderboards/weekly/entries");
+
+        assertThatThrownBy(() -> new HttpLeaderboardRepository(api.impatientClient()).page(new LeaderboardQuery(
+                LeaderboardPeriod.WEEKLY, "root-cellar", Optional.empty(), Optional.empty(), PageQuery.first())))
+                .isInstanceOf(ApiUnavailableException.class);
+    }}
