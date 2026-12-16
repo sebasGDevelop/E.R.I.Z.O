@@ -190,9 +190,12 @@ public final class DefenseMatch {
 
     /** Moves every active enemy one tick, banking bounties and leaks at the node. */
     public void advanceEnemies() {
+        List<Enemy> released = new ArrayList<>();
         for (Enemy enemy : enemies) {
             advanceEnemy(enemy);
+            released.addAll(releasedBy(enemy));
         }
+        enemies.addAll(released);
     }
 
     /** Adds a disinfected enemy's bounty to the player's bits. */
@@ -277,6 +280,13 @@ public final class DefenseMatch {
         if (enemy.hasReachedNode(path)) {
             leakAt(enemy);
         }
+    }
+
+    private List<Enemy> releasedBy(Enemy enemy) {
+        if (enemy.isResolved() || enemy.kind() != EnemyKind.WORMY || !enemy.isOriginal() || enemy.ageTicks() != 60) {
+            return List.of();
+        }
+        return List.of(enemyFactory.releaseFrom(enemy, EnemyKind.WORMY));
     }
 
     private void leakAt(Enemy enemy) {

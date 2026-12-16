@@ -90,7 +90,7 @@ class MatchReplayGoldenTest {
     void run_swarmAgainstTrafficValve_matchesRecordedResult() {
         MatchResult result = new MatchReplay(MAP, PATH, swarmWave()).run(SEED, valveOnly());
 
-        assertThat(result).isEqualTo(new MatchResult(1, 18, 42, 2342));
+        assertThat(result).isEqualTo(new MatchResult(1, 16, 42, 2142));
     }
 
     @Test

@@ -93,7 +93,7 @@ class MatchTickerTest {
     void swarmIssuedLive_reachesTheSameResultAsItsReplay() {
         MatchResult live = playLive(MatchReplayGoldenTest.swarmWave(), MatchReplayGoldenTest.valveOnly());
 
-        assertThat(live).isEqualTo(new MatchResult(1, 18, 42, 2342));
+        assertThat(live).isEqualTo(new MatchResult(1, 16, 42, 2142));
     }
 
     @Test

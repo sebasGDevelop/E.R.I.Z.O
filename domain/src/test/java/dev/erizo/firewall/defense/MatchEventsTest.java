@@ -147,7 +147,7 @@ class MatchEventsTest {
     void run_publishesNodeDamagedWhenEnemyLeaks() {
         CountingListener listener = new CountingListener();
         List<WaveDefinition> waves = List.of(
-                new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0))));
+                new WaveDefinition(1, List.of(new WaveGroupDefinition("phisher", 1, 0, 0))));
 
         runWith(listener, new CommandLog(), waves);
 

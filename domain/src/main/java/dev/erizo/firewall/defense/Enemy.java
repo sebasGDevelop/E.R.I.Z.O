@@ -9,25 +9,33 @@ public final class Enemy {
     private final EnemyId id;
     private final EnemyKind kind;
     private final int waveNumber;
+    private final boolean original;
     private int health;
+    private int ageTicks;
     private double progress;
     private EnemyState state;
     private boolean resolved;
 
-    private Enemy(EnemyId id, EnemyKind kind, int waveNumber, int health, EnemyState state) {
+    private Enemy(EnemyId id, EnemyKind kind, int waveNumber, boolean original, double progress) {
         this.id = id;
         this.kind = kind;
         this.waveNumber = waveNumber;
-        this.health = health;
-        this.progress = 0.0;
-        this.state = state;
+        this.original = original;
+        this.health = kind.stats().health();
+        this.ageTicks = 0;
+        this.progress = progress;
+        this.state = kind.startsDisguised() ? new DisguisedState() : new NormalState();
         this.resolved = false;
     }
 
     /** Creates an enemy of the given kind for the given wave, at the path start with full health. */
     public static Enemy spawn(EnemyId id, EnemyKind kind, int waveNumber) {
-        EnemyState initial = kind.startsDisguised() ? new DisguisedState() : new NormalState();
-        return new Enemy(id, kind, waveNumber, kind.stats().health(), initial);
+        return new Enemy(id, kind, waveNumber, true, 0.0);
+    }
+
+    /** Creates an enemy released by another one, in its wave and at its distance along the path. */
+    public static Enemy releasedBy(EnemyId id, EnemyKind kind, Enemy source) {
+        return new Enemy(id, kind, source.waveNumber, false, source.progress);
     }
 
     /** Creates an enemy of the given kind belonging to the first wave, for tests and setup. */
@@ -41,6 +49,7 @@ public final class Enemy {
             progress += kind.stats().speedTilesPerTick() * state.speedMultiplier();
         }
         state = state.afterTick();
+        ageTicks++;
     }
 
     /** Applies damage and disinfects the enemy when its health is spent. */
@@ -108,6 +117,16 @@ public final class Enemy {
 
     public int waveNumber() {
         return waveNumber;
+    }
+
+    /** Whether the enemy came from a wave rather than being released by another enemy. */
+    public boolean isOriginal() {
+        return original;
+    }
+
+    /** The ticks this enemy has been on the field. */
+    public int ageTicks() {
+        return ageTicks;
     }
 
     public int health() {

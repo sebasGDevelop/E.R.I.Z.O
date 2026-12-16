@@ -21,4 +21,9 @@ public final class EnemyFactory {
         EnemyKind kind = EnemyKind.fromContentId(enemyType);
         return Enemy.spawn(new EnemyId(nextId++), kind, waveNumber);
     }
+
+    /** Creates an enemy of the given kind released by the source, where it stands and in its wave. */
+    public Enemy releaseFrom(Enemy source, EnemyKind kind) {
+        return Enemy.releasedBy(new EnemyId(nextId++), kind, source);
+    }
 }
