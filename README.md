@@ -4,15 +4,15 @@
 
 Defiende la huerta con papa criolla, ibia, cubio y chugua. En cada nivel tienes ocho oleadas para impedir que los gusanos, escarabajos, gorgojos y avispas alcancen el núcleo azul.
 
-**[Descargar el juego portátil para Windows de 64 bits](https://github.com/sebasGDevelop/E.R.I.Z.O/releases/latest/download/Tuberculos-vs-Plagas.zip)**
+**[Descargar el instalador para Windows de 64 bits](https://github.com/sebasGDevelop/E.R.I.Z.O/releases/latest/download/Tuberculos-vs-Plagas-Setup.exe)**
 
 ## Cómo jugar
 
-1. Descarga el ZIP y selecciona **Extraer todo** en el Explorador de archivos.
-2. Abre la carpeta extraída y haz doble clic en **Tubérculos vs Plagas.exe**.
+1. Descarga y abre **Tuberculos-vs-Plagas-Setup.exe**.
+2. Completa la instalación y abre el acceso directo **Tubérculos vs Plagas** del escritorio o del menú Inicio.
 3. Pulsa **Jugar** y elige **El huerto**. El tutorial te guía durante la primera siembra.
 
-El juego incluye Java y se abre sin instalador. Mantén las carpetas `app` y `runtime` junto al ejecutable. Se requiere una tarjeta gráfica compatible con OpenGL 3.2.
+El instalador incluye Java y no necesita permisos de administrador. Si Windows SmartScreen aparece porque la versión aún no está firmada, selecciona **Más información** y **Ejecutar de todas formas**. Se requiere una tarjeta gráfica compatible con OpenGL 3.2.
 
 La campaña funciona sin conexión. Al ganar abres la siguiente huerta en todas las dificultades. El juego guarda en tu equipo las fichas de la enciclopedia, las estrellas y tu récord por nivel y dificultad.
 
@@ -36,9 +36,9 @@ En **Clásico** juegas las oleadas originales y puedes participar en la clasific
 
 ## Desarrollo
 
-Con el JDK 21, ejecuta `./gradlew :client:run` desde la raíz del proyecto. Para generar el ZIP portátil en Windows x64, configura `JAVA_HOME` con el JDK 21 de [Eclipse Temurin](https://github.com/adoptium/temurin21-binaries/releases) y ejecuta `.\gradlew.bat :client:windowsZip`. El resultado queda en `client/build/distributions/windows-x64/Tuberculos-vs-Plagas.zip`.
+Con el JDK 21, ejecuta `./gradlew :client:run` desde la raíz del proyecto. Para generar el instalador en Windows x64, instala el JDK 21 de [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=21) y [WiX Toolset 3.14](https://github.com/wixtoolset/wix3/releases), configura `JAVA_HOME` con Temurin y ejecuta `.\gradlew.bat :client:windowsInstaller`. El resultado queda en `client/build/distributions/windows-x64/Tuberculos-vs-Plagas-Setup.exe`. Puedes indicar otra versión con `-PgameVersion=1.1.0`.
 
-La tarea `:client:distZip` sigue generando una distribución para desarrollo que requiere Java instalado.
+La tarea `:client:windowsZip` conserva la distribución portátil con Java incluido. La tarea `:client:distZip` genera una distribución para desarrollo que requiere Java instalado.
 
 La documentación técnica de los módulos y de los servicios opcionales se encuentra a continuación.
 

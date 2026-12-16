@@ -3,6 +3,10 @@ import java.nio.ByteOrder
 import java.util.Properties
 
 val title = "Tubérculos vs Plagas"
+val appVersion = providers.gradleProperty("gameVersion").orElse("1.0.0").get()
+val vendor = "sebasGDevelop"
+val installerName = "Tuberculos-vs-Plagas-Setup.exe"
+val upgradeUuid = "cda6091b-32ae-4818-80fe-4db8b2f82316"
 val jdk = file(System.getProperty("java.home"))
 val brand = rootProject.file("assets/ui/brand")
 val icons = listOf(16, 32, 48, 64, 128, 256).associateWith { brand.resolve("criolla-$it.png") }
@@ -28,6 +32,7 @@ val windowsApp = tasks.register<Exec>("windowsApp") {
     inputs.dir(libs)
     inputs.files(icons.values)
     inputs.file(releaseFile)
+    inputs.property("appVersion", appVersion)
     inputs.property("runtimeModules", modules)
     outputs.dir(output)
 
@@ -69,7 +74,7 @@ val windowsApp = tasks.register<Exec>("windowsApp") {
 
     commandLine(
         jdk.resolve("bin/jpackage.exe"), "--type", "app-image",
-        "--name", title, "--app-version", "1.0.0", "--vendor", "sebasGDevelop",
+        "--name", title, "--app-version", appVersion, "--vendor", vendor,
         "--icon", icon, "--dest", output, "--input", libs,
         "--main-jar", "client.jar", "--main-class", "dev.erizo.firewall.client.DesktopLauncher",
         "--add-modules", modules.joinToString(","),
@@ -80,6 +85,66 @@ val windowsApp = tasks.register<Exec>("windowsApp") {
         check(app.resolve("$title.exe").isFile && app.resolve("runtime/bin/server/jvm.dll").isFile)
         val built = Properties().apply { app.resolve("runtime/release").reader().use { load(it) } }
         check(built.getProperty("MODULES").trim('"').split(" ").containsAll(modules))
+    }
+}
+
+val windowsInstaller = tasks.register<Exec>("windowsInstaller") {
+    val app = layout.buildDirectory.dir("windows/image/$title").get().asFile
+    val staging = layout.buildDirectory.dir("windows/installer").get().asFile
+    val destination = layout.buildDirectory.dir("distributions/windows-x64").get().asFile
+    val installer = destination.resolve(installerName)
+    val wixLocations = listOfNotNull(
+        System.getenv("WIX")?.let(::file),
+        System.getenv("WIX")?.let { file(it).resolve("bin") },
+        System.getenv("LOCALAPPDATA")?.let { file(it).resolve("Programs/WiX Toolset v3.14/bin") },
+        file("C:/Program Files (x86)/WiX Toolset v3.14/bin"),
+        file("C:/Program Files/WiX Toolset v3.14/bin")
+    )
+
+    group = "distribution"
+    description = "Crea el instalador EXE de Windows x64 con Java incluido."
+    dependsOn(windowsApp)
+    inputs.dir(app)
+    inputs.property("appVersion", appVersion)
+    inputs.property("upgradeUuid", upgradeUuid)
+    outputs.file(installer)
+
+    doFirst {
+        val wixBin = wixLocations.firstOrNull {
+            it.resolve("candle.exe").isFile && it.resolve("light.exe").isFile
+        }
+        check(wixBin != null) {
+            "Instala WiX Toolset 3.14 antes de crear el instalador: " +
+                "winget install --id WiXToolset.WiXToolset -e"
+        }
+        environment("PATH", "$wixBin${File.pathSeparator}${System.getenv("PATH")}")
+        if (staging.exists()) check(staging.deleteRecursively()) {
+            "No se pudo limpiar el directorio temporal del instalador."
+        }
+        staging.mkdirs()
+        destination.mkdirs()
+        if (installer.exists()) check(installer.delete()) {
+            "Cierra o elimina $installerName antes de generar el instalador."
+        }
+    }
+
+    commandLine(
+        jdk.resolve("bin/jpackage.exe"), "--type", "exe",
+        "--name", title, "--app-version", appVersion, "--vendor", vendor,
+        "--description", "Tower defense 3D de tubérculos contra plagas",
+        "--about-url", "https://github.com/sebasGDevelop/E.R.I.Z.O",
+        "--app-image", app, "--dest", staging,
+        "--win-per-user-install", "--win-shortcut", "--win-menu",
+        "--win-menu-group", title, "--win-upgrade-uuid", upgradeUuid
+    )
+
+    doLast {
+        val generated = staging.listFiles { file -> file.extension.equals("exe", ignoreCase = true) }
+            ?.singleOrNull()
+        check(generated != null) { "jpackage no generó un único instalador EXE." }
+        generated.copyTo(installer, overwrite = true)
+        check(installer.isFile && installer.length() > 0) { "El instalador quedó vacío." }
+        check(staging.deleteRecursively()) { "No se pudo limpiar el instalador temporal." }
     }
 }
 
