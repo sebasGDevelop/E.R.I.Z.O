@@ -65,6 +65,13 @@ public final class DefensePresenter {
         }
     }
 
+    /** During the opening lesson only a recorded planting or upgrade advances a single tick. */
+    public void applyPendingCommand() {
+        if (hasCommandThisTick()) {
+            step();
+        }
+    }
+
     private boolean canPlace(TowerKind kind, GridPosition tile) {
         return !hasCommandThisTick() && ticker.match().canPlaceTower(kind, tile);
     }

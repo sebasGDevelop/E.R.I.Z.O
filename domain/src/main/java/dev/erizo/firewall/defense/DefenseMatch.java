@@ -120,7 +120,7 @@ public final class DefenseMatch {
         requireBuildableTile(position);
         requireFreeTile(position);
         bits = bits.spend(kind.cost());
-        Tower tower = new Tower(new TowerId(nextTowerId++), kind, position);
+        Tower tower = new Tower(new TowerId(nextTowerId++), kind, position, events);
         towers.add(tower);
         events.publish(new TowerPlaced(tower.id(), kind, position));
         return tower;

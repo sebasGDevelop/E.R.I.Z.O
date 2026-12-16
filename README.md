@@ -1,40 +1,42 @@
-# Tubérculos vs Plagas
+<p align="center">
+  <img src="assets/ui/brand/rotulo.png" width="650" alt="Tubérculos vs Plagas">
+</p>
 
-A 3D tower defense game for all ages, rendered with a fixed isometric camera.
+Defiende la huerta con papa criolla, ibia, cubio y chugua. En cada nivel tienes ocho oleadas para impedir que los gusanos, escarabajos, gorgojos y avispas alcancen el núcleo azul.
 
-Hedgehog agents of the E.R.I.Z.O. agency run a server farm that is a real farm. They plant
-tubers fitted with gadgets to defend the Central Node, a tree house full of servers, from
-bugs that arrive in waves along a dirt furrow with the network cable running through it.
-Each level marks its build spots: click one to plant a tuber, then click it to upgrade it,
-change its target or sell it. The bugs are friendly; they are never destroyed, only
-sprayed clean and sent off. Between waves there is build time, and nothing else interrupts
-the game.
+**[Descargar el juego para Windows](https://github.com/sebasGDevelop/E.R.I.Z.O/releases/latest/download/Tuberculos-vs-Plagas.zip)**
 
-The simulation is deterministic and tick based: the same seed and the same list of
-commands always produce the same result.
+## Cómo jugar
 
-## Features
+1. Instala Java 21 si todavía no lo tienes. El juego requiere OpenGL 3.2.
+2. Extrae el ZIP completo y abre `Jugar.bat`. Deja la carpeta `lib` junto al lanzador.
+3. Pulsa **Jugar** y elige **El huerto**. El tutorial te guía durante la primera siembra.
 
-- Three levels of rising difficulty, all playable from the start: Treehouse Grove (easy), Root Cellar (medium) and Canopy Uplink (hard), each with its own furrow, build spots, starting bits, look and eight waves of bugs.
-- Build time before every wave, including the first; when you are ready you can call the next wave early for bonus bits.
-- Four tubers: Spike Wall (a spiked potato), Scanner Lens (a potato with a magnifying lens), Honeypot (a cassava in a pot of honey) and Traffic Valve (a sweet potato with an irrigation valve), each with upgrades and selling.
-- Four bugs: Wormy (a worm), Trojy (a beetle in a wooden-horse shell), Phisher (a moth with a fishing rod) and Buzz Cloud (a buzzing cloud of mosquitoes), each with its own behavior.
-- A daily challenge shared by everyone, with score and a weekly leaderboard per level.
-- A player profile with active playtime and achievements.
-- Levels and their waves are data files, so new levels need no code changes.
+La campaña funciona sin conexión. Al ganar abres la siguiente huerta en todas las dificultades. El juego guarda en tu equipo las fichas de la enciclopedia, las estrellas y tu récord por nivel y dificultad.
 
-## Levels and waves
+![El camino entre El huerto, La bodega y Las copas](assets/ui/maps/campaign.png)
 
-Pick a level from the map select screen: each card shows the level's name, difficulty and
-how many waves it holds, and every level is open from the start. The three levels are
-Treehouse Grove, Root Cellar and Canopy Uplink, ordered easiest to hardest.
+## La primera siembra
 
-Every wave is preceded by build time, wave 1 included, so you always have a moment to plant
-and upgrade before the bugs arrive. Once the current wave has finished arriving you can call
-the next one early: calling during build time pays two bits for each whole second you skip,
-and calling while bugs are still on the furrow starts the next wave on top of them for a flat
-bonus. Calling the first wave brings it forward with no bonus, and there is nothing left to
-call once the last wave has started.
+Busca una curva del camino y siembra allí una papa criolla. La ibia frena a las plagas con polen, el cubio revela a los gorgojos y la chugua dispersa los enjambres de avispas. Puedes abrir la enciclopedia durante una oleada. El reloj se detiene mientras lees.
+
+En **Clásico** juegas las oleadas originales y puedes participar en la clasificación semanal si conectas una cuenta al servidor. **Difícil** empieza con menos bits y grupos más numerosos. En **Extremo** las plagas llegan más juntas y reciben más refuerzos en las últimas oleadas.
+
+| Control | Acción |
+| --- | --- |
+| Clic en un círculo | Sembrar |
+| Clic en un tubérculo | Mejorar, elegir objetivo o vender |
+| Clic derecho | Cerrar el menú de siembra |
+| Q y E | Girar la cámara |
+| Rueda del ratón | Acercar o alejar |
+| Esc o P | Pausar y continuar |
+| F11 | Alternar entre ventana y pantalla completa |
+
+## Desarrollo
+
+Con el JDK 21, ejecuta `./gradlew :client:run` desde la raíz del proyecto. Para generar el ZIP usa `./gradlew :client:distZip`. El archivo queda en `client/build/distributions/`.
+
+La documentación técnica de los módulos y de los servicios opcionales se encuentra a continuación.
 
 ## Adding a level
 
@@ -58,7 +60,7 @@ The project uses a hexagonal architecture with dependencies pointing inward only
 | `domain`          | Pure game rules: map, build spots, towers, enemies, waves, ticks, score. |
 | `application`     | Use cases built on the domain.                                           |
 | `infrastructure`  | Adapters for content files, storage and HTTP.                            |
-| `client`          | libGDX 3D desktop client with a fixed isometric camera.                  |
+| `client`          | libGDX 3D desktop client with a rotatable isometric camera.                  |
 | `api`             | REST service that serves content and validates scores.                   |
 | `match-validator` | Service that re-simulates matches to confirm reported scores.            |
 
@@ -143,7 +145,7 @@ It checks the API's certificate against the truststore at `ERIZO_TRUSTSTORE` (fo
 `certs/truststore.p12`, opened with `ERIZO_TRUSTSTORE_PASSWORD`), or against the Java
 installation's certificates when no truststore is set.
 Set `ERIZO_AGENT_ALIAS` and `ERIZO_AGENT_PASSWORD` to a registered agent to log in, send
-finished matches to the API and show its leaderboards; without them, or when the login fails,
+finished Classic matches to the API and show its leaderboards; without them, or when the login fails,
 the game keeps matches and the leaderboard on the device.
 
 Agents register with `POST /agents` (alias, optional group and a password of 8 to 64

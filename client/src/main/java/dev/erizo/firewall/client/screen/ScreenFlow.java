@@ -26,6 +26,14 @@ public final class ScreenFlow {
         moveTo(NEXT.get(current));
     }
 
+    public void openCampaign() {
+        moveTo(ScreenId.MAP_SELECT);
+    }
+
+    public void replay() {
+        moveTo(ScreenId.DEFENSE);
+    }
+
     /** Goes straight back to Headquarters from any screen. */
     public void returnToHeadquarters() {
         moveTo(ScreenId.HEADQUARTERS);

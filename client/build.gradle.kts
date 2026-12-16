@@ -21,6 +21,17 @@ application {
     mainClass.set("dev.erizo.firewall.client.DesktopLauncher")
 }
 
+// Gdx.files.internal falls back to the classpath when launched outside the source tree.
+sourceSets.main {
+    resources.srcDir(rootProject.file("assets"))
+}
+
+distributions {
+    main {
+        distributionBaseName.set("Tuberculos-vs-Plagas")
+    }
+}
+
 tasks.named<JavaExec>("run") {
     workingDir = rootProject.file("assets")
     if (System.getProperty("os.name").lowercase().contains("mac")) {

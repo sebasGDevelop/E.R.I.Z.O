@@ -6,6 +6,9 @@ public interface DomainEventListener {
     default void onEnemyDisinfected(EnemyDisinfected event) {
     }
 
+    default void onTowerHit(TowerHit event) {
+    }
+
     default void onTowerPlaced(TowerPlaced event) {
     }
 

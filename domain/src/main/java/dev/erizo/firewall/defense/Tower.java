@@ -9,6 +9,7 @@ public final class Tower {
 
     public static final int MAX_UPGRADES = 2;
 
+    private final DomainEventPublisher events;
     private final TowerId id;
     private final TowerKind kind;
     private final GridPosition position;
@@ -19,6 +20,11 @@ public final class Tower {
     private int cooldownRemaining;
 
     public Tower(TowerId id, TowerKind kind, GridPosition position) {
+        this(id, kind, position, new DomainEventPublisher());
+    }
+
+    Tower(TowerId id, TowerKind kind, GridPosition position, DomainEventPublisher events) {
+        this.events = events;
         this.id = id;
         this.kind = kind;
         this.position = position;
@@ -111,6 +117,11 @@ public final class Tower {
 
     public int cost() {
         return kind.cost();
+    }
+
+    void strike(Enemy enemy) {
+        enemy.takeDamage(damage());
+        events.publish(new TowerHit(kind, position, enemy.progress()));
     }
 
     public int damage() {

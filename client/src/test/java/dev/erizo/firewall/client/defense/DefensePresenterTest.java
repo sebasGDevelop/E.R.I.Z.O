@@ -61,6 +61,27 @@ class DefensePresenterTest {
     }
 
     @Test
+    void tutorial_waitsForInputAndRecordsEachCommandOnItsOwnTick() {
+        DefensePresenter presenter = presenter();
+        presenter.applyPendingCommand();
+        assertThat(presenter.tick()).isZero();
+        assertThat(presenter.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE)).isTrue();
+        presenter.applyPendingCommand();
+        presenter.applyPendingCommand();
+        assertThat(presenter.tick()).isEqualTo(1);
+        assertThat(presenter.upgrade(BUILD_TILE, UpgradeKind.EXTENDED_RANGE)).isTrue();
+        presenter.applyPendingCommand();
+        assertThat(presenter.tick()).isEqualTo(2);
+        assertThat(presenter.callWave()).isTrue();
+        presenter.update(ONE_TICK);
+        assertThat(presenter.buildTicksRemaining()).isZero();
+        assertThat(presenter.recordedCommands()).containsExactly(
+                RecordedCommand.placeTower(0, TowerKind.SPIKE_WALL, BUILD_TILE),
+                RecordedCommand.upgradeTower(1, BUILD_TILE, UpgradeKind.EXTENDED_RANGE),
+                RecordedCommand.callWave(2));
+    }
+
+    @Test
     void placeTower_onAFreeBuildTile_placesItOnTheNextTick() {
         DefensePresenter presenter = presenter();
         presenter.placeTower(TowerKind.SPIKE_WALL, BUILD_TILE);

@@ -12,6 +12,15 @@ class ScreenFlowTest {
     private final ScreenFlow flow = new ScreenFlow(shown::add);
 
     @Test
+    void replayAndAbandon_neverPassThroughTheResultScreen() {
+        flow.openCampaign();
+        flow.advance();
+        flow.replay();
+        flow.openCampaign();
+        assertThat(shown).containsExactly(ScreenId.MAP_SELECT, ScreenId.DEFENSE, ScreenId.DEFENSE, ScreenId.MAP_SELECT);
+    }
+
+    @Test
     void current_atStart_isHeadquarters() {
         assertThat(flow.current()).isEqualTo(ScreenId.HEADQUARTERS);
     }

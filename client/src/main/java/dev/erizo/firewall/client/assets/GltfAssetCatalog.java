@@ -3,6 +3,7 @@ package dev.erizo.firewall.client.assets;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -21,13 +22,12 @@ import net.mgsx.gltf.scene3d.scene.SceneAsset;
  */
 public final class GltfAssetCatalog implements AssetCatalog, Disposable {
 
-    private static final int FONT_SIZE = 20;
+    private static final int FONT_SIZE = 19;
 
     private final AssetManifest manifest;
     private final Function<String, FileHandle> files;
     private final PlaceholderFactory placeholders;
     private final MissingAssetLog missing;
-    private final GLBLoader glbLoader = new GLBLoader();
     private final Map<String, SceneAsset> loadedModels = new HashMap<>();
     private final Map<String, Model> placeholderModels = new HashMap<>();
     private final Map<String, TextureRegion> loadedIcons = new HashMap<>();
@@ -53,7 +53,8 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
         if (file.isEmpty()) {
             return placeholderModels.computeIfAbsent(id, placeholders::modelFor);
         }
-        return loadedModels.computeIfAbsent(id, key -> glbLoader.load(file.get())).scene.model;
+        // A GLBLoader retains mesh indices and ownership across loads. Each file needs its own loader.
+        return loadedModels.computeIfAbsent(id, key -> new GLBLoader().load(file.get())).scene.model;
     }
 
     @Override
@@ -64,7 +65,11 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     @Override
     public TextureRegion icon(String id) {
         return existing(AssetKind.ICON, id)
-                .map(file -> loadedIcons.computeIfAbsent(id, key -> new TextureRegion(new Texture(file))))
+                .map(file -> loadedIcons.computeIfAbsent(id, key -> {
+                    Texture texture = new Texture(file, true);
+                    texture.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
+                    return new TextureRegion(texture);
+                }))
                 .orElseGet(this::placeholderIcon);
     }
 
@@ -78,7 +83,7 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
     @Override
     public BitmapFont font(String id) {
         return existing(AssetKind.FONT, id)
-                .map(file -> loadedFonts.computeIfAbsent(id, key -> generateFont(file)))
+                .map(file -> loadedFonts.computeIfAbsent(id, key -> generateFont(file, key)))
                 .orElse(defaultFont);
     }
 
@@ -103,11 +108,23 @@ public final class GltfAssetCatalog implements AssetCatalog, Disposable {
         return placeholderIcon;
     }
 
-    private BitmapFont generateFont(FileHandle file) {
+    private BitmapFont generateFont(FileHandle file, String id) {
+        boolean heading = id.equals("font.title");
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(file);
         FreeTypeFontGenerator.FreeTypeFontParameter parameter =
                 new FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = FONT_SIZE;
+        parameter.size = switch (id) {
+            case "font.title" -> 68;
+            case "font.accent" -> 22;
+            default -> FONT_SIZE;
+        };
+        parameter.minFilter = Texture.TextureFilter.Linear;
+        parameter.magFilter = Texture.TextureFilter.Linear;
+        if (heading) {
+            parameter.borderWidth = 3;
+            parameter.borderColor = Color.valueOf("392137");
+            parameter.shadowOffsetY = 4;
+        }
         BitmapFont font = generator.generateFont(parameter);
         generator.dispose();
         return font;

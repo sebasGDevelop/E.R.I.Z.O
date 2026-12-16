@@ -18,6 +18,8 @@ public final class DesktopLauncher {
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
         config.setTitle("Tubérculos vs Plagas");
+        config.setWindowIcon("ui/brand/criolla-16.png", "ui/brand/criolla-32.png", "ui/brand/criolla-48.png",
+                "ui/brand/criolla-64.png", "ui/brand/criolla-128.png", "ui/brand/criolla-256.png");
         config.setWindowedMode(WIDTH, HEIGHT);
         config.useVsync(true);
         config.setForegroundFPS(60);

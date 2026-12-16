@@ -57,6 +57,10 @@ public final class EnemyTracks {
         return Optional.ofNullable(current.get(id));
     }
 
+    public WorldPoint pathPoint(double distance) {
+        return PathPoint.at(path, distance);
+    }
+
     /** The enemies in play at the latest tick. */
     public List<Enemy> active() {
         return active;

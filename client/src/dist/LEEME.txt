@@ -1,0 +1,35 @@
+TUBÉRCULOS VS PLAGAS
+
+Extrae todo el ZIP en una carpeta. Necesitas Java 21 y una tarjeta gráfica
+compatible con OpenGL 3.2. En Windows abre Jugar.bat con doble clic.
+El juego incluye sus modelos, fuentes, sonidos y los tres niveles.
+
+PRIMERA PARTIDA
+
+Elige Jugar y selecciona El huerto. La guía te acompaña en tu primera
+siembra. Puedes repetirla con Tutorial en el mapa de campaña.
+
+Protege el núcleo azul durante las ocho oleadas. Gana una partida para
+abrir la siguiente huerta en cualquier dificultad. Una victoria te da
+una estrella, conservar al menos 12 de vida te da dos y terminar con
+20 de vida te da tres.
+
+Clásico conserva las oleadas de la clasificación semanal. Difícil y
+Extremo tienen más plagas, menos bits iniciales y récords locales.
+Las estrellas y los récords se guardan por nivel y dificultad.
+
+CONTROLES
+
+Esc o P       Pausar y continuar
+F11           Alternar entre ventana y pantalla completa
+Clic          Seleccionar un círculo o un tubérculo
+Clic derecho  Cerrar el menú de siembra
+Q y E         Girar la cámara
+Rueda         Acercar y alejar
+
+En el menú principal y en pausa puedes activar o silenciar el sonido
+con el botón del altavoz. El juego recuerda tu elección.
+
+La enciclopedia detiene la partida mientras consultas las fichas.
+Al abandonar conservas los descubrimientos y las estrellas previas.
+La partida en curso se descarta.

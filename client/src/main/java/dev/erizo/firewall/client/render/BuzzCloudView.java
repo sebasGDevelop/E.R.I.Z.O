@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector3;
 import dev.erizo.firewall.client.assets.AssetCatalog;
 import dev.erizo.firewall.defense.EnemyKind;
 import java.util.ArrayList;
@@ -32,6 +34,14 @@ public final class BuzzCloudView {
     /** Places the member at the given index on a world point. */
     public void placeMember(int index, WorldPoint at) {
         members.get(index).transform.setToTranslation(at.x(), at.y(), at.z());
+    }
+
+    void fly(int index, WorldPoint at, float yaw, float phase) {
+        float sway = MathUtils.sin(phase);
+        members.get(index).transform.setToTranslation(at.x() + sway * 0.15f,
+                        at.y() + 0.23f + 0.09f * MathUtils.sin(phase * 2f),
+                        at.z() + MathUtils.cos(phase) * 0.15f)
+                .rotate(Vector3.Y, yaw).rotate(Vector3.Z, -14f * sway);
     }
 
     /** Draws every swarm member with the given batch and lighting. */

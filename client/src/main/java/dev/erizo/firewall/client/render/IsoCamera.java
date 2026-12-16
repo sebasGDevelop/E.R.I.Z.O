@@ -9,17 +9,18 @@ import com.badlogic.gdx.math.Vector3;
 public final class IsoCamera {
 
     private static final float PITCH_DEGREES = 35f;
-    private static final float DISTANCE = 20f;
-    private static final float VIEWPORT_TILES = 14f;
+    private static final float DISTANCE = 40f;
+    private static final float VIEWPORT_TILES = 10.6f;
 
     private final OrthographicCamera camera;
     private final IsoCameraState state = new IsoCameraState();
     private final Vector3 target;
 
     public IsoCamera(float viewportWidth, float viewportHeight, WorldPoint mapCenter) {
-        this.target = new Vector3(mapCenter.x(), mapCenter.y(), mapCenter.z());
+        this.target = new Vector3(mapCenter.x(), mapCenter.y() + 0.5f, mapCenter.z());
         float aspect = viewportWidth / viewportHeight;
-        this.camera = new OrthographicCamera(VIEWPORT_TILES * aspect, VIEWPORT_TILES);
+        float height = Math.max(VIEWPORT_TILES, 15.3f / aspect);
+        this.camera = new OrthographicCamera(height * aspect, height);
         this.camera.near = 0.1f;
         this.camera.far = 100f;
         reposition();
@@ -46,8 +47,12 @@ public final class IsoCamera {
 
     /** Keeps the view the same number of tiles tall when the window changes size. */
     public void resize(float viewportWidth, float viewportHeight) {
-        camera.viewportWidth = VIEWPORT_TILES * viewportWidth / viewportHeight;
-        camera.viewportHeight = VIEWPORT_TILES;
+        if (viewportWidth <= 0 || viewportHeight <= 0) {
+            return;
+        }
+        float aspect = viewportWidth / viewportHeight;
+        camera.viewportHeight = Math.max(VIEWPORT_TILES, 15.3f / aspect);
+        camera.viewportWidth = camera.viewportHeight * aspect;
         camera.update();
     }
 

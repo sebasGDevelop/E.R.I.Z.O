@@ -10,7 +10,7 @@ final class SpikeWallBehavior extends CooldownBehavior {
     protected boolean fire(Tower tower, List<Enemy> enemiesInRange, EnemyPath path) {
         List<Enemy> targetable = enemiesInRange.stream().filter(Enemy::canBeTargeted).toList();
         Optional<Enemy> target = tower.targetStrategy().choose(targetable, tower.position(), path);
-        target.ifPresent(enemy -> enemy.takeDamage(tower.damage()));
+        target.ifPresent(tower::strike);
         return target.isPresent();
     }
 }

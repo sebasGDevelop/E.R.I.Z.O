@@ -2,6 +2,7 @@ package dev.erizo.firewall.client.screen;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import dev.erizo.firewall.application.LeaderboardPage;
 import dev.erizo.firewall.community.RankedEntry;
@@ -29,8 +30,14 @@ public final class LeaderboardScreen extends StageScreen {
     }
 
     @Override
+    void back() {
+        flow.returnToHeadquarters();
+    }
+
+    @Override
     void build(Table column) {
-        column.add(styles.title(levelName + " - weekly leaderboard")).padBottom(PAD * 2).row();
+        column.add(styles.title("Clasificación semanal")).padBottom(PAD * 2).row();
+        column.add(styles.muted(levelName)).padBottom(PAD).row();
         Table rows = new Table();
         for (RankedEntry ranked : leaderboard.entries().content()) {
             addRow(rows, ranked);
@@ -39,8 +46,10 @@ public final class LeaderboardScreen extends StageScreen {
             rows.add(styles.muted("...")).left().row();
             addRow(rows, own);
         });
-        column.add(rows).padBottom(PAD * 2).row();
-        column.add(button("Back to Headquarters", flow::returnToHeadquarters)).width(BUTTON_WIDTH);
+        ScrollPane list = new ScrollPane(rows);
+        list.setScrollingDisabled(true, false);
+        column.add(list).width(600).height(Math.min(320, rows.getPrefHeight())).padBottom(PAD * 2).row();
+        column.add(button("Volver al inicio", flow::returnToHeadquarters)).width(BUTTON_WIDTH);
     }
 
     private Optional<RankedEntry> ownEntryBelowThePage() {
@@ -68,10 +77,10 @@ public final class LeaderboardScreen extends StageScreen {
 
     private Label tag(RankedEntry ranked) {
         if (ranked.entry().trainingAgent()) {
-            return styles.muted("training");
+            return styles.muted("Práctica");
         }
         if (isOwn(ranked)) {
-            return styles.body("you");
+            return styles.body("Tú");
         }
         return styles.muted(Optional.ofNullable(ranked.entry().group()).orElse(""));
     }
