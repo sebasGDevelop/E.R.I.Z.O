@@ -28,7 +28,9 @@ import dev.erizo.firewall.shared.Seed;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -38,6 +40,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(MatchController.class)
+@Import(SecurityConfig.class)
 class MatchControllerTest {
 
     private static final String SUBMISSION = """

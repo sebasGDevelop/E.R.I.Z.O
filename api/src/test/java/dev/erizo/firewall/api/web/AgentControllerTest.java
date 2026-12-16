@@ -14,7 +14,9 @@ import dev.erizo.firewall.application.RegisterAgentUseCase;
 import dev.erizo.firewall.community.AgentProfile;
 import dev.erizo.firewall.community.Profile;
 import java.time.Instant;
+import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -23,6 +25,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(AgentController.class)
+@Import(SecurityConfig.class)
 class AgentControllerTest {
 
     private static final AgentProfile TRUFFLE =

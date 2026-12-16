@@ -13,6 +13,12 @@ spring:
       ddl-auto: ${DATABASE_SCHEMA_MODE:create-drop}
 
 server:
+  port: ${API_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${API_KEYSTORE:}
+    key-store-password: ${API_KEYSTORE_PASSWORD:}
+    key-store-type: PKCS12
   error:
     include-stacktrace: never
     include-exception: false

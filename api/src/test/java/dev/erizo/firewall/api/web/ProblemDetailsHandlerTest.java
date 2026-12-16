@@ -28,7 +28,9 @@ import dev.erizo.firewall.community.DuplicateDailyMatchException;
 import dev.erizo.firewall.community.MatchNotDraftException;
 import dev.erizo.firewall.community.UnknownAgentException;
 import dev.erizo.firewall.content.UnknownMapException;
+import dev.erizo.firewall.api.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
@@ -38,6 +40,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 @WebMvcTest
+@Import(SecurityConfig.class)
 class ProblemDetailsHandlerTest {
 
     private static final String DAILY_MATCH = """

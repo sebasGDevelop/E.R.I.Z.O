@@ -87,6 +87,27 @@ Run the API:
 ./gradlew :api:bootRun
 ```
 
+## Development certificates
+
+The API serves only HTTPS. Create the local certificates once with
+[mkcert](https://github.com/FiloSottile/mkcert) and the JDK's `keytool` (PowerShell 7 runs the
+script on Windows, macOS and Linux). Choose the store passwords yourself and keep them in
+environment variables or in a `.env` file; `certs/`, `.env` and every keystore are ignored by git.
+
+```
+$env:API_KEYSTORE_PASSWORD = '<choose one>'
+$env:ERIZO_TRUSTSTORE_PASSWORD = '<choose one>'
+pwsh scripts/dev-certificates.ps1
+```
+
+Point the API at its certificate before starting it. It listens on `https://localhost:8443`
+(`API_PORT` changes the port):
+
+```
+$env:API_KEYSTORE = "$PWD/certs/api-server.p12"
+./gradlew :api:bootRun
+```
+
 ## API
 
 The REST contract is `api/src/main/resources/openapi.yaml`. The API serves the three levels,
