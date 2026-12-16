@@ -1,7 +1,8 @@
 TUBÉRCULOS VS PLAGAS
 
-Extrae todo el ZIP en una carpeta. Necesitas Java 21 y una tarjeta gráfica
-compatible con OpenGL 3.2. En Windows abre Jugar.bat con doble clic.
+Extrae todo el ZIP en una carpeta. Necesitas una tarjeta gráfica
+compatible con OpenGL 3.2.
+@lanzador@
 El juego incluye sus modelos, fuentes, sonidos y los tres niveles.
 
 PRIMERA PARTIDA

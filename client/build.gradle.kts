@@ -3,6 +3,8 @@ plugins {
     application
 }
 
+apply(from = "windows.gradle.kts")
+
 dependencies {
     implementation(project(":domain"))
     implementation(project(":application"))
@@ -29,6 +31,10 @@ sourceSets.main {
 distributions {
     main {
         distributionBaseName.set("Tuberculos-vs-Plagas")
+        contents.filteringCharset = "UTF-8"
+        contents.filesMatching("LEEME.txt") {
+            filter { line -> line.replace("@lanzador@", "En Windows abre Jugar.bat con Java 21 instalado.") }
+        }
     }
 }
 
