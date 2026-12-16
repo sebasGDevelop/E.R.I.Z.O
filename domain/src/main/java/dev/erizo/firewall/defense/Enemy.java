@@ -33,14 +33,14 @@ public final class Enemy {
         return new Enemy(id, kind, waveNumber, true, 0.0);
     }
 
-    /** Creates an enemy released by another one, in its wave and at its distance along the path. */
-    public static Enemy releasedBy(EnemyId id, EnemyKind kind, Enemy source) {
-        return new Enemy(id, kind, source.waveNumber, false, source.progress);
-    }
-
     /** Creates an enemy of the given kind belonging to the first wave, for tests and setup. */
     public static Enemy spawn(EnemyId id, EnemyKind kind) {
         return spawn(id, kind, 1);
+    }
+
+    /** Creates an enemy released by another one, in its wave and at its distance along the path. */
+    public static Enemy releasedBy(EnemyId id, EnemyKind kind, Enemy source) {
+        return new Enemy(id, kind, source.waveNumber, false, source.progress);
     }
 
     /** Advances one tick: moves along the path if still moving, then ages the state. */

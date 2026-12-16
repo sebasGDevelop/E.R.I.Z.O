@@ -283,10 +283,19 @@ public final class DefenseMatch {
     }
 
     private List<Enemy> releasedBy(Enemy enemy) {
-        if (enemy.isResolved() || enemy.kind() != EnemyKind.WORMY || !enemy.isOriginal() || enemy.ageTicks() != 60) {
+        if (enemy.isResolved()) {
             return List.of();
         }
-        return List.of(enemyFactory.releaseFrom(enemy, EnemyKind.WORMY));
+        return enemy.kind().spawnTrigger()
+                .filter(trigger -> trigger.holdsFor(enemy, path))
+                .map(trigger -> release(enemy, trigger))
+                .orElse(List.of());
+    }
+
+    private List<Enemy> release(Enemy source, SpawnTrigger trigger) {
+        return trigger.releasedFrom(source).stream()
+                .map(kind -> enemyFactory.releaseFrom(source, kind))
+                .toList();
     }
 
     private void leakAt(Enemy enemy) {
