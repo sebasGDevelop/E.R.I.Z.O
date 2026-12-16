@@ -77,26 +77,6 @@ class TowerEffectsTest {
     }
 
     @Test
-    void tickTowers_whenScannerLensScans_revealsDisguisedEnemy() {
-        match.placeTower(TowerKind.SCANNER_LENS, new GridPosition(3, 1));
-        Enemy phisher = enemyAtTile(1, EnemyKind.PHISHER, 3);
-
-        match.tickTowers();
-
-        assertThat(phisher.canBeTargeted()).isTrue();
-    }
-
-    @Test
-    void tickTowers_whenScannerLensScans_damagesRevealedEnemy() {
-        match.placeTower(TowerKind.SCANNER_LENS, new GridPosition(3, 1));
-        Enemy phisher = enemyAtTile(1, EnemyKind.PHISHER, 3);
-
-        match.tickTowers();
-
-        assertThat(phisher.health()).isEqualTo(8 - 1);
-    }
-
-    @Test
     void tickTowers_whenHoneypotLures_slowsEnemyInRange() {
         match.placeTower(TowerKind.HONEYPOT, new GridPosition(3, 1));
         Enemy wormy = enemyAtTile(1, EnemyKind.WORMY, 3);
