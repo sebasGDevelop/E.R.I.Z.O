@@ -19,6 +19,16 @@ final class MatchFixture {
             "############",
             "############");
 
+    static final List<String> LONG_CABLE = List.of(
+            "S..........B",
+            "BBBBBBBBBB.B",
+            "N..........B",
+            "############",
+            "############",
+            "############",
+            "############",
+            "############");
+
     private List<String> rows;
     private final List<WaveDefinition> waves;
     private int startingBits;
@@ -34,6 +44,11 @@ final class MatchFixture {
     /** A fixture on an 11-tile straight path along row 1 with a row of build spots below it. */
     static MatchFixture straightCable() {
         return new MatchFixture(STRAIGHT_CABLE);
+    }
+
+    /** A fixture on a 22-tile path that runs along row 0 and back along row 2. */
+    static MatchFixture longCable() {
+        return new MatchFixture(LONG_CABLE);
     }
 
     /** Replaces the tile rows, written with the level content symbols. */
