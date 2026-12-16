@@ -17,13 +17,6 @@ import org.junit.jupiter.api.Test;
 
 class WaveSourceExtensionTest {
 
-    private static final class InMemoryWaveSource implements WaveSource {
-        @Override
-        public List<WaveDefinition> loadWaves(String mapId) {
-            return List.of(new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0))));
-        }
-    }
-
     private static MapLayout buildMap() {
         List<List<TileType>> rows = new ArrayList<>();
         for (int y = 0; y < MapLayout.HEIGHT; y++) {
@@ -48,7 +41,9 @@ class WaveSourceExtensionTest {
     @Test
     void newWaveSource_drivesAMatch_withoutEditingExistingClasses() {
         MapLayout map = buildMap();
-        List<WaveDefinition> waves = new InMemoryWaveSource().loadWaves("test-grove");
+        List<WaveDefinition> waves = new InMemoryWaveSource()
+                .with("test-grove", List.of(new WaveDefinition(1, List.of(new WaveGroupDefinition("wormy", 1, 0, 0)))))
+                .loadWaves("test-grove");
         MatchReplay replay = new MatchReplay(map, straightPath(map), waves);
 
         MatchResult result = replay.run(new Seed(1), new CommandLog());
